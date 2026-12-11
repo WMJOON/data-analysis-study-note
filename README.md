@@ -64,7 +64,7 @@
 - **Track 12. LLM · 에이전트 평가(Evals)의 통계학 (`notes/01-concepts/12-eval-statistics/`)** *(2편)*
   1. [01-모델 비교와 맥니마 검정 · 부트스트랩](notes/01-concepts/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)
   2. [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](notes/01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md)
-- **Python 미니 실습 모음 (`notes/02-examples/`)** *(6종)*
+- **Python 미니 실습 모음 (`notes/02-examples/`)** *(7종)*
   - [실습 안내 및 실행법 (README)](notes/02-examples/README.md)
 - **실무 통합 사례집 (`notes/03-cases/`)** *(글 · 원문 링크 · 실행 스크립트 묶음 4종)*
   - [사례 목차 (README)](notes/03-cases/README.md)
@@ -87,7 +87,7 @@ data-analysis-study-note/
 │   └── dds/                  # DDS Turtle ABox (53편) + SHACL 검증 결과 (53/53 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
-    ├── 02-examples/          # Python 미니 실습 스크립트 (6종)
+    ├── 02-examples/          # Python 미니 실습 스크립트 (7종)
     └── 03-cases/             # 실무 통합 사례집 (4종)
 ```
 

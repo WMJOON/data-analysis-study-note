@@ -26,7 +26,7 @@ doc:da-readme a dds:Document ;
 │   └── dds/                  # DDS Turtle ABox (53편) + SHACL 검증 결과 (53/53 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
-    ├── 02-examples/          # Python 미니 실습 스크립트 (6종)
+    ├── 02-examples/          # Python 미니 실습 스크립트 (7종)
     └── 03-cases/             # 실무 통합 사례집 (4종)"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
@@ -349,7 +349,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-readme/l6-i55> a dds:Component ;
-    dds:hasContent "**Python 미니 실습 모음 (`notes/02-examples/`)** *(6종)*"@ko ;
+    dds:hasContent "**Python 미니 실습 모음 (`notes/02-examples/`)** *(7종)*"@ko ;
     dds:hasOrder 55 ;
     dds:hasStructure structure:ListItem .
 

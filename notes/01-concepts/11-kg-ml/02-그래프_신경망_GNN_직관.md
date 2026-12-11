@@ -26,7 +26,7 @@ tags: [학습자료, 데이터분석, GNN, 그래프신경망, GCN, GraphSAGE, G
 > **1층(1-Hop)을 거칠 때마다, 모든 노드가 자기 이웃들의 벡터를 모아(Aggregate) 자기 벡터와 합쳐(Update) 새 표현을 만든다.**
 
 $$
-h_v^{(l+1)} = \sigma\!\left(W^{(l)} \cdot \text{AGG}\!\left(\left\{h_u^{(l)} : u \in \mathcal{N}(v) \cup \{v\}\right\}\right)\right)
+h_v^{(l+1)} = \sigma\left(W^{(l)} \cdot \text{AGG}\left(\left\lbrace h_u^{(l)} : u \in \mathcal{N}(v) \cup \lbrace v\rbrace \right\rbrace \right)\right)
 $$
 
 - **$h_v^{(l)}$:** $l$번째 층에서 노드 $v$의 벡터 표현 ($l=0$일 때는 원본 피처).
@@ -61,18 +61,18 @@ flowchart LR
 
 ### ① GCN (Graph Convolutional Network) — [arXiv:1609.02907](https://arxiv.org/abs/1609.02907)
 $$
-h_v^{(l+1)} = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \frac{1}{\sqrt{\tilde{d}_v\,\tilde{d}_u}}\, W^{(l)} h_u^{(l)}\right)
+h_v^{(l+1)} = \sigma\left(\sum_{u \in \mathcal{N}(v) \cup \lbrace v\rbrace } \frac{1}{\sqrt{\tilde{d}_v \tilde{d}_u}} W^{(l)} h_u^{(l)}\right)
 $$
 
 - **$\tilde{d}_v = |\mathcal{N}(v)| + 1$:** 자기 자신(Self-loop)을 포함한 노드 $v$의 차수. 연결이 아주 많은 허브 노드의 영향이 폭발하지 않도록 $\sqrt{\tilde{d}_v \tilde{d}_u}$로 나눠 정규화한다.
 
 ### ② GraphSAGE (Sample and Aggregate) — [arXiv:1706.02216](https://arxiv.org/abs/1706.02216)
 $$
-h_{\mathcal{N}(v)}^{(l+1)} = \text{AGG}\!\left(\left\{h_u^{(l)} : u \in \mathcal{N}_S(v)\right\}\right)
+h_{\mathcal{N}(v)}^{(l+1)} = \text{AGG}\left(\left\lbrace h_u^{(l)} : u \in \mathcal{N}_S(v)\right\rbrace \right)
 $$
 
 $$
-h_v^{(l+1)} = \sigma\!\left(W^{(l)} \cdot \text{CONCAT}\!\left(h_v^{(l)},\; h_{\mathcal{N}(v)}^{(l+1)}\right)\right)
+h_v^{(l+1)} = \sigma\left(W^{(l)} \cdot \text{CONCAT}\left(h_v^{(l)}, h_{\mathcal{N}(v)}^{(l+1)}\right)\right)
 $$
 
 - **$\mathcal{N}_S(v)$:** 전체 이웃 대신 **고정 개수(예: 10~25개)만 무작위 샘플링**한 이웃 집합.
@@ -80,11 +80,11 @@ $$
 
 ### ③ GAT (Graph Attention Network) — [arXiv:1710.10903](https://arxiv.org/abs/1710.10903)
 $$
-e_{vu} = \text{LeakyReLU}\!\left(\mathbf{a}^{\top}\left[W h_v^{(l)} \,\|\, W h_u^{(l)}\right]\right), \qquad \alpha_{vu} = \frac{\exp(e_{vu})}{\sum_{k \in \mathcal{N}(v)\cup\{v\}} \exp(e_{vk})}
+e_{vu} = \text{LeakyReLU}\left(\mathbf{a}^{\top}\left[W h_v^{(l)} \Vert W h_u^{(l)}\right]\right), \qquad \alpha_{vu} = \frac{\exp(e_{vu})}{\sum_{k \in \mathcal{N}(v)\cup\lbrace v\rbrace } \exp(e_{vk})}
 $$
 
 $$
-h_v^{(l+1)} = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \alpha_{vu}\, W h_u^{(l)}\right)
+h_v^{(l+1)} = \sigma\left(\sum_{u \in \mathcal{N}(v) \cup \lbrace v\rbrace } \alpha_{vu} W h_u^{(l)}\right)
 $$
 
 - **$e_{vu}$:** 노드 $v$와 이웃 $u$의 벡터를 이어붙여($\Vert$) 학습 가능한 어텐션 벡터 $\mathbf{a}$와 내적한 원시 중요도 점수.
@@ -92,7 +92,7 @@ $$
 
 ### ④ R-GCN (Relational GCN — 지식그래프·온톨로지 전용) — [arXiv:1703.06103](https://arxiv.org/abs/1703.06103)
 $$
-h_v^{(l+1)} = \sigma\!\left(W_0^{(l)} h_v^{(l)} + \sum_{r \in \mathcal{R}} \sum_{u \in \mathcal{N}_r(v)} \frac{1}{c_{v,r}}\, W_r^{(l)} h_u^{(l)}\right)
+h_v^{(l+1)} = \sigma\left(W_0^{(l)} h_v^{(l)} + \sum_{r \in \mathcal{R}} \sum_{u \in \mathcal{N}_r(v)} \frac{1}{c_{v,r}} W_r^{(l)} h_u^{(l)}\right)
 $$
 
 - **$\mathcal{R}$:** 그래프의 모든 관계 유형 집합(예: `:ownedBy`, `:competesWith`, `:sells`).

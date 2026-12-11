@@ -42,7 +42,7 @@ $$
 각 피처 $j$의 기여도 $\phi_j$(섀플리 값)는 **가능한 모든 피처 부분집합 $S$에 피처 $j$를 새로 넣었을 때 예측이 얼마나 변하는지**를 가중 평균한 값이다:
 
 $$
-\phi_j = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|!\,(|F| - |S| - 1)!}{|F|!}\left[f(S \cup \{j\}) - f(S)\right]
+\phi_j = \sum_{S \subseteq F \setminus \lbrace j\rbrace } \frac{|S|! (|F| - |S| - 1)!}{|F|!}\left[f(S \cup \lbrace j\rbrace ) - f(S)\right]
 $$
 
 ### 개별 고객 1명의 SHAP 분해 예시 (이탈 확률 예측)

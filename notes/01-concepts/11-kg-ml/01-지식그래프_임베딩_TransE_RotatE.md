@@ -36,13 +36,13 @@ tags: [학습자료, 데이터분석, 지식그래프, KGE, TransE, RotatE, 링�
 ## 1.2 대표 KGE 모델 4종: 실수($\mathbb{R}^d$) vs 복소수($\mathbb{C}^d$)
 
 각 모델은 주어진 트리플 `(주어 h, 관계 r, 목적어 t)`가 얼마나 그럴듯한지 **스코어 함수 $f(h, r, t)$**로 정의한다.
-지식그래프 임베딩 전체가 복소임베딩인 것은 아니며, **기본 모델(TransE·DistMult)은 실수 벡터($\mathbb{R}^d$)**를 쓰고, **비대칭·역관계·합성까지 표현하려는 모델(ComplEx·RotatE)이 복소수 벡터($\mathbb{C}^d$)**를 도입한다.
+지식그래프 임베딩 전체가 복소임베딩인 것은 아니며, **기본 모델(TransE·DistMult)은 실수 벡터**($\mathbb{R}^d$)를 쓰고, **비대칭·역관계·합성까지 표현하려는 모델(ComplEx·RotatE)이 복소수 벡터**($\mathbb{C}^d$)를 도입한다.
 
 ### ① TransE (실수 $\mathbb{R}^d$) — 가장 직관적인 평행이동
 관계 $\mathbf{r}$을 주어 $\mathbf{h}$에서 목적어 $\mathbf{t}$로 이동하는 **평행 이동 벡터**로 본다:
 
 $$
-\mathbf{h} + \mathbf{r} \approx \mathbf{t}, \qquad f_{\text{TransE}}(h, r, t) = -\,\|\mathbf{h} + \mathbf{r} - \mathbf{t}\|_p
+\mathbf{h} + \mathbf{r} \approx \mathbf{t}, \qquad f_{\text{TransE}}(h, r, t) = - \Vert \mathbf{h} + \mathbf{r} - \mathbf{t}\Vert _p
 $$
 
 - **한계:** `1:N` 관계(예: 한 회사가 여러 제품을 가짐)나 **대칭 관계**(A와 B가 서로 경쟁 → $\mathbf{r} = \mathbf{0}$이 되어버림)를 표현하기 어렵다.
@@ -51,16 +51,16 @@ $$
 세 실수 벡터의 원소별 곱 합(쌍선형 내적)을 쓴다:
 
 $$
-f_{\text{DistMult}}(h, r, t) = \langle \mathbf{h}, \mathbf{r}, \mathbf{t} \rangle = \sum_{k=1}^{d} h_k\, r_k\, t_k
+f_{\text{DistMult}}(h, r, t) = \langle \mathbf{h}, \mathbf{r}, \mathbf{t} \rangle = \sum_{k=1}^{d} h_k r_k t_k
 $$
 
 - **한계:** $h$와 $t$를 바꿔도 곱셈 결과가 똑같아 **비대칭(방향) 관계**(예: `모회사 → 자회사`)를 구분하지 못한다.
 
 ### ③ ComplEx (복소수 $\mathbb{C}^d$) — 켤레 복소수로 DistMult의 비대칭 한계 해결
-DistMult를 **복소수 공간($\mathbb{C}^d$)**으로 확장하고, 목적어 벡터에 **켤레 복소수($\bar{\mathbf{t}}$)**를 취한 내적의 실수부($\text{Re}$)를 점수로 쓴다:
+DistMult를 **복소수 공간**($\mathbb{C}^d$)으로 확장하고, 목적어 벡터에 **켤레 복소수**($\bar{\mathbf{t}}$)를 취한 내적의 실수부($\text{Re}$)를 점수로 쓴다:
 
 $$
-f_{\text{ComplEx}}(h, r, t) = \operatorname{Re}\!\left(\langle \mathbf{h}, \mathbf{r}, \bar{\mathbf{t}} \rangle\right) = \operatorname{Re}\!\left(\sum_{k=1}^{d} h_k\, r_k\, \bar{t}_k\right)
+f_{\text{ComplEx}}(h, r, t) = \mathrm{Re}\left(\langle \mathbf{h}, \mathbf{r}, \bar{\mathbf{t}} \rangle\right) = \mathrm{Re}\left(\sum_{k=1}^{d} h_k r_k \bar{t}_k\right)
 $$
 
 - **핵심 원리:** 켤레 복소수 $\bar{\mathbf{t}}$는 허수부 부호를 뒤집는다. 따라서 $h$와 $t$의 자리를 바꾸면 허수부 부호가 달라져, **대칭 관계와 비대칭(방향) 관계를 동시에 깔끔하게 표현**한다. *(단, 전이/합성 관계 표현은 RotatE보다 약하다.)*
@@ -69,7 +69,7 @@ $$
 관계 $\mathbf{r}$을 복소수 평면에서의 **회전(Rotation)**으로 모델링한다:
 
 $$
-f_{\text{RotatE}}(h, r, t) = -\,\|\mathbf{h} \circ \mathbf{r} - \mathbf{t}\| \qquad (\text{단, } |r_k| = 1)
+f_{\text{RotatE}}(h, r, t) = - \Vert \mathbf{h} \circ \mathbf{r} - \mathbf{t}\Vert \qquad (\text{단, } |r_k| = 1)
 $$
 
 - 180도 회전($r_k = -1$)이면 두 번 돌릴 때 제자리 → **대칭 관계** 완벽 표현!
@@ -94,7 +94,7 @@ $$
 그래서 학습할 때는 참인 트리플 $(h, r, t)$의 머리나 꼬리를 무작위로 바꾼 **가짜 트리플 $(h', r, t)$ 또는 $(h, r, t')$**(**음성 샘플링, Negative Sampling**)을 만들어, 참 트리플 점수가 거짓보다 최소 마진 $\gamma$만큼 높도록 학습한다:
 
 $$
-\mathcal{L} = \sum_{(h,r,t)\in \mathcal{G}} \sum_{(h',r,t')\in \mathcal{G}'} \max\!\left(0,\; \gamma - f(h, r, t) + f(h', r, t')\right)
+\mathcal{L} = \sum_{(h,r,t)\in \mathcal{G}} \sum_{(h',r,t')\in \mathcal{G}'} \max\left(0, \gamma - f(h, r, t) + f(h', r, t')\right)
 $$
 
 - **평가 지표:** 가려둔 정답 목적어 $t$를 전체 후보 중에서 몇 등으로 맞췄는지 **MRR**과 **Hits@1 / Hits@3 / Hits@10** *(상위 $K$개 안에 정답이 들어온 비율 — Track 10-01 참고)*로 측정한다.

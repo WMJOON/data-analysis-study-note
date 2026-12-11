@@ -210,7 +210,7 @@ doc:da-t07-02 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t07-02/l53-i1> a dds:Component ;
-    dds:hasContent "**직관:** OLO나 Spectral은 클래스를 1차원으로 줄 세워 줄 뿐, “어디까지가 한 덩어리인지”는 사람이 눈으로 잘라야 한다. 반면 혼동행렬을 가중 그래프로 보고 **Louvain / Leiden** 커뮤니티 탐지를 돌리면, 서로 많이 헷갈리는 클래스들이 **자동으로 혼동 그룹(Cluster ID)**으로 묶인다."@ko ;
+    dds:hasContent "**직관:** OLO나 Spectral은 클래스를 1차원으로 줄 세워 줄 뿐, “어디까지가 한 덩어리인지”는 사람이 눈으로 잘라야 한다. 반면 혼동행렬을 가중 그래프로 보고 **Louvain / Leiden** 커뮤니티 탐지를 돌리면, 서로 많이 헷갈리는 클래스들이 **자동으로 혼동 그룹**(Cluster ID)으로 묶인다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -231,7 +231,7 @@ doc:da-t07-02 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t07-02/l55-i1> a dds:Component ;
-    dds:hasContent "**직관:** 모든 클래스를 한 번씩 거치면서 **인접한 두 클래스 사이의 거리 합을 최소화하는 최단 경로(해밀턴 경로)**를 찾는다."@ko ;
+    dds:hasContent "**직관:** 모든 클래스를 한 번씩 거치면서 **인접한 두 클래스 사이의 거리 합을 최소화하는 최단 경로**(해밀턴 경로)를 찾는다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 

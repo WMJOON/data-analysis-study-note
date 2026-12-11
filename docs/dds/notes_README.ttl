@@ -105,7 +105,7 @@ doc:da-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-notes-readme/t3-r3-c2> a dds:Component ;
-    dds:hasContent "10개 폴더"@ko ;
+    dds:hasContent "11개 분야 폴더 (15종)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

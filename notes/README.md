@@ -7,5 +7,5 @@
 | 폴더 | 규모 | 구성 방식 | 바로가기 |
 |---|---|---|---|
 | **`01-concepts/`** | 12개 트랙 · 42편 | 개념 원리 · 수식 · Mermaid 차트 · 실무 체크리스트 | [개념 노트 전체 목차](01-concepts/README.md) |
-| **`02-examples/`** | 10개 폴더 | 예제별 결과표·차트 해설(`README.md`) + Python 실행 코드(`.py`) | [실습 예제 모음](02-examples/README.md) |
+| **`02-examples/`** | 11개 분야 폴더 (15종) | 예제별 결과표·차트 해설(`README.md`) + Python 실행 코드(`.py`) | [실습 예제 모음](02-examples/README.md) |
 | **`03-cases/`** | 4개 폴더 | 실무 질문 + 원문 링크 + 실행 스크립트(`run_case.py`) 통합 사례 | [실무 통합 사례집](03-cases/README.md) |

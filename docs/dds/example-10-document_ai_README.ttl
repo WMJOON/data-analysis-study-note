@@ -31,7 +31,8 @@ doc:da-example-10-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-10-readme/t3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-example-10-readme/t3-r1>,
-        <https://example.org/data/component/da-example-10-readme/t3-r2> ;
+        <https://example.org/data/component/da-example-10-readme/t3-r2>,
+        <https://example.org/data/component/da-example-10-readme/t3-r3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -88,6 +89,34 @@ doc:da-example-10-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-10-readme/t3-r2-c4> a dds:Component ;
     dds:hasContent "재무 문서 4종 OCR 신뢰도 슬라이싱(정상 vs 저화질 스캔), Confident Learning 라벨 오류 탐지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-10-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-10-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-example-10-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-example-10-readme/t3-r3-c3>,
+        <https://example.org/data/component/da-example-10-readme/t3-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-10-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-10-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. OCR CER(S/D/I) · KIE(Exact vs ANLS) · SHACL 검증](02-ocr_cer_and_kie_pipeline.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-10-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "[`02_ocr_cer_and_kie_pipeline.py`](02_ocr_cer_and_kie_pipeline.py)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-10-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "세금계산서 문자 오류율 분해, Exact vs ANLS 괴리, 산술·형식 사후 검수 게이트"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

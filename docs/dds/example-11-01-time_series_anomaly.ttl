@@ -1,0 +1,263 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-11-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-example-11-01/p1>,
+        <https://example.org/data/component/da-example-11-01/s2>,
+        <https://example.org/data/component/da-example-11-01/s5>,
+        <https://example.org/data/component/da-example-11-01/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-11-01/code13> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent "python3 notes/02-examples/11-time_series_and_survival/01_time_series_anomaly.py"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-11-01/l10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/l10-i1> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-11-01/l10-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:** 계절성이 뚜렷한 시계열에 원시 값 기준 임계값이나 Z-score를 그대로 걸면, 계절 변동 자체가 분산을 키워버려 **가장 치명적인 “성수기/주말 장애”를 아예 감지하지 못한다.** 반드시 **계절성·추세를 먼저 제거한 잔차(Residual)** 위에서 이상 탐지를 걸어야 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-11-01/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/l6-i1>,
+        <https://example.org/data/component/da-example-11-01/l6-i2>,
+        <https://example.org/data/component/da-example-11-01/l6-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-11-01/l6-i1> a dds:Component ;
+    dds:hasContent "평일 평균 `100`, 주말 평균 `160`인 강한 주간 계절성 시계열에 **진짜 장애 2건**을 주입했다:"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-11-01/l6-i2> a dds:Component ;
+    dds:hasContent "**40일차 (토요일):** `160 → 105` 급락 *(주말 기준 −55 폭락이지만, 원시 숫자만 보면 평일 평균 100과 비슷해 숨겨짐!)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-11-01/l6-i3> a dds:Component ;
+    dds:hasContent "**45일차 (목요일):** `100 → 65` 급락 *(평일 기준 −35 폭락)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-11-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: Time Series 01. 요일 계절성 분해 전 vs 후 이상 탐지(Z-score) 예제
+category: 실행 결과 해설 예제
+parent: "README.md"
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 시계열, 계절성, 이상탐지, Z-score, 잔차]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-01/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-01/p3> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · [11-time_series_and_survival/README.md](README.md) · **실행 스크립트:** [`01_time_series_anomaly.py`](01_time_series_anomaly.py)
+>
+> **대응 노트:** [시계열 예측과 이상 탐지](../../01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-01/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-01/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/code13>,
+        <https://example.org/data/component/da-example-11-01/s12-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-11-01/s12-h> a dds:Component ;
+    dds:hasContent "직접 실행해보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-11-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/p3>,
+        <https://example.org/data/component/da-example-11-01/p4>,
+        <https://example.org/data/component/da-example-11-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-11-01/s2-h> a dds:Component ;
+    dds:hasContent "Time Series 01. 요일 계절성 분해 전 vs 후 이상 탐지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-11-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/l6>,
+        <https://example.org/data/component/da-example-11-01/p7>,
+        <https://example.org/data/component/da-example-11-01/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-11-01/s5-h> a dds:Component ;
+    dds:hasContent "설정: 평일 `100` vs 주말 `160` 일매출 (8주 = 56일)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-11-01/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/l10>,
+        <https://example.org/data/component/da-example-11-01/p11>,
+        <https://example.org/data/component/da-example-11-01/s12>,
+        <https://example.org/data/component/da-example-11-01/s8-h>,
+        <https://example.org/data/component/da-example-11-01/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-11-01/s8-h> a dds:Component ;
+    dds:hasContent "원시 Z-score vs 요일 계절성 제거 후 잔차 Z-score (`|z| >= 2.5`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-11-01/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/t9-r1>,
+        <https://example.org/data/component/da-example-11-01/t9-r2>,
+        <https://example.org/data/component/da-example-11-01/t9-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-11-01/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/t9-r1-c1>,
+        <https://example.org/data/component/da-example-11-01/t9-r1-c2>,
+        <https://example.org/data/component/da-example-11-01/t9-r1-c3>,
+        <https://example.org/data/component/da-example-11-01/t9-r1-c4>,
+        <https://example.org/data/component/da-example-11-01/t9-r1-c5>,
+        <https://example.org/data/component/da-example-11-01/t9-r1-c6> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c1> a dds:Component ;
+    dds:hasContent "탐지 방식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c2> a dds:Component ;
+    dds:hasContent "탐지된 장애일"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c3> a dds:Component ;
+    dds:hasContent "TP (적발)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c4> a dds:Component ;
+    dds:hasContent "FP (오탐)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c5> a dds:Component ;
+    dds:hasContent "FN (미탐)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r1-c6> a dds:Component ;
+    dds:hasContent "해석"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/t9-r2-c1>,
+        <https://example.org/data/component/da-example-11-01/t9-r2-c2>,
+        <https://example.org/data/component/da-example-11-01/t9-r2-c3>,
+        <https://example.org/data/component/da-example-11-01/t9-r2-c4>,
+        <https://example.org/data/component/da-example-11-01/t9-r2-c5>,
+        <https://example.org/data/component/da-example-11-01/t9-r2-c6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**원시 Z-score (계절성 미제거)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c2> a dds:Component ;
+    dds:hasContent "`[]` *(0건)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c3> a dds:Component ;
+    dds:hasContent "**`0`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c4> a dds:Component ;
+    dds:hasContent "`0`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c5> a dds:Component ;
+    dds:hasContent "**`2`**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r2-c6> a dds:Component ;
+    dds:hasContent "주말·평일 차이 때문에 표준편차가 부풀어 **진짜 장애 2건 전부 놓침**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-01/t9-r3-c1>,
+        <https://example.org/data/component/da-example-11-01/t9-r3-c2>,
+        <https://example.org/data/component/da-example-11-01/t9-r3-c3>,
+        <https://example.org/data/component/da-example-11-01/t9-r3-c4>,
+        <https://example.org/data/component/da-example-11-01/t9-r3-c5>,
+        <https://example.org/data/component/da-example-11-01/t9-r3-c6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**잔차 Z-score (요일 중앙값 제거)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c2> a dds:Component ;
+    dds:hasContent "**`[40, 45]`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c3> a dds:Component ;
+    dds:hasContent "**`2`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c4> a dds:Component ;
+    dds:hasContent "**`0`**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c5> a dds:Component ;
+    dds:hasContent "**`0`**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-01/t9-r3-c6> a dds:Component ;
+    dds:hasContent "**토요일 숨은 장애(`40일차`)까지 오탐 0건으로 100% 적발**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+

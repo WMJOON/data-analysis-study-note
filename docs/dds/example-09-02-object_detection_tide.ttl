@@ -1,0 +1,377 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-09-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-example-09-02/p1>,
+        <https://example.org/data/component/da-example-09-02/s2>,
+        <https://example.org/data/component/da-example-09-02/s5>,
+        <https://example.org/data/component/da-example-09-02/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-09-02/code10> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "객체 탐지 예측 10건 + 미탐 2건 TIDE 오류 분해 (건)"
+    x-axis ["TP(성공)", "Cls(분류)", "Miss(소형미탐)", "Loc(위치)", "Dup(중복)", "Bkg(배경)"]
+    y-axis "건수" 0 --> 6
+    bar [5, 2, 2, 1, 1, 1]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-09-02/code14> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent "python3 notes/02-examples/09-computer_vision/02_object_detection_tide.py"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-09-02/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/l11-i1> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-09-02/l11-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:** “mAP가 50%다”라는 숫자 하나만으로는 무엇을 고쳐야 할지 알 수 없다. **TIDE 오류 분해**를 하면 *“중복 박스(Dup)는 NMS만 고치면 되고, 진짜 큰 손실은 소형 불량 미탐(Miss)과 분류 오류(Cls)다”*라는 개선 우선순위가 바로 나온다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-02/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/l6-i1>,
+        <https://example.org/data/component/da-example-09-02/l6-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-09-02/l6-i1> a dds:Component ;
+    dds:hasContent "3개 불량 클래스(`scratch`, `dent`, `stain`) 총 10개 정답 박스(소형 불량 2개 포함)에 대해 모델이 10개 박스를 예측했다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-02/l6-i2> a dds:Component ;
+    dds:hasContent "단순 총점은 **`Precision@0.5 = 50.0%`, `Recall@0.5 = 50.0%`**로 절반을 틀렸는데, **왜 틀렸는지** TIDE 기준으로 6종 분해했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: CV 02. 객체 탐지(Object Detection) IoU · TIDE 6종 오류 분해 예제
+category: 실행 결과 해설 예제
+parent: "README.md"
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 컴퓨터비전, 객체탐지, IoU, mAP, TIDE, 오류분해]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-02/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-02/p3> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · [09-computer_vision/README.md](README.md) · **실행 스크립트:** [`02_object_detection_tide.py`](02_object_detection_tide.py)
+>
+> **대응 비교표:** [13. 도메인·태스크별 평가지표 지도 (컴퓨터비전)](../../../docs/03-알고리즘_특성별_비교표.md#13-도메인--태스크별-평가지표-및-에러-진단-지도-cv--문서-ai--nlp)"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-02/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-02/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/code14>,
+        <https://example.org/data/component/da-example-09-02/s13-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-02/s13-h> a dds:Component ;
+    dds:hasContent "직접 실행해보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/p3>,
+        <https://example.org/data/component/da-example-09-02/p4>,
+        <https://example.org/data/component/da-example-09-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-02/s2-h> a dds:Component ;
+    dds:hasContent "CV 02. 객체 탐지(Object Detection) IoU · TIDE 6종 오류 분해"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/l6>,
+        <https://example.org/data/component/da-example-09-02/p7>,
+        <https://example.org/data/component/da-example-09-02/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-02/s5-h> a dds:Component ;
+    dds:hasContent "설정: 제조 불량 탐지 (정답 10개 · 예측 10개 · IoU 임계값 `0.5`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-02/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/code10>,
+        <https://example.org/data/component/da-example-09-02/l11>,
+        <https://example.org/data/component/da-example-09-02/p12>,
+        <https://example.org/data/component/da-example-09-02/s13>,
+        <https://example.org/data/component/da-example-09-02/s8-h>,
+        <https://example.org/data/component/da-example-09-02/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-02/s8-h> a dds:Component ;
+    dds:hasContent "TIDE 6종 오류 분해 결과"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-02/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r1>,
+        <https://example.org/data/component/da-example-09-02/t9-r2>,
+        <https://example.org/data/component/da-example-09-02/t9-r3>,
+        <https://example.org/data/component/da-example-09-02/t9-r4>,
+        <https://example.org/data/component/da-example-09-02/t9-r5>,
+        <https://example.org/data/component/da-example-09-02/t9-r6>,
+        <https://example.org/data/component/da-example-09-02/t9-r7>,
+        <https://example.org/data/component/da-example-09-02/t9-r8> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-09-02/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r1-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r1-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r1-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r1-c1> a dds:Component ;
+    dds:hasContent "오류 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r1-c2> a dds:Component ;
+    dds:hasContent "건수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r1-c3> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r1-c4> a dds:Component ;
+    dds:hasContent "실무 처방"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r2-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r2-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r2-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**TP (정답 매칭)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r2-c2> a dds:Component ;
+    dds:hasContent "`5건`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r2-c3> a dds:Component ;
+    dds:hasContent "클래스 일치 + `IoU >= 0.5`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r2-c4> a dds:Component ;
+    dds:hasContent "유지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r3-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r3-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r3-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**Cls (분류 오류)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r3-c2> a dds:Component ;
+    dds:hasContent "**`2건`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r3-c3> a dds:Component ;
+    dds:hasContent "위치는 맞췄으나 불량 종류 오분류"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r3-c4> a dds:Component ;
+    dds:hasContent "분류 헤드·라벨 경계 보강"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r4-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r4-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r4-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r4-c1> a dds:Component ;
+    dds:hasContent "**Miss (순수 미탐)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r4-c2> a dds:Component ;
+    dds:hasContent "**`2건`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r4-c3> a dds:Component ;
+    dds:hasContent "**소형 불량(20×20) 아예 못 찾음**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r4-c4> a dds:Component ;
+    dds:hasContent "입력 해상도 상향 · 소형 앵커/FPN 보강"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r5-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r5-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r5-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r5-c1> a dds:Component ;
+    dds:hasContent "**Loc (위치 어긋남)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r5-c2> a dds:Component ;
+    dds:hasContent "`1건`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r5-c3> a dds:Component ;
+    dds:hasContent "클래스는 맞으나 `0.1 <= IoU < 0.5`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r5-c4> a dds:Component ;
+    dds:hasContent "BBox 회귀 손실(CIoU/GIoU) 보강"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r6-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r6-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r6-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r6-c1> a dds:Component ;
+    dds:hasContent "**Dup (중복 박스)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r6-c2> a dds:Component ;
+    dds:hasContent "`1건`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r6-c3> a dds:Component ;
+    dds:hasContent "이미 맞춘 불량 위에 겹친 박스 추가 예측"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r6-c4> a dds:Component ;
+    dds:hasContent "**NMS IoU 임계값** 튜닝"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r7-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r7-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r7-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r7-c1> a dds:Component ;
+    dds:hasContent "**Bkg (배경 오탐)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r7-c2> a dds:Component ;
+    dds:hasContent "`1건`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r7-c3> a dds:Component ;
+    dds:hasContent "아무 불량도 없는 배경(`IoU < 0.1`)을 오탐"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r7-c4> a dds:Component ;
+    dds:hasContent "Hard Negative 학습 · 신뢰도 임계값 상향"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-02/t9-r8-c1>,
+        <https://example.org/data/component/da-example-09-02/t9-r8-c2>,
+        <https://example.org/data/component/da-example-09-02/t9-r8-c3>,
+        <https://example.org/data/component/da-example-09-02/t9-r8-c4> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-02/t9-r8-c1> a dds:Component ;
+    dds:hasContent "**Both (Cls+Loc)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r8-c2> a dds:Component ;
+    dds:hasContent "`0건`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r8-c3> a dds:Component ;
+    dds:hasContent "위치·클래스 모두 불일치"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-02/t9-r8-c4> a dds:Component ;
+    dds:hasContent "—"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

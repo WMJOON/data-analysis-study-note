@@ -4592,7 +4592,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t64-r3-c5> a dds:Component ;
-    dds:hasContent "—"@ko ;
+    dds:hasContent "[실습 09-02](../notes/02-examples/09-computer_vision/02-object_detection_tide.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -4841,7 +4841,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t66-r4-c5> a dds:Component ;
-    dds:hasContent "—"@ko ;
+    dds:hasContent "[실습 10-02](../notes/02-examples/10-document_ai/02-ocr_cer_and_kie_pipeline.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -4909,7 +4909,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t66-r6-c5> a dds:Component ;
-    dds:hasContent "—"@ko ;
+    dds:hasContent "[실습 10-02](../notes/02-examples/10-document_ai/02-ocr_cer_and_kie_pipeline.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 

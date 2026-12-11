@@ -31,7 +31,8 @@ doc:da-example-08-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-08-readme/t3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-example-08-readme/t3-r1>,
-        <https://example.org/data/component/da-example-08-readme/t3-r2> ;
+        <https://example.org/data/component/da-example-08-readme/t3-r2>,
+        <https://example.org/data/component/da-example-08-readme/t3-r3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -88,6 +89,34 @@ doc:da-example-08-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-08-readme/t3-r2-c4> a dds:Component ;
     dds:hasContent "고객상담 6개 인텐트 OLO · Fiedler Vector 대각 블록화, 조건부 엔트로피 오염 클래스 탐지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-08-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-08-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-example-08-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-example-08-readme/t3-r3-c3>,
+        <https://example.org/data/component/da-example-08-readme/t3-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-08-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-08-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 비지도 토픽 군집화 (K-Means vs DBSCAN 노이즈 분리)](02-unsupervised_topic_clustering.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-08-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "[`02_unsupervised_topic_clustering.py`](02_unsupervised_topic_clustering.py)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-08-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "라벨 없는 CS 문의 200건에서 노이즈(`-1`) 자동 분리, ARI·실루엣 비교"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

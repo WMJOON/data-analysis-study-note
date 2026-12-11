@@ -1,0 +1,122 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-11-readme a dds:Document ;
+    skos:prefLabel "11. 시계열 · 생존 분석 실습 예제 (`11-time_series_and_survival/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-example-11-readme/p1>,
+        <https://example.org/data/component/da-example-11-readme/s2> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-11-readme/p1> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · [시계열·이상탐지·생존분석 비교표](../../../docs/03-알고리즘_특성별_비교표.md#6-시계열-예측--이상-탐지--생존-분석)
+>
+> 시간축이 핵심인 **시계열 계절성 분해·이상 탐지**와 **중도절단 포함 구독 이탈 생존 분석(Kaplan-Meier)** 실습 모음입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-11-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-readme/s2-h>,
+        <https://example.org/data/component/da-example-11-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-11-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 태스크 예제"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-11-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-readme/t3-r1>,
+        <https://example.org/data/component/da-example-11-readme/t3-r2>,
+        <https://example.org/data/component/da-example-11-readme/t3-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-11-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-example-11-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-example-11-readme/t3-r1-c3>,
+        <https://example.org/data/component/da-example-11-readme/t3-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "태스크 예제 (바로 읽기)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "실행 코드"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r1-c4> a dds:Component ;
+    dds:hasContent "다루는 내용"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-example-11-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-example-11-readme/t3-r2-c3>,
+        <https://example.org/data/component/da-example-11-readme/t3-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 시계열 계절성 제거 전 vs 후 이상 탐지](01-time_series_anomaly.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "[`01_time_series_anomaly.py`](01_time_series_anomaly.py)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r2-c4> a dds:Component ;
+    dds:hasContent "요일 계절성 제거 전(`TP=0`) vs 잔차 Z-score(`TP=2, FP=0`) 장애 적발 비교"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-11-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-example-11-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-example-11-readme/t3-r3-c3>,
+        <https://example.org/data/component/da-example-11-readme/t3-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-11-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 구독 이탈 Kaplan-Meier 생존 곡선](02-survival_kaplan_meier.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "[`02_survival_kaplan_meier.py`](02_survival_kaplan_meier.py)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-11-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "우측 중도절단 포함 온보딩 완료(`83.7%`) vs 미완료(`41.3%`) 생존확률 비교"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

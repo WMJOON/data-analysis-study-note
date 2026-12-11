@@ -9,3 +9,4 @@
 | 번호 | 태스크 예제 (바로 읽기) | 실행 코드 | 다루는 내용 |
 |---|---|---|---|
 | 1 | [01. OCR Error Slicing · Confident Learning 라벨 오류 탐지](01-ocr_slicing_confident_learning.md) | [`01_ocr_slicing_confident_learning.py`](01_ocr_slicing_confident_learning.py) | 재무 문서 4종 OCR 신뢰도 슬라이싱(정상 vs 저화질 스캔), Confident Learning 라벨 오류 탐지 |
+| 2 | [02. OCR CER(S/D/I) · KIE(Exact vs ANLS) · SHACL 검증](02-ocr_cer_and_kie_pipeline.md) | [`02_ocr_cer_and_kie_pipeline.py`](02_ocr_cer_and_kie_pipeline.py) | 세금계산서 문자 오류율 분해, Exact vs ANLS 괴리, 산술·형식 사후 검수 게이트 |

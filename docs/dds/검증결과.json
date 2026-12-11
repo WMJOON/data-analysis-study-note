@@ -1,6 +1,6 @@
 {
-  "total": 80,
-  "passed": 80,
+  "total": 86,
+  "passed": 86,
   "failed": 0,
   "results": [
     {
@@ -481,6 +481,42 @@
       "source": "notes/README.md",
       "ttl": "docs/dds/notes_README.ttl",
       "doc_id": "da-notes-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/08-natural_language_processing/02-unsupervised_topic_clustering.md",
+      "ttl": "docs/dds/example-08-02-unsupervised_topic_clustering.ttl",
+      "doc_id": "da-example-08-02",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/09-computer_vision/02-object_detection_tide.md",
+      "ttl": "docs/dds/example-09-02-object_detection_tide.ttl",
+      "doc_id": "da-example-09-02",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/10-document_ai/02-ocr_cer_and_kie_pipeline.md",
+      "ttl": "docs/dds/example-10-02-ocr_cer_and_kie_pipeline.ttl",
+      "doc_id": "da-example-10-02",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/11-time_series_and_survival/README.md",
+      "ttl": "docs/dds/example-11-time_series_and_survival_README.ttl",
+      "doc_id": "da-example-11-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/11-time_series_and_survival/01-time_series_anomaly.md",
+      "ttl": "docs/dds/example-11-01-time_series_anomaly.ttl",
+      "doc_id": "da-example-11-01",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/11-time_series_and_survival/02-survival_kaplan_meier.md",
+      "ttl": "docs/dds/example-11-02-survival_kaplan_meier.ttl",
+      "doc_id": "da-example-11-02",
       "conforms": true
     }
   ]

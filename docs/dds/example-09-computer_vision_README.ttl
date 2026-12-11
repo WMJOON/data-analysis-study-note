@@ -31,7 +31,8 @@ doc:da-example-09-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-09-readme/t3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-example-09-readme/t3-r1>,
-        <https://example.org/data/component/da-example-09-readme/t3-r2> ;
+        <https://example.org/data/component/da-example-09-readme/t3-r2>,
+        <https://example.org/data/component/da-example-09-readme/t3-r3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -88,6 +89,34 @@ doc:da-example-09-readme a dds:Document ;
 
 <https://example.org/data/component/da-example-09-readme/t3-r2-c4> a dds:Component ;
     dds:hasContent "동물·탈것 Superclass Fine/Coarse 오류 분해, 재학습 없는 사후 로짓 보정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-example-09-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-example-09-readme/t3-r3-c3>,
+        <https://example.org/data/component/da-example-09-readme/t3-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 객체 탐지 IoU · TIDE 6종 오류 분해](02-object_detection_tide.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "[`02_object_detection_tide.py`](02_object_detection_tide.py)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "제조 불량 탐지 Precision/Recall@0.5를 Cls·Loc·Dup·Bkg·Miss로 정량 분해"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

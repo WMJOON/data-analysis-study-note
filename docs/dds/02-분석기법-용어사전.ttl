@@ -1922,13 +1922,15 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
 
 <https://example.org/data/component/da-doc-02/t6> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-doc-02/t6-r1>,
+        <https://example.org/data/component/da-doc-02/t6-r10>,
         <https://example.org/data/component/da-doc-02/t6-r2>,
         <https://example.org/data/component/da-doc-02/t6-r3>,
         <https://example.org/data/component/da-doc-02/t6-r4>,
         <https://example.org/data/component/da-doc-02/t6-r5>,
         <https://example.org/data/component/da-doc-02/t6-r6>,
         <https://example.org/data/component/da-doc-02/t6-r7>,
-        <https://example.org/data/component/da-doc-02/t6-r8> ;
+        <https://example.org/data/component/da-doc-02/t6-r8>,
+        <https://example.org/data/component/da-doc-02/t6-r9> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -1963,6 +1965,40 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
 
 <https://example.org/data/component/da-doc-02/t6-r1-c5> a dds:Component ;
     dds:hasContent "관련 노트"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-02/t6-r10-c1>,
+        <https://example.org/data/component/da-doc-02/t6-r10-c2>,
+        <https://example.org/data/component/da-doc-02/t6-r10-c3>,
+        <https://example.org/data/component/da-doc-02/t6-r10-c4>,
+        <https://example.org/data/component/da-doc-02/t6-r10-c5> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-02/t6-r10-c1> a dds:Component ;
+    dds:hasContent "**LTV / CAC**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r10-c2> a dds:Component ;
+    dds:hasContent "Lifetime Value / Customer Acquisition Cost"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r10-c3> a dds:Component ;
+    dds:hasContent "고객 생애 가치 / 고객 획득 비용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r10-c4> a dds:Component ;
+    dds:hasContent "고객 1명이 평생 주는 이익 vs 데려오는 비용 (단위 경제성)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r10-c5> a dds:Component ;
+    dds:hasContent "[Track 2-03](../notes/01-concepts/02-metric-design/03-수익화_지표_ARPU_LTV_CAC.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2112,27 +2148,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t6-r6-c1> a dds:Component ;
-    dds:hasContent "**IQR**"@ko ;
+    dds:hasContent "**QoQ / YoY**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r6-c2> a dds:Component ;
-    dds:hasContent "Interquartile Range"@ko ;
+    dds:hasContent "Quarter-over-Quarter / Year-over-Year"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r6-c3> a dds:Component ;
-    dds:hasContent "사분위 범위"@ko ;
+    dds:hasContent "전분기 대비 / 전년 동기 대비"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r6-c4> a dds:Component ;
-    dds:hasContent "상위·하위 25%를 뺀 중간 50%의 폭 ($Q_3 - Q_1$), 이상치에 강함"@ko ;
+    dds:hasContent "단기 분기 성장 속도(QoQ) vs 계절성을 제거한 연간 성장 비교(YoY)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r6-c5> a dds:Component ;
-    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2146,27 +2182,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t6-r7-c1> a dds:Component ;
-    dds:hasContent "**ARPU / ARPPU**"@ko ;
+    dds:hasContent "**TTM / LTM / YTD**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r7-c2> a dds:Component ;
-    dds:hasContent "Average Revenue Per (Paying) User"@ko ;
+    dds:hasContent "Trailing 12 Months / Year-to-Date"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r7-c3> a dds:Component ;
-    dds:hasContent "(유료) 사용자당 평균 매출"@ko ;
+    dds:hasContent "직전 12개월 누적 / 연초 누적"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r7-c4> a dds:Component ;
-    dds:hasContent "전체/유료 고객 1인당 평균 매출"@ko ;
+    dds:hasContent "계절성을 지운 최신 연간 실적(TTM)과 올해 목표 대비 누적 진척률(YTD)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r7-c5> a dds:Component ;
-    dds:hasContent "[Track 2-03](../notes/01-concepts/02-metric-design/03-수익화_지표_ARPU_LTV_CAC.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2180,26 +2216,60 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t6-r8-c1> a dds:Component ;
-    dds:hasContent "**LTV / CAC**"@ko ;
+    dds:hasContent "**IQR**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r8-c2> a dds:Component ;
-    dds:hasContent "Lifetime Value / Customer Acquisition Cost"@ko ;
+    dds:hasContent "Interquartile Range"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r8-c3> a dds:Component ;
-    dds:hasContent "고객 생애 가치 / 고객 획득 비용"@ko ;
+    dds:hasContent "사분위 범위"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r8-c4> a dds:Component ;
-    dds:hasContent "고객 1명이 평생 주는 이익 vs 데려오는 비용 (단위 경제성)"@ko ;
+    dds:hasContent "상위·하위 25%를 뺀 중간 50%의 폭 ($Q_3 - Q_1$), 이상치에 강함"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t6-r8-c5> a dds:Component ;
+    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-02/t6-r9-c1>,
+        <https://example.org/data/component/da-doc-02/t6-r9-c2>,
+        <https://example.org/data/component/da-doc-02/t6-r9-c3>,
+        <https://example.org/data/component/da-doc-02/t6-r9-c4>,
+        <https://example.org/data/component/da-doc-02/t6-r9-c5> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-02/t6-r9-c1> a dds:Component ;
+    dds:hasContent "**ARPU / ARPPU**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r9-c2> a dds:Component ;
+    dds:hasContent "Average Revenue Per (Paying) User"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r9-c3> a dds:Component ;
+    dds:hasContent "(유료) 사용자당 평균 매출"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r9-c4> a dds:Component ;
+    dds:hasContent "전체/유료 고객 1인당 평균 매출"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t6-r9-c5> a dds:Component ;
     dds:hasContent "[Track 2-03](../notes/01-concepts/02-metric-design/03-수익화_지표_ARPU_LTV_CAC.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .

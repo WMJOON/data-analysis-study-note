@@ -346,7 +346,7 @@ $$"""@ko ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-t01-04/s16-h> a dds:Component ;
-    dds:hasContent "4.3 비교 기준 고르기: DoD · WoW · MoM · YoY"@ko ;
+    dds:hasContent "4.3 비교 기준 고르기: DoD · WoW · MoM · QoQ · YoY · TTM"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -603,7 +603,10 @@ $$"""@ko ;
         <https://example.org/data/component/da-t01-04/t18-r2>,
         <https://example.org/data/component/da-t01-04/t18-r3>,
         <https://example.org/data/component/da-t01-04/t18-r4>,
-        <https://example.org/data/component/da-t01-04/t18-r5> ;
+        <https://example.org/data/component/da-t01-04/t18-r5>,
+        <https://example.org/data/component/da-t01-04/t18-r6>,
+        <https://example.org/data/component/da-t01-04/t18-r7>,
+        <https://example.org/data/component/da-t01-04/t18-r8> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
@@ -728,22 +731,106 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-t01-04/t18-r5-c1> a dds:Component ;
-    dds:hasContent "**YoY** *(Year-over-Year)*"@ko ;
+    dds:hasContent "**QoQ** *(Quarter-over-Quarter)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-04/t18-r5-c2> a dds:Component ;
-    dds:hasContent "작년 같은 달/주 vs 올해"@ko ;
+    dds:hasContent "직전 분기 vs 이번 분기"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-04/t18-r5-c3> a dds:Component ;
-    dds:hasContent "계절성이 강한 커머스·여행·교육·유통"@ko ;
+    dds:hasContent "분기 실적·OKR 리뷰, B2B 영업·SaaS 성장 속도"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-04/t18-r5-c4> a dds:Component ;
+    dds:hasContent "4분기 성수기(블프·연말 예산 소진) → 1분기 비수기 계절성에 취약"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r6-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r6-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r6-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r6-c1> a dds:Component ;
+    dds:hasContent "**YoY** *(Year-over-Year)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r6-c2> a dds:Component ;
+    dds:hasContent "작년 같은 달/분기 vs 올해"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r6-c3> a dds:Component ;
+    dds:hasContent "계절성이 강한 커머스·여행·교육·유통"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r6-c4> a dds:Component ;
     dds:hasContent "작년 해당 시점에 특수 이벤트(예: 설날 위치 이동)가 있었는지 확인"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r7-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r7-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r7-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r7-c1> a dds:Component ;
+    dds:hasContent "**TTM / LTM** *(Trailing / Last 12 Months)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r7-c2> a dds:Component ;
+    dds:hasContent "**직전 12개월 합계** *(매달 창을 한 달씩 밀며 갱신)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r7-c3> a dds:Component ;
+    dds:hasContent "연간 계절성을 완전히 지운 **최신 연간 규모·밸류에이션(매출·이익)** 파악"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r7-c4> a dds:Component ;
+    dds:hasContent "12개월을 묶으므로 최근 1~2개월의 급변(변곡점) 반영이 느림 *(Lag)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r8-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r8-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r8-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r8-c4> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r8-c1> a dds:Component ;
+    dds:hasContent "**YTD** *(Year-to-Date)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r8-c2> a dds:Component ;
+    dds:hasContent "올해 1월 1일 ~ 현재 누적"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r8-c3> a dds:Component ;
+    dds:hasContent "연간 목표(예산·매출) 대비 진척률 점검"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r8-c4> a dds:Component ;
+    dds:hasContent "작년 동기간(YTD YoY)과 함께 봐야 계절성 왜곡 방지"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

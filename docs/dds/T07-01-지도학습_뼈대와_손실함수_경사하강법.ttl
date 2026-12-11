@@ -66,7 +66,7 @@ doc:da-t07-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-01/l17-i4> a dds:Component ;
-    dds:hasContent "너무 크면: 계곡 양쪽 벽을 튕기며 **발산(오차 폭증)**한다."@ko ;
+    dds:hasContent "너무 크면: 계곡 양쪽 벽을 튕기며 **발산**(오차 폭증)한다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
@@ -112,12 +112,12 @@ doc:da-t07-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-01/l28-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 학습 오차와 검증(Test) 오차를 항상 나란히 본다. 둘 다 높으면 **과소적합(모델/피처 보강)**, 학습은 낮은데 검증이 높으면 **과적합(정규화·데이터 추가·단순화)**이다."@ko ;
+    dds:hasContent "**보는 법 (How):** 학습 오차와 검증(Test) 오차를 항상 나란히 본다. 둘 다 높으면 **과소적합(모델/피처 보강)**, 학습은 낮은데 검증이 높으면 **과적합**(정규화·데이터 추가·단순화)이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-01/l28-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 학습 데이터 정확도 99%는 실력이 아니라 **기출문제 통암기(과적합)**일 가능성이 높다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 학습 데이터 정확도 99%는 실력이 아니라 **기출문제 통암기**(과적합)일 가능성이 높다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -155,7 +155,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t07-01/p15> a dds:Component ;
     dds:hasContent """파라미터 $\\theta$를 어떻게 고쳐야 손실 $\\mathcal{L}(\\theta)$가 줄어들까?
-현재 위치에서 **기울기(미분값, $\\nabla \\mathcal{L}$)**를 구해 **기울기의 반대 방향(내리막)**으로 한 걸음씩 내려간다."""@ko ;
+현재 위치에서 **기울기**(미분값, $\\nabla \\mathcal{L}$)를 구해 **기울기의 반대 방향**(내리막)으로 한 걸음씩 내려간다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -172,7 +172,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-01/p20> a dds:Component ;
-    dds:hasContent "머신러닝의 목표는 “학습 데이터(Train)를 외우는 것”이 아니라 **“처음 보는 데이터(Test)를 잘 맞추는 것(일반화, Generalization)”**이다."@ko ;
+    dds:hasContent "머신러닝의 목표는 “학습 데이터(Train)를 외우는 것”이 아니라 “**처음 보는 데이터(Test)를 잘 맞추는 것(일반화, Generalization)**”이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -209,7 +209,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-01/p6> a dds:Component ;
-    dds:hasContent "선형회귀든 XGBoost든 딥러닝이든, 지도학습(Supervised Learning)은 **“입력 $X$로 정답 $y$를 맞추는 함수 $f_\\theta(X)$를 찾되, 틀린 정도(손실함수)가 최소가 되도록 파라미터 $\\theta$를 조정하는 과정”**이다."@ko ;
+    dds:hasContent "선형회귀든 XGBoost든 딥러닝이든, 지도학습(Supervised Learning)은 “**입력 $X$로 정답 $y$를 맞추는 함수 $f_\\theta(X)$를 찾되, 틀린 정도(손실함수)가 최소가 되도록 파라미터 $\\theta$를 조정하는 과정**”이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

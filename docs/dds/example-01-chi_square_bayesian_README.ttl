@@ -47,7 +47,7 @@ doc:da-example-01-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-01-readme/l18-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** 빈도주의는 `0.0516`을 단순히 \"기각 실패\"로 자르지만, 베이즈는 **\"97.4% 확률로 승리하고 틀려도 기대 손실이 0.02%p\"**라는 직관적인 의사결정 근거를 제공한다."@ko ;
+    dds:hasContent "**핵심 교훈:** 빈도주의는 `0.0516`을 단순히 \"기각 실패\"로 자르지만, 베이즈는 \"**97.4% 확률로 승리하고 틀려도 기대 손실이 0.02%p**\"라는 직관적인 의사결정 근거를 제공한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 

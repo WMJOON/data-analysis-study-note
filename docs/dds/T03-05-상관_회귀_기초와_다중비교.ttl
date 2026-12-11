@@ -43,7 +43,7 @@ doc:da-t03-05 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-05/l15-i3> a dds:Component ;
-    dds:hasContent "**주의:** 회귀식의 기울기가 유의하다고 해서 **$x$가 $y$의 원인(인과)**이라는 보장은 없다. *(→ Track 5 인과 추론)*"@ko ;
+    dds:hasContent "**주의:** 회귀식의 기울기가 유의하다고 해서 **$x$가 $y$의 원인**(인과)이라는 보장은 없다. *(→ Track 5 인과 추론)*"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -77,7 +77,7 @@ doc:da-t03-05 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-05/l24-i2> a dds:Component ;
-    dds:hasContent "**보정:** 여러 개를 동시에 비교해야 한다면 **본페로니 보정**이나 **FDR(Benjamini-Hochberg)**을 적용한다."@ko ;
+    dds:hasContent "**보정:** 여러 개를 동시에 비교해야 한다면 **본페로니 보정**이나 **FDR**(Benjamini-Hochberg)을 적용한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -100,7 +100,7 @@ doc:da-t03-05 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-05/l29-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 빈도주의 p-value는 “단 한 번, 정해진 표본 크기에서 검정한다”는 약속 위에서 작동한다. 매일 훔쳐보며 조기 종료하려면 순차 검정이나 **베이즈 접근(Track 4)**을 고려해야 한다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 빈도주의 p-value는 “단 한 번, 정해진 표본 크기에서 검정한다”는 약속 위에서 작동한다. 매일 훔쳐보며 조기 종료하려면 순차 검정이나 **베이즈 접근**(Track 4)을 고려해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -121,7 +121,7 @@ tags: [학습자료, 데이터분석, 기초통계, 상관계수, 선형회귀, 
 
 <https://example.org/data/component/da-t03-05/p10> a dds:Component ;
     dds:hasContent """> [!warning] 상관계수만 보지 말고 반드시 산점도(Scatter Plot)를 확인한다
-> 유명한 **앤스콤의 4중주(Anscombe's Quartet)**처럼, 평균·표준편차·피어슨 상관계수(`r = 0.816`)가 소수점 둘째 자리까지 완전히 똑같아도 실제 점들의 모양은 직선·곡선·이상치 1개짜리로 전혀 다를 수 있다."""@ko ;
+> 유명한 **앤스콤의 4중주**(Anscombe's Quartet)처럼, 평균·표준편차·피어슨 상관계수(`r = 0.816`)가 소수점 둘째 자리까지 완전히 똑같아도 실제 점들의 모양은 직선·곡선·이상치 1개짜리로 전혀 다를 수 있다."""@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 
@@ -131,7 +131,7 @@ tags: [학습자료, 데이터분석, 기초통계, 상관계수, 선형회귀, 
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-05/p13> a dds:Component ;
-    dds:hasContent "상관이 “얼마나 같이 움직이는가(방향·강도)”만 말한다면, **선형회귀(Linear Regression)**는 **“$x$가 1단위 늘 때 $y$가 평균적으로 얼마나 변하는가(기울기 $b$)”**를 추정한다."@ko ;
+    dds:hasContent "상관이 “얼마나 같이 움직이는가(방향·강도)”만 말한다면, **선형회귀**(Linear Regression)는 “변수 $x$가 1단위 늘 때 $y$가 **평균적으로 얼마나 변하는가(기울기 $b$)**”를 추정한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -148,7 +148,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-05/p18> a dds:Component ;
-    dds:hasContent """유의수준 $\\alpha = 0.05$는 **“효과가 전혀 없어도 20번 중 1번은 우연히 유의하게 나온다”**는 뜻이다.
+    dds:hasContent """유의수준 $\\alpha = 0.05$는 “**효과가 전혀 없어도 20번 중 1번은 우연히 유의하게 나온다**”는 뜻이다.
 만약 효과가 0인 지표 20개를 동시에 검정하면, **적어도 1개 이상에서 가짜 유의성(거짓 양성)이 나올 확률**은:"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
@@ -374,7 +374,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t03-05/t7-r3-c2> a dds:Component ;
-    dds:hasContent "값 대신 **순위(Rank)**의 단조 관계"@ko ;
+    dds:hasContent "값 대신 **순위**(Rank)의 단조 관계"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

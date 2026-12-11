@@ -94,7 +94,7 @@ doc:da-t07-06 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-06/l26-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** SHAP은 **“모델이 무엇을 보고 예측했는가(상관 기반 기여도)”**를 설명할 뿐 **“그 피처를 바꾸면 현실 결과가 바뀐다(인과)”**를 증명하지 않는다. 인과 개입 효과는 Track 5(실험·인과 추론)로 검증해야 한다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** SHAP은 “**모델이 무엇을 보고 예측했는가(상관 기반 기여도)**”를 설명할 뿐 “**그 피처를 바꾸면 현실 결과가 바뀐다(인과)**”를 증명하지 않는다. 인과 개입 효과는 Track 5(실험·인과 추론)로 검증해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -114,7 +114,7 @@ tags: [학습자료, 데이터분석, 머신러닝, SHAP, 모델해석, Permutat
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-06/p11> a dds:Component ;
-    dds:hasContent "어떤 고객 1명의 예측값 $f(x)$는 **전체 평균 예측값(기준선, $\\phi_0$)**에 **각 피처의 기여도($\\phi_j$)**를 정확히 더한 합으로 분해된다:"@ko ;
+    dds:hasContent "어떤 고객 1명의 예측값 $f(x)$는 **전체 평균 예측값**(기준선, $\\phi_0$)에 **각 피처의 기여도**($\\phi_j$)를 정확히 더한 합으로 분해된다:"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -386,7 +386,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t07-06/t8-r4-c2> a dds:Component ;
-    dds:hasContent "게임이론의 **섀플리 값(Shapley Value)**으로 각 피처가 예측값을 기준선 대비 **얼마나 올리고 내렸는지** 공정하게 분배"@ko ;
+    dds:hasContent "게임이론의 **섀플리 값**(Shapley Value)으로 각 피처가 예측값을 기준선 대비 **얼마나 올리고 내렸는지** 공정하게 분배"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

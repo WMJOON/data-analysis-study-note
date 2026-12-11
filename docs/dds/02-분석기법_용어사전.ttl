@@ -1879,7 +1879,7 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t27-r6-c4> a dds:Component ;
-    dds:hasContent "같은 평가셋(대응표본)에서 두 모델의 답이 **갈린 문항($b, c$)**만으로 우열 검정"@ko ;
+    dds:hasContent "같은 평가셋(대응표본)에서 두 모델의 답이 **갈린 문항**($b, c$)만으로 우열 검정"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

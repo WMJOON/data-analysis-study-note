@@ -26,7 +26,7 @@ doc:da-t06-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t06-01/l20-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** **거리 기반(K-Means·KNN)**이나 **분산 기반(PCA·Ridge/Lasso)** 기법 앞에는 표준화가 들어가 있는지 가장 먼저 확인한다. *(트리 기반 모델인 랜덤포레스트·XGBoost는 스케일링에 둔감하다.)*"@ko ;
+    dds:hasContent "**보는 법 (How):** **거리 기반**(K-Means·KNN)이나 **분산 기반(PCA·Ridge/Lasso)** 기법 앞에는 표준화가 들어가 있는지 가장 먼저 확인한다. *(트리 기반 모델인 랜덤포레스트·XGBoost는 스케일링에 둔감하다.)*"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -54,7 +54,7 @@ doc:da-t06-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t06-01/l7-i3> a dds:Component ;
-    dds:hasContent "공분산 행렬의 단위를 없애 `-1 ~ +1`로 정규화한 표가 **상관행렬(Correlation Matrix)**이다."@ko ;
+    dds:hasContent "공분산 행렬의 단위를 없애 `-1 ~ +1`로 정규화한 표가 **상관행렬**(Correlation Matrix)이다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -121,7 +121,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t06-01/p6> a dds:Component ;
-    dds:hasContent "변수가 2개 이상(예: `연봉`, `방문횟수`, `체류시간`, `구매금액`)일 때, 각 변수가 **얼마나 퍼져 있는지(분산)**와 **서로 얼마나 같이 움직이는지(공분산)**를 한 표에 모아둔 것이 **공분산 행렬(Covariance Matrix)**이다."@ko ;
+    dds:hasContent "변수가 2개 이상(예: `연봉`, `방문횟수`, `체류시간`, `구매금액`)일 때, 각 변수가 **얼마나 퍼져 있는지**(분산)와 **서로 얼마나 같이 움직이는지**(공분산)를 한 표에 모아둔 것이 **공분산 행렬**(Covariance Matrix)이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

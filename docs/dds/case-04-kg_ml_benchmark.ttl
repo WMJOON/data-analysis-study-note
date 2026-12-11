@@ -65,7 +65,7 @@ doc:da-case-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-case-04/l10-i3> a dds:Component ;
-    dds:hasContent "공정한 조건(최신 Cross-Entropy 손실, Negative Sampling, N3 정규화, 하이퍼파라미터 탐색)으로 다시 학습했더니 **구형 `ComplEx`·`DistMult`·`RESCAL`이 신형 `RotatE`와 거의 동급(MRR `0.34~0.35`)**까지 올라왔다."@ko ;
+    dds:hasContent "공정한 조건(최신 Cross-Entropy 손실, Negative Sampling, N3 정규화, 하이퍼파라미터 탐색)으로 다시 학습했더니 **구형 `ComplEx`·`DistMult`·`RESCAL`이 신형 `RotatE`와 거의 동급**(MRR `0.34~0.35`)까지 올라왔다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -158,14 +158,14 @@ tags: [학습자료, 데이터분석, 사례, KGE, GNN, 벤치마크, FB15k-237,
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-case-04/p15> a dds:Component ;
-    dds:hasContent "KG ML 비용은 **“메모리(VRAM)는 엔티티 수($N$) × 차원($d$), 학습 시간은 트리플 수($T$) × 음성 샘플 수($k$)”**로 결정된다."@ko ;
+    dds:hasContent "KG ML 비용은 “**메모리(VRAM)는 엔티티 수($N$) × 차원($d$), 학습 시간은 트리플 수($T$) × 음성 샘플 수($k$)**”로 결정된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-case-04/p18> a dds:Component ;
     dds:hasContent """> **실무 병목 포인트:**
-> - **GNN 이웃 폭발**(Neighbor Explosion): 평균 차수가 20인 그래프에서 3-hop GNN을 돌리면 노드 1개 추론에 $20^3 = 8,000$개 이웃을 불러와야 한다. 그래서 실전 GNN은 보통 **2-hop + 이웃 샘플링(GraphSAGE)**으로 제한한다.
-> - **가성비 기준선:** 정형 피처(매출·이력 등)가 함께 있는 기업 문제라면 **1,000만 트리플까지도 CPU만으로 수 분 만에 끝나는 `온톨로지 추론 + LightGBM`**이 압도적으로 경제적이다."""@ko ;
+> - **GNN 이웃 폭발**(Neighbor Explosion): 평균 차수가 20인 그래프에서 3-hop GNN을 돌리면 노드 1개 추론에 $20^3 = 8,000$개 이웃을 불러와야 한다. 그래서 실전 GNN은 보통 **2-hop + 이웃 샘플링**(GraphSAGE)으로 제한한다.
+> - **가성비 기준선:** 정형 피처(매출·이력 등)가 함께 있는 기업 문제라면 **1,000만 트리플까지도 CPU만으로 수 분 만에 끝나는** `온톨로지 추론 + LightGBM`이 압도적으로 경제적이다."""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 

@@ -37,7 +37,7 @@ doc:da-t12-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t12-01/l14-i2> a dds:Component ;
-    dds:hasContent "**소표본 규칙 ($b + c < 25$):** 카이제곱 근사 대신 **정확 이항검정(Exact Binomial Test, 동전 12번 던져 앞면이 10번 이상 또는 2번 이하 나올 확률)**을 쓰는 것이 정석이다 (`p = 0.0386`)."@ko ;
+    dds:hasContent "**소표본 규칙 ($b + c < 25$):** 카이제곱 근사 대신 **정확 이항검정**(Exact Binomial Test, 동전 12번 던져 앞면이 10번 이상 또는 2번 이하 나올 확률)을 쓰는 것이 정석이다 (`p = 0.0386`)."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -84,7 +84,7 @@ doc:da-t12-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t12-01/l27-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 같은 평가셋에서 두 모델/프롬프트를 비교할 때는 **대응표본 검정(McNemar's Test / Paired Bootstrap)**을 써야 문항 난이도 노이즈를 상쇄해 검정력을 높일 수 있다."@ko ;
+    dds:hasContent "**원리 (What):** 같은 평가셋에서 두 모델/프롬프트를 비교할 때는 **대응표본 검정**(McNemar's Test / Paired Bootstrap)을 써야 문항 난이도 노이즈를 상쇄해 검정력을 높일 수 있다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -120,7 +120,7 @@ tags: [학습자료, 데이터분석, LLM평가, Evals, 맥니마검정, McNemar
 
 <https://example.org/data/component/da-t12-01/p12> a dds:Component ;
     dds:hasContent """둘 다 맞춘 76문항($a$)과 둘 다 틀린 12문항($d$)은 두 모델의 우열을 가리지 못한다.
-진짜 승부는 **결과가 갈린 12문항($b = 2$ vs $c = 10$)**에서 난다!"""@ko ;
+진짜 승부는 **결과가 갈린 12문항**($b = 2$ vs $c = 10$)에서 난다!"""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -147,7 +147,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t12-01/p20> a dds:Component ;
-    dds:hasContent "이때 분포 가정 없이 컴퓨터 재표집으로 신뢰구간을 구하는 방법이 **부트스트랩(Bootstrap)**이다."@ko ;
+    dds:hasContent "이때 분포 가정 없이 컴퓨터 재표집으로 신뢰구간을 구하는 방법이 **부트스트랩**(Bootstrap)이다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -175,14 +175,14 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t12-01/p6> a dds:Component ;
     dds:hasContent """LLM 프롬프트나 에이전트를 고친 뒤 **똑같은 100문항 평가셋**에 돌려보니 정답률이 `78% → 86%`로 올랐다.
-이때 **Track 3의 일반 카이제곱 검정(2×2 독립성 검정)**을 쓰면 `p = 0.14`가 나와 “유의하지 않다”고 오판할 수 있다."""@ko ;
+이때 **Track 3의 일반 카이제곱 검정**(2×2 독립성 검정)을 쓰면 `p = 0.14`가 나와 “유의하지 않다”고 오판할 수 있다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t12-01/p7> a dds:Component ;
     dds:hasContent """**왜 일반 카이제곱을 쓰면 안 되나?**
 일반 카이제곱은 A와 B가 **서로 다른 100명**을 테스트했다고 가정(독립표본)한다.
-하지만 Eval 벤치마크는 **똑같은 100문항**을 A와 B에 둘 다 풀린 **대응표본(Paired Sample)**이다!"""@ko ;
+하지만 Eval 벤치마크는 **똑같은 100문항**을 A와 B에 둘 다 풀린 **대응표본**(Paired Sample)이다!"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

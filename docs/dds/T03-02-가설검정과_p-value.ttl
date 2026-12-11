@@ -57,7 +57,7 @@ doc:da-t03-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-02/l37-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 지표가 **범주/비율이면 카이제곱**, **연속형 평균이면 t-검정·ANOVA**를 고르고, 결과는 항상 **p-value(우연 여부) + 효과 크기(실제 차이 폭)**를 함께 읽는다."@ko ;
+    dds:hasContent "**보는 법 (How):** 지표가 **범주/비율이면 카이제곱**, **연속형 평균이면 t-검정·ANOVA**를 고르고, 결과는 항상 **p-value(우연 여부) + 효과 크기**(실제 차이 폭)를 함께 읽는다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -136,8 +136,8 @@ tags: [학습자료, 데이터분석, 기초통계, 가설검정, p-value, 검�
 
 <https://example.org/data/component/da-t03-02/p21> a dds:Component ;
     dds:hasContent """**정답은 3번만 맞다.**
-- 1번과 2번은 조건부 확률의 방향을 뒤집은 대표적 오해다. p-value는 “가설이 맞을 확률”이 아니라 **“차이가 없다는 가정하에 데이터가 나올 확률”**이다.
-- 또한 `p = 0.25`라고 해서 “차이가 없다”고 증명된 것도 아니다. 단지 **“차이가 있다고 말하기엔 증거(또는 표본)가 부족하다”**는 뜻이다."""@ko ;
+- 1번과 2번은 조건부 확률의 방향을 뒤집은 대표적 오해다. p-value는 “가설이 맞을 확률”이 아니라 “**차이가 없다는 가정하에 데이터가 나올 확률**”이다.
+- 또한 `p = 0.25`라고 해서 “차이가 없다”고 증명된 것도 아니다. 단지 “**차이가 있다고 말하기엔 증거(또는 표본)가 부족하다**”는 뜻이다."""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -155,7 +155,7 @@ tags: [학습자료, 데이터분석, 기초통계, 가설검정, p-value, 검�
     dds:hasContent """> [!warning] 표본이 아주 크면 사소한 차이도 `p < 0.001`이 된다
 > 방문자 100만 명짜리 실험에서 전환율이 `10.00% → 10.08%`(+0.08%p) 변하면 p-value는 `0.001` 미만으로 “통계적으로 매우 유의”하게 나온다.
 > 하지만 이 +0.08%p를 얻기 위해 개발·유지보수 비용이 더 든다면 **실무적으로는 의미 없는 차이**다.
-> 따라서 항상 **p-value(우연 여부)**와 **효과 크기(Effect Size: 실제로 얼마나 큰 차이인가)**를 같이 본다."""@ko ;
+> 따라서 항상 **p-value**(우연 여부)와 **효과 크기**(Effect Size: 실제로 얼마나 큰 차이인가)를 같이 본다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -203,7 +203,7 @@ tags: [학습자료, 데이터분석, 기초통계, 가설검정, p-value, 검�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-02/p9> a dds:Component ;
-    dds:hasContent """**가설검정(Hypothesis Testing)**은 바로 이 질문에 숫자로 답하는 절차다.
+    dds:hasContent """**가설검정**(Hypothesis Testing)은 바로 이 질문에 숫자로 답하는 절차다.
 > “원래 아무 차이가 없는데도, 우연히 이 정도(또는 더 큰) 차이가 나올 확률이 얼마나 되는가?”"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .

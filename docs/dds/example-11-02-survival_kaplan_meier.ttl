@@ -47,7 +47,7 @@ doc:da-example-11-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-example-11-02/l11-i3> a dds:Component ;
-    dds:hasContent "Kaplan-Meier 곡선은 매 시점 남아 있는 **위험집단($n_i$)** 기준으로 조건부 생존확률을 곱해 나가므로, **“온보딩 미완료 고객은 3개월 만에 절반 가까이 이탈하고 5개월 생존율이 절반 이하(`41.3%` vs `83.7%`)로 떨어진다”**는 사실을 편향 없이 보여준다."@ko ;
+    dds:hasContent "Kaplan-Meier 곡선은 매 시점 남아 있는 **위험집단($n_i$)** 기준으로 조건부 생존확률을 곱해 나가므로, “**온보딩 미완료 고객은 3개월 만에 절반 가까이 이탈하고 5개월 생존율이 절반 이하(`41.3%` vs `83.7%`)로 떨어진다**”는 사실을 편향 없이 보여준다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 

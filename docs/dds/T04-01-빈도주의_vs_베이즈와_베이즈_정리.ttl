@@ -62,12 +62,12 @@ doc:da-t04-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t04-01/l26-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 베이즈 정리는 **사전 믿음(Prior)**에 **새 데이터의 증거(Likelihood)**를 곱해 **갱신된 믿음(Posterior)**을 얻는 확률 업데이트 규칙이다."@ko ;
+    dds:hasContent "**원리 (What):** 베이즈 정리는 **사전 믿음**(Prior)에 **새 데이터의 증거**(Likelihood)를 곱해 **갱신된 믿음**(Posterior)을 얻는 확률 업데이트 규칙이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t04-01/l26-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 희귀 사건(사기·질병·불량·VIP)을 판별할 때는 모델 정확도만 보지 말고 **원래 발생 비율(기저율)**과 **오탐률**을 함께 곱해 사후확률을 계산한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 희귀 사건(사기·질병·불량·VIP)을 판별할 때는 모델 정확도만 보지 말고 **원래 발생 비율**(기저율)과 **오탐률**을 함께 곱해 사후확률을 계산한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -110,7 +110,7 @@ $$"""@ko ;
 > - **민감도 (진짜 사기를 사기로 잡을 확률):** **90%**
 > - **오탐률 (정상 거래를 사기로 잘못 잡을 확률):** **5%**
 >
-> 어느 거래에 **“사기 경보”**가 울렸다. 이 거래가 **진짜 사기일 확률**은 대략 몇 %일까?"""@ko ;
+> 어느 거래에 “**사기 경보**”가 울렸다. 이 거래가 **진짜 사기일 확률**은 대략 몇 %일까?"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

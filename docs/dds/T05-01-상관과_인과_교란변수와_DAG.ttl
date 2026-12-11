@@ -84,7 +84,7 @@ doc:da-t05-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-01/l18-i1> a dds:Component ;
-    dds:hasContent "**선택 편향:** 실험 참여나 기능 사용을 **고객 스스로 선택(Self-Selection)**하면, 사용한 그룹과 안 쓴 그룹은 애초에 다른 사람들이다. *(예: “온보딩 튜토리얼을 끝까지 본 고객의 리텐션이 2배” → 원래 의지가 강한 고객이 튜토리얼을 본 것일 수 있음)*"@ko ;
+    dds:hasContent "**선택 편향:** 실험 참여나 기능 사용을 **고객 스스로 선택**(Self-Selection)하면, 사용한 그룹과 안 쓴 그룹은 애초에 다른 사람들이다. *(예: “온보딩 튜토리얼을 끝까지 본 고객의 리텐션이 2배” → 원래 의지가 강한 고객이 튜토리얼을 본 것일 수 있음)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -102,7 +102,7 @@ doc:da-t05-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-01/l26-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 상관관계가 인과관계가 아닌 주된 이유는 **교란변수(제3의 공통 원인)**와 **선택 편향(스스로 선택)** 때문이다."@ko ;
+    dds:hasContent "**원리 (What):** 상관관계가 인과관계가 아닌 주된 이유는 **교란변수**(제3의 공통 원인)와 **선택 편향(스스로 선택)** 때문이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -132,7 +132,7 @@ tags: [학습자료, 데이터분석, 인과추론, 교란변수, 선택편향, 
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t05-01/p10> a dds:Component ;
-    dds:hasContent "인과 관계를 화살표로 그린 방향 비순환 그래프를 **DAG(Directed Acyclic Graph)**라고 한다. 모든 인과 함정은 아래 3가지 구조로 압축된다."@ko ;
+    dds:hasContent "인과 관계를 화살표로 그린 방향 비순환 그래프를 **DAG**(Directed Acyclic Graph)라고 한다. 모든 인과 함정은 아래 3가지 구조로 압축된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -181,7 +181,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t05-01/p7> a dds:Component ;
     dds:hasContent """아니다. **원래 우리 서비스에 충성도가 높은 고객**이 알림도 켜고 구매도 많이 하기 때문이다.
-이처럼 X(알림)와 Y(구매) 양쪽에 동시에 영향을 미쳐 가짜 인과를 만드는 제3의 변수를 **교란변수(Confounder)**라고 한다."""@ko ;
+이처럼 X(알림)와 Y(구매) 양쪽에 동시에 영향을 미쳐 가짜 인과를 만드는 제3의 변수를 **교란변수**(Confounder)라고 한다."""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -468,12 +468,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-01/t22-r3-c2> a dds:Component ;
-    dds:hasContent "OWL은 **열린 세계 가정(OWA)**이라 “화살표 없음 = 모름”으로 취급한다."@ko ;
+    dds:hasContent "OWL은 **열린 세계 가정**(OWA)이라 “화살표 없음 = 모름”으로 취급한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-01/t22-r3-c3> a dds:Component ;
-    dds:hasContent "인과 DAG는 **“화살표 없음 = 직접 인과 0”**이라는 강한 **닫힌 세계 가정(CWA)** 위에서 식별성을 계산한다."@ko ;
+    dds:hasContent "인과 DAG는 “**화살표 없음 = 직접 인과 0**”이라는 강한 **닫힌 세계 가정(CWA)** 위에서 식별성을 계산한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

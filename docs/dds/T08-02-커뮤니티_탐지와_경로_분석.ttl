@@ -69,7 +69,7 @@ doc:da-t08-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t08-02/l15-i2> a dds:Component ;
-    dds:hasContent "**$Q$ (모듈성):** 같은 커뮤니티($\\delta(c_i, c_j)=1$) 안에서 **실제 연결($A_{ij}$)**이 **무작위 기대 연결($\\frac{k_i k_j}{2m}$)**보다 얼마나 많은지를 전체 엣지 수($m$)로 정규화한 값."@ko ;
+    dds:hasContent "**$Q$ (모듈성):** 같은 커뮤니티($\\delta(c_i, c_j)=1$) 안에서 **실제 연결**($A_{ij}$)이 **무작위 기대 연결**($\\frac{k_i k_j}{2m}$)보다 얼마나 많은지를 전체 엣지 수($m$)로 정규화한 값."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -87,7 +87,7 @@ doc:da-t08-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t08-02/l22-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 먼저 **연결 요소**로 고립·비정상 덩어리를 보고, **커뮤니티 탐지(Modularity ≥ 0.3)**로 숨은 집단을 찾은 뒤, 각 커뮤니티 내부의 **허브(Degree/PageRank)**와 커뮤니티 간 **다리(Betweenness)**를 해석한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 먼저 **연결 요소**로 고립·비정상 덩어리를 보고, **커뮤니티 탐지**(Modularity ≥ 0.3)로 숨은 집단을 찾은 뒤, 각 커뮤니티 내부의 **허브**(Degree/PageRank)와 커뮤니티 간 **다리**(Betweenness)를 해석한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -112,7 +112,7 @@ tags: [학습자료, 데이터분석, 그래프분석, 커뮤니티탐지, Louva
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t08-02/p10> a dds:Component ;
-    dds:hasContent "Track 6의 K-Means가 **속성(숫자)이 비슷한 사람**을 묶었다면, **커뮤니티 탐지**는 속성 없이 오직 **“안쪽끼리는 빽빽하게 연결되고, 바깥쪽과는 드문드문 연결된 덩어리”**를 자동으로 찾아낸다."@ko ;
+    dds:hasContent "Track 6의 K-Means가 **속성(숫자)이 비슷한 사람**을 묶었다면, **커뮤니티 탐지**는 속성 없이 오직 “**안쪽끼리는 빽빽하게 연결되고, 바깥쪽과는 드문드문 연결된 덩어리**”를 자동으로 찾아낸다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -130,8 +130,8 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t08-02/p19> a dds:Component ;
     dds:hasContent """> [!tip] 온톨로지 학습 노트(`ontology/`)와의 연결점
-> - **온톨로지(RDF/OWL/SHACL)**는 “어떤 의미와 공리에서 어떤 사실이 논리적으로 따라오는가”(**형식 의미론**)를 다룬다.
-> - **그래프 분석(NetworkX, Neo4j GDS)**은 “이 연결망에서 누가 허브·병목이고 어떤 덩어리로 뭉쳐 있는가”(**구조적·통계적 패턴**)를 다룬다. 두 접근은 서로 보완 관계다."""@ko ;
+> - **온톨로지**(RDF/OWL/SHACL)는 “어떤 의미와 공리에서 어떤 사실이 논리적으로 따라오는가”(**형식 의미론**)를 다룬다.
+> - **그래프 분석**(NetworkX, Neo4j GDS)은 “이 연결망에서 누가 허브·병목이고 어떤 덩어리로 뭉쳐 있는가”(**구조적·통계적 패턴**)를 다룬다. 두 접근은 서로 보완 관계다."""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

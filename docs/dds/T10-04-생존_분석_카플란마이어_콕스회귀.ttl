@@ -119,7 +119,7 @@ doc:da-t10-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t10-04/l25-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 두 집단의 리텐션 곡선 비교는 **Kaplan-Meier + Log-Rank 검정**, 다변량 이탈 요인 분석은 **Cox 회귀의 위험비($\\text{HR} = e^\\beta$)**로 읽는다."@ko ;
+    dds:hasContent "**보는 법 (How):** 두 집단의 리텐션 곡선 비교는 **Kaplan-Meier + Log-Rank 검정**, 다변량 이탈 요인 분석은 **Cox 회귀의 위험비**($\\text{HR} = e^\\beta$)로 읽는다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -215,7 +215,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t10-04/p8> a dds:Component ;
-    dds:hasContent "이처럼 관측 종료 시점까지 사건(해지·고장·재구매)이 아직 일어나지 않아 정확한 시점을 모르는 데이터를 **우측 중도절단(Right-Censored Data)**이라고 하며, 이를 왜곡 없이 다루는 통계 분야가 **생존 분석(Survival Analysis)**이다."@ko ;
+    dds:hasContent "이처럼 관측 종료 시점까지 사건(해지·고장·재구매)이 아직 일어나지 않아 정확한 시점을 모르는 데이터를 **우측 중도절단**(Right-Censored Data)이라고 하며, 이를 왜곡 없이 다루는 통계 분야가 **생존 분석**(Survival Analysis)이다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 

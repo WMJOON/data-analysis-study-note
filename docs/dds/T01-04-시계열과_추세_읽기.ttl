@@ -190,7 +190,7 @@ tags: [학습자료, 데이터분석, 지표, 시계열, 추세, 계절성, 이�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-04/p10> a dds:Component ;
-    dds:hasContent "시간 흐름에 따라 쌓인 데이터(**시계열, Time Series**)를 읽을 때는 숫자 그 자체보다 **“무엇과 비교했는가”**와 **“반복되는 리듬(계절성)을 걷어냈는가”**가 핵심이다."@ko ;
+    dds:hasContent "시간 흐름에 따라 쌓인 데이터(**시계열, Time Series**)를 읽을 때는 숫자 그 자체보다 “**무엇과 비교했는가**”와 “**반복되는 리듬(계절성)을 걷어냈는가**”가 핵심이다."@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 
@@ -241,7 +241,7 @@ tags: [학습자료, 데이터분석, 지표, 시계열, 추세, 계절성, 이�
 
 <https://example.org/data/component/da-t01-04/p26> a dds:Component ;
     dds:hasContent """일일 그래프는 주말마다 푹 꺼지는 톱니 모양이라 진짜 추세가 오르는지 내리는지 눈으로 보기 어렵다.
-이때 가장 간단하고 강력한 도구가 **7일 이동평균(7-Day Moving Average, 7DMA)**이다."""@ko ;
+이때 가장 간단하고 강력한 도구가 **7일 이동평균**(7-Day Moving Average, 7DMA)이다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

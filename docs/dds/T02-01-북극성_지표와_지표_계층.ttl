@@ -69,7 +69,7 @@ doc:da-t02-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t02-01/l26-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 좋은 지표 체계는 **고객 가치(NSM) — 실행 레버(입력) — 부작용 방지(가드레일)**의 3층 균형으로 이루어진다."@ko ;
+    dds:hasContent "**원리 (What):** 좋은 지표 체계는 **고객 가치(NSM) — 실행 레버(입력) — 부작용 방지**(가드레일)의 3층 균형으로 이루어진다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -109,7 +109,7 @@ tags: [학습자료, 데이터분석, 지표설계, NSM, 가드레일, 굿하트
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t02-01/p17> a dds:Component ;
-    dds:hasContent "팀 평가를 단일 지표 하나에 묶으면 사람들은 고객 가치를 높이는 대신 **숫자만 올리는 지름길(Gaming)**을 찾는다."@ko ;
+    dds:hasContent "팀 평가를 단일 지표 하나에 묶으면 사람들은 고객 가치를 높이는 대신 **숫자만 올리는 지름길**(Gaming)을 찾는다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -127,7 +127,7 @@ tags: [학습자료, 데이터분석, 지표설계, NSM, 가드레일, 굿하트
 
 <https://example.org/data/component/da-t02-01/p22> a dds:Component ;
     dds:hasContent """응답 속도만 평가하면 **복잡한 문의를 해결하지 않고 매크로 답변만 즉시 보내거나, 다른 부서로 티켓을 떠넘기는 행동**이 나타난다.
-이를 막으려면 **“최종 해결률(FCR)”**과 **“고객 만족도(CSAT)”**를 가드레일로 함께 묶어야 한다."""@ko ;
+이를 막으려면 “**최종 해결률(FCR)**”과 “**고객 만족도(CSAT)**”를 가드레일로 함께 묶어야 한다."""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 

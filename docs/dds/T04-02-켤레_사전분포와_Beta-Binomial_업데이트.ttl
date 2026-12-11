@@ -66,7 +66,7 @@ doc:da-t04-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t04-02/l21-i2> a dds:Component ;
-    dds:hasContent "**실제 진짜 클릭률(숨겨진 현실):** **20%**라고 가정하고 데이터가 순차적으로 들어올 때 사후 평균의 변화를 보자."@ko ;
+    dds:hasContent "**실제 진짜 클릭률(숨겨진 현실):** `20%`라고 가정하고 데이터가 순차적으로 들어올 때 사후 평균의 변화를 보자."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -146,7 +146,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t04-02/p18> a dds:Component ;
-    dds:hasContent "적분 없이 **성공은 $\\alpha$에 더하고, 실패는 $\\beta$에 더하기만 하면 끝**이다! 이것이 **켤레 사전분포(Conjugate Prior)**의 편리함이다."@ko ;
+    dds:hasContent "적분 없이 **성공은 $\\alpha$에 더하고, 실패는 $\\beta$에 더하기만 하면 끝**이다! 이것이 **켤레 사전분포**(Conjugate Prior)의 편리함이다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -162,7 +162,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t04-02/p25> a dds:Component ;
     dds:hasContent """> [!tip] 실무 활용: 랭킹·추천의 “리뷰 1개짜리 별점 5.0” 문제 해결
-> 리뷰 1개에 별점 5.0인 상품이 리뷰 500개에 별점 4.8인 상품보다 상단에 뜨는 문제를 막을 때 바로 이 **베이즈 수축(Bayesian Shrinkage / Empirical Bayes)**을 쓴다. 사전 믿음(전체 평균 별점)을 가상 리뷰 10~20개만큼 더해두면, 리뷰가 적은 상품은 전체 평균 쪽으로 당겨지고 리뷰가 많은 상품은 자기 점수를 유지한다."""@ko ;
+> 리뷰 1개에 별점 5.0인 상품이 리뷰 500개에 별점 4.8인 상품보다 상단에 뜨는 문제를 막을 때 바로 이 **베이즈 수축**(Bayesian Shrinkage / Empirical Bayes)을 쓴다. 사전 믿음(전체 평균 별점)을 가상 리뷰 10~20개만큼 더해두면, 리뷰가 적은 상품은 전체 평균 쪽으로 당겨지고 리뷰가 많은 상품은 자기 점수를 유지한다."""@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 
@@ -183,7 +183,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t04-02/p6> a dds:Component ;
     dds:hasContent """새 배너를 올린 직후 **2명이 보고 1명이 클릭**했다.
-단순 비율은 **50%**지만, 우리 서비스 평균 배너 클릭률(CTR)은 보통 **10%** 안팎이다.
+단순 비율은 `50%`지만, 우리 서비스 평균 배너 클릭률(CTR)은 보통 **10%** 안팎이다.
 아무도 이 배너의 진짜 클릭률이 50%라고 믿지 않는다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .

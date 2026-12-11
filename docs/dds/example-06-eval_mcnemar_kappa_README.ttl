@@ -36,7 +36,7 @@ doc:da-example-06-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-06-readme/l14-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** 단순 $p$-value만 보는 것보다 **\"`+1.0%p ~ +15.0%p` 사이의 개선을 기대할 수 있다\"**는 효과 크기 범위를 함께 보고하면 배포 의사결정이 훨씬 명확해진다."@ko ;
+    dds:hasContent "**핵심 교훈:** 단순 $p$-value만 보는 것보다 \"**`+1.0%p ~ +15.0%p` 사이의 개선을 기대할 수 있다**\"는 효과 크기 범위를 함께 보고하면 배포 의사결정이 훨씬 명확해진다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -47,7 +47,7 @@ doc:da-example-06-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-06-readme/l20-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** 합격률이 90%인 데이터에서는 아무 생각 없이 \"전부 Pass\"라고 답해도 단순 일치율이 `90%`가 나온다. **Cohen's Kappa**는 우연 일치율($p_e$)을 걷어내어 깡통 심판을 정확히 **`0.000`**으로 폭로한다."@ko ;
+    dds:hasContent "**핵심 교훈:** 합격률이 90%인 데이터에서는 아무 생각 없이 \"전부 Pass\"라고 답해도 단순 일치율이 `90%`가 나온다. **Cohen's Kappa**는 우연 일치율($p_e$)을 걷어내어 깡통 심판을 정확히 `0.000`으로 폭로한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 

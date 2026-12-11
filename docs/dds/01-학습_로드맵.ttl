@@ -73,7 +73,7 @@ tags: [학습자료, 데이터분석, 로드맵, 지표, 기초통계, 베이즈
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-doc-01/p3> a dds:Component ;
-    dds:hasContent "> **버전:** `v0.2` · **취지:** 온톨로지(명시적 도메인 지식·공리·SHACL) 위에 **데이터 분석·통계·머신러닝(확률·예측·인과·그래프 분석·KGE/GNN·Eval 통계)**을 결합해 활용할 수 있도록, 지표 읽기부터 실전 심화까지 원리와 수식·직관을 순서대로 쌓는다."@ko ;
+    dds:hasContent "> **버전:** `v0.2` · **취지:** 온톨로지(명시적 도메인 지식·공리·SHACL) 위에 **데이터 분석·통계·머신러닝**(확률·예측·인과·그래프 분석·KGE/GNN·Eval 통계)을 결합해 활용할 수 있도록, 지표 읽기부터 실전 심화까지 원리와 수식·직관을 순서대로 쌓는다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

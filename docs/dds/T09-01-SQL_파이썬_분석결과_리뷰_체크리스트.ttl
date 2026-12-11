@@ -71,7 +71,7 @@ doc:da-t09-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t09-01/l17-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 숫자가 나오면 먼저 **상식선 검산(총합·행 수·전월 대비)**을 하고, 위 6가지 체크리스트로 쿼리·전처리 조건을 짚는다."@ko ;
+    dds:hasContent "**보는 법 (How):** 숫자가 나오면 먼저 **상식선 검산**(총합·행 수·전월 대비)을 하고, 위 6가지 체크리스트로 쿼리·전처리 조건을 짚는다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 

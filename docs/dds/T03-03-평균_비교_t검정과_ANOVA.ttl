@@ -60,7 +60,7 @@ doc:da-t03-03 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-03/l20-i2> a dds:Component ;
-    dds:hasContent "**주의:** ANOVA에서 `p < 0.05`가 나와도 “어느 채널과 어느 채널이 다른지”는 알려주지 않는다. 반드시 **사후검정(Post-hoc test, 예: Tukey HSD)**으로 짝별 차이를 확인한다."@ko ;
+    dds:hasContent "**주의:** ANOVA에서 `p < 0.05`가 나와도 “어느 채널과 어느 채널이 다른지”는 알려주지 않는다. 반드시 **사후검정**(Post-hoc test, 예: Tukey HSD)으로 짝별 차이를 확인한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -78,7 +78,7 @@ doc:da-t03-03 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-03/l31-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 독립 2그룹은 **Welch's t-검정**, 동일 대상 전/후는 **대응표본 t-검정**, 3그룹 이상은 **ANOVA + 사후검정(Tukey HSD)**을 사용한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 독립 2그룹은 **Welch's t-검정**, 동일 대상 전/후는 **대응표본 t-검정**, 3그룹 이상은 **ANOVA + 사후검정**(Tukey HSD)을 사용한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -137,12 +137,12 @@ tags: [학습자료, 데이터분석, 기초통계, t검정, Welch, ANOVA, 비�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-03/p16> a dds:Component ;
-    dds:hasContent "마케팅 채널 4개(검색·SNS·이메일·제휴)의 평균 객단가가 다른지 보고 싶을 때, **t-검정을 짝지어 6번($\\binom{4}{2}$) 돌리면 안 된다.** 검정을 여러 번 반복할수록 우연히 `p < 0.05`가 걸리는 **다중 비교 문제(거짓 양성 폭증)**가 생기기 때문이다."@ko ;
+    dds:hasContent "마케팅 채널 4개(검색·SNS·이메일·제휴)의 평균 객단가가 다른지 보고 싶을 때, **t-검정을 짝지어 6번($\\binom{4}{2}$) 돌리면 안 된다.** 검정을 여러 번 반복할수록 우연히 `p < 0.05`가 걸리는 **다중 비교 문제**(거짓 양성 폭증)가 생기기 때문이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-03/p17> a dds:Component ;
-    dds:hasContent "이때 한 번에 “4개 그룹 중 적어도 하나는 평균이 다른가?”를 검사하는 것이 **ANOVA(Analysis of Variance)**다."@ko ;
+    dds:hasContent "이때 한 번에 “4개 그룹 중 적어도 하나는 평균이 다른가?”를 검사하는 것이 **ANOVA**(Analysis of Variance)다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -186,7 +186,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t03-03/p28> a dds:Component ;
     dds:hasContent """실무 결제금액·체류시간은 90%가 소액이고 1%가 초고가인 경우가 많다.
-- 표본이 아주 크면(수천 명 이상) 중심극한정리 덕분에 Welch's t-검정도 비교적 잘 작동하지만, 소표본에서 이상치 몇 개가 평균을 흔들 때는 값의 크기 대신 **순위(Rank)**를 비교하는 **맨-휘트니 U 검정(Mann-Whitney U)**이나 **로그 변환 후 t-검정**, **부트스트랩(Bootstrap)**을 고려한다."""@ko ;
+- 표본이 아주 크면(수천 명 이상) 중심극한정리 덕분에 Welch's t-검정도 비교적 잘 작동하지만, 소표본에서 이상치 몇 개가 평균을 흔들 때는 값의 크기 대신 **순위**(Rank)를 비교하는 **맨-휘트니 U 검정**(Mann-Whitney U)이나 **로그 변환 후 t-검정**, **부트스트랩**(Bootstrap)을 고려한다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -206,7 +206,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-03/p6> a dds:Component ;
-    dds:hasContent "두 그룹의 **연속형 지표 평균**(객단가, 체류시간, 결제금액 등)을 비교할 때 쓰는 대표 검정이 **t-검정(t-test)**이다."@ko ;
+    dds:hasContent "두 그룹의 **연속형 지표 평균**(객단가, 체류시간, 결제금액 등)을 비교할 때 쓰는 대표 검정이 **t-검정**(t-test)이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

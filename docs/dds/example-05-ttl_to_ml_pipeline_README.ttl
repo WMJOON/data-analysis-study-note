@@ -46,7 +46,7 @@ doc:da-example-05-readme a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-example-05-readme/l14-i3> a dds:Component ;
-    dds:hasContent "**확률(ML)과 규제(정책)의 역할 분리:** `CorpA`는 재무가 탄탄해 ML 승인 확률이 **`93.7%`**로 나온다. 하지만 \"제재 대상 계열사는 무조건 거절\"이라는 결정적 규칙은 ML 가중치에 섞는 것이 아니라 **사후 정책 가드레일**(SHACL/OWL)로 분리해 100% 보장해야 한다."@ko ;
+    dds:hasContent "**확률(ML)과 규제(정책)의 역할 분리:** `CorpA`는 재무가 탄탄해 ML 승인 확률이 `93.7%`로 나온다. 하지만 \"제재 대상 계열사는 무조건 거절\"이라는 결정적 규칙은 ML 가중치에 섞는 것이 아니라 **사후 정책 가드레일**(SHACL/OWL)로 분리해 100% 보장해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 

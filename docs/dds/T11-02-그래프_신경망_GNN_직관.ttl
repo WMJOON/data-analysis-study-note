@@ -110,7 +110,7 @@ doc:da-t11-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t11-02/l34-i2> a dds:Component ;
-    dds:hasContent "**2단계 (GNN 도입 시점):** 2~3홉 이상의 복잡한 다중 관계 패턴(이종 그래프: 사용자–기기–IP–계정)이 핵심 신호이고, 수동 그래프 피처만으로는 한계가 뚜렷할 때 **GraphSAGE / GAT / R-GCN(관계 유형별 가중치)**을 도입한다."@ko ;
+    dds:hasContent "**2단계 (GNN 도입 시점):** 2~3홉 이상의 복잡한 다중 관계 패턴(이종 그래프: 사용자–기기–IP–계정)이 핵심 신호이고, 수동 그래프 피처만으로는 한계가 뚜렷할 때 **GraphSAGE / GAT / R-GCN**(관계 유형별 가중치)을 도입한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -123,7 +123,7 @@ doc:da-t11-02 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t11-02/l37-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** GNN은 **Message Passing(이웃 집계 → 자기 업데이트)**을 2~3층 반복해 노드 속성과 연결 구조를 하나의 임베딩으로 학습한다."@ko ;
+    dds:hasContent "**원리 (What):** GNN은 **Message Passing**(이웃 집계 → 자기 업데이트)을 2~3층 반복해 노드 속성과 연결 구조를 하나의 임베딩으로 학습한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -168,7 +168,7 @@ doc:da-t11-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t11-02/l9-i5> a dds:Component ;
-    dds:hasContent "**층 수 $L$의 의미:** 2층 GNN이면 **2-홉(친구의 친구)**까지의 구조와 속성 정보를 모아 판단한다."@ko ;
+    dds:hasContent "**층 수 $L$의 의미:** 2층 GNN이면 **2-홉**(친구의 친구)까지의 구조와 속성 정보를 모아 판단한다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
@@ -247,7 +247,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t11-02/p30> a dds:Component ;
     dds:hasContent """딥러닝은 층을 50층·100층 깊게 쌓으면 좋아진다고 생각하기 쉽지만, **GNN은 보통 2~3층만 쌓는다.**
-- 5층·10층 이상 깊게 쌓으면 모든 노드가 그래프 전체의 이웃을 계속 평균내게 되어, **서로 다른 노드들의 벡터가 전부 똑같은 평균값으로 뭉개지는 과평활화(Over-smoothing)**가 발생한다."""@ko ;
+- 5층·10층 이상 깊게 쌓으면 모든 노드가 그래프 전체의 이웃을 계속 평균내게 되어, **서로 다른 노드들의 벡터가 전부 똑같은 평균값으로 뭉개지는 과평활화**(Over-smoothing)가 발생한다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -273,7 +273,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t11-02/p6> a dds:Component ;
     dds:hasContent """일반 머신러닝(LightGBM)은 각 행(노드)의 자기 속성만 본다.
-반면 **그래프 신경망(GNN, Graph Neural Network)**은 **노드의 자기 속성(피처)과 이웃 연결 구조를 동시에 학습**한다."""@ko ;
+반면 **그래프 신경망**(GNN, Graph Neural Network)은 **노드의 자기 속성(피처)과 이웃 연결 구조를 동시에 학습**한다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -560,7 +560,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t11-02/t13-r5-c3> a dds:Component ;
-    dds:hasContent "**온톨로지·지식그래프(다중 관계 RDF)**에 직접 적용 가능"@ko ;
+    dds:hasContent "**온톨로지·지식그래프**(다중 관계 RDF)에 직접 적용 가능"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

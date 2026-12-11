@@ -123,7 +123,7 @@ doc:da-t07-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-04/l24-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 모든 전처리와 스케일링·인코딩·오버샘플링은 반드시 **교차검증 폴드 안쪽(`Pipeline`)**에서 수행해야 누수를 원천 차단할 수 있다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 모든 전처리와 스케일링·인코딩·오버샘플링은 반드시 **교차검증 폴드 안쪽**(`Pipeline`)에서 수행해야 누수를 원천 차단할 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 

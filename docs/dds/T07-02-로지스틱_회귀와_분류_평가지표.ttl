@@ -517,7 +517,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 로지스틱회귀, 시그�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-02/p13> a dds:Component ;
-    dds:hasContent """**문제 상황:** 전체 거래 10,000건 중 사기가 100건(1%)뿐이다. 아무 생각 없이 **전부 “정상(0)”이라고 찍는 깡통 모델**도 정확도(Accuracy)는 **99.0%**가 나온다!
+    dds:hasContent """**문제 상황:** 전체 거래 10,000건 중 사기가 100건(1%)뿐이다. 아무 생각 없이 **전부 “정상(0)”이라고 찍는 깡통 모델**도 정확도(Accuracy)는 `99.0%`가 나온다!
 그래서 불균형 분류에서는 정확도 대신 **혼동행렬**에서 나오는 4가지 지표를 본다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .

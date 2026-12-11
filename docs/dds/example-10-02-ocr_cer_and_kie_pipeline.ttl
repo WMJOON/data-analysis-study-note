@@ -31,7 +31,7 @@ doc:da-example-10-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-example-10-02/l8-i2> a dds:Component ;
-    dds:hasContent "전체 문자 오류율(CER)은 `6.25%`, 유사 문자열 점수(ANLS)는 **`0.938`**로 매우 높아 보이지만, **실제 회계 입력 기준(Exact Match)은 `50.0%`로 반 토막**난다."@ko ;
+    dds:hasContent "전체 문자 오류율(CER)은 `6.25%`, 유사 문자열 점수(ANLS)는 `0.938`로 매우 높아 보이지만, **실제 회계 입력 기준(Exact Match)은 `50.0%`로 반 토막**난다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 

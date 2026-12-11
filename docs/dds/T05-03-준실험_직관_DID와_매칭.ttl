@@ -32,12 +32,12 @@ doc:da-t05-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-03/l16-i1> a dds:Component ;
-    dds:hasContent "**“만약 부산에 프로모션을 안 했더라면, 부산도 대구와 같은 기울기(+15)로 움직였을 것이다”**라는 가정이다."@ko ;
+    dds:hasContent "“**만약 부산에 프로모션을 안 했더라면, 부산도 대구와 같은 기울기(+15)로 움직였을 것이다**”라는 가정이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t05-03/l16-i2> a dds:Component ;
-    dds:hasContent "**검증 방법:** 프로모션 **이전 기간(11월→12월→1월)**에 부산과 대구의 그래프가 실제로 나란히(평행하게) 움직였는지 반드시 눈으로 확인한다. 이전부터 부산만 가파르게 오르고 있었다면 DID는 효과를 과대평가한다."@ko ;
+    dds:hasContent "**검증 방법:** 프로모션 **이전 기간**(11월→12월→1월)에 부산과 대구의 그래프가 실제로 나란히(평행하게) 움직였는지 반드시 눈으로 확인한다. 이전부터 부산만 가파르게 오르고 있었다면 DID는 효과를 과대평가한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -48,7 +48,7 @@ doc:da-t05-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-03/l20-i1> a dds:Component ;
-    dds:hasContent "**핵심 아이디어:** 과거 활동량·가입 기간·방문 빈도 등 관측된 특성으로 **“이 고객이 기능을 신청할 확률(성향점수, Propensity Score)”**을 예측한 뒤, **성향점수가 비슷한 신청자 1명과 미신청자 1명을 쌍둥이처럼 짝지어(Matching)** 비교한다."@ko ;
+    dds:hasContent "**핵심 아이디어:** 과거 활동량·가입 기간·방문 빈도 등 관측된 특성으로 “**이 고객이 기능을 신청할 확률(성향점수, Propensity Score)**”을 예측한 뒤, **성향점수가 비슷한 신청자 1명과 미신청자 1명을 쌍둥이처럼 짝지어(Matching)** 비교한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -61,7 +61,7 @@ doc:da-t05-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-03/l25-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 준실험은 무작위 배정이 없을 때 **시간 전후 + 대조군 비교(DID)** 또는 **유사한 조건의 짝짓기(PSM)**로 반사실(Counterfactual: “안 했더라면 어땠을까”)을 추정한다."@ko ;
+    dds:hasContent "**원리 (What):** 준실험은 무작위 배정이 없을 때 **시간 전후 + 대조군 비교(DID)** 또는 **유사한 조건의 짝짓기**(PSM)로 반사실(Counterfactual: “안 했더라면 어땠을까”)을 추정한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -153,7 +153,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t05-03/p7> a dds:Component ;
-    dds:hasContent "이처럼 무작위 배정은 없지만 **자연적으로 생긴 대조군**을 활용해 인과 효과에 최대한 근접하는 방법이 **준실험(Quasi-Experiment)**이다. 가장 실용적인 2가지만 짚는다."@ko ;
+    dds:hasContent "이처럼 무작위 배정은 없지만 **자연적으로 생긴 대조군**을 활용해 인과 효과에 최대한 근접하는 방법이 **준실험**(Quasi-Experiment)이다. 가장 실용적인 2가지만 짚는다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

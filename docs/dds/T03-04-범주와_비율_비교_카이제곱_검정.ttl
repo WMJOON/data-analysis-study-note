@@ -141,12 +141,12 @@ doc:da-t03-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-04/l46-i8> a dds:Component ;
-    dds:hasContent "**3×3 이상 큰 표**에서 `p < 0.05`가 나와도 어느 채널·어느 플랜 때문인지는 **표준화 잔차(Standardized Residual)**나 그룹별 비율 표를 추가로 봐야 한다."@ko ;
+    dds:hasContent "**3×3 이상 큰 표**에서 `p < 0.05`가 나와도 어느 채널·어느 플랜 때문인지는 **표준화 잔차**(Standardized Residual)나 그룹별 비율 표를 추가로 봐야 한다."@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-04/l46-i9> a dds:Component ;
-    dds:hasContent "표본이 수십만 명이면 아주 미세한 차이도 `p < 0.001`이 나오므로, 실제 관계의 강도를 보는 **효과 크기(Cramér's V)**와 **실제 전환율 차이(`%p`)**를 반드시 함께 확인한다."@ko ;
+    dds:hasContent "표본이 수십만 명이면 아주 미세한 차이도 `p < 0.001`이 나오므로, 실제 관계의 강도를 보는 **효과 크기**(Cramér's V)와 **실제 전환율 차이**(`%p`)를 반드시 함께 확인한다."@ko ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:ListItem .
 
@@ -169,7 +169,7 @@ doc:da-t03-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t03-04/l52-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 퍼센트가 아닌 **독립된 빈도(사용자 수)**를 넣어야 하며, 기대빈도가 5 미만인 소표본에서는 **피셔의 정확검정**으로 전환한다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 퍼센트가 아닌 **독립된 빈도**(사용자 수)를 넣어야 하며, 기대빈도가 5 미만인 소표본에서는 **피셔의 정확검정**으로 전환한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -233,7 +233,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-04/p15> a dds:Component ;
-    dds:hasContent "따라서 **$\\chi^2$ 값이 클수록 “차이가 없다는 가정($H_0$)과 현실이 크게 어긋난다”**는 뜻이고, 그만큼 **p-value는 작아진다.**"@ko ;
+    dds:hasContent "따라서 $\\chi^2$ 값이 클수록 “**차이가 없다는 가정($H_0$)과 현실이 크게 어긋난다**”는 뜻이고, 그만큼 **p-value는 작아진다.**"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 
@@ -298,7 +298,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t03-04/p32> a dds:Component ;
     dds:hasContent """> [!important] 숫자에서 얻는 실무 감각
-> 전환율이 `10% → 14%`로 무려 **+4%p(상대 +40%)**나 올랐는데도, 각 그룹이 500명 규모라면 `p = 0.0516`으로 5% 기준을 아슬아슬하게 넘지 못한다. 표본이 부족하면 꽤 큰 개선도 우연과 구분하기 어렵다."""@ko ;
+> 전환율이 `10% → 14%`로 무려 **+4%p**(상대 +40%)나 올랐는데도, 각 그룹이 500명 규모라면 `p = 0.0516`으로 5% 기준을 아슬아슬하게 넘지 못한다. 표본이 부족하면 꽤 큰 개선도 우연과 구분하기 어렵다."""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -377,12 +377,12 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-04/p6> a dds:Component ;
-    dds:hasContent "데이터가 **“숫자의 평균”**이 아니라 **“항목별 몇 명(빈도, Count)”**으로 정리될 때가 많다."@ko ;
+    dds:hasContent "데이터가 “**숫자의 평균**”이 아니라 “**항목별 몇 명(빈도, Count)**”으로 정리될 때가 많다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-04/p8> a dds:Component ;
-    dds:hasContent "이처럼 **범주형 데이터(명목·순서 범주, 성공/실패 비율)**의 빈도 분포가 우연인지 진짜 차이인지 가릴 때 쓰는 가장 기본적인 도구가 **카이제곱 검정($\\chi^2$ test)**이다."@ko ;
+    dds:hasContent "이처럼 **범주형 데이터**(명목·순서 범주, 성공/실패 비율)의 빈도 분포가 우연인지 진짜 차이인지 가릴 때 쓰는 가장 기본적인 도구가 **카이제곱 검정**($\\chi^2$ test)이다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 

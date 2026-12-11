@@ -77,7 +77,7 @@ doc:da-t01-05 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t01-05/l31-i2> a dds:Component ;
-    dds:hasContent "한 코호트가 시간이 지나며 어떻게 빠지고 **어디서 평평해지는가(Flattening)**를 본다."@ko ;
+    dds:hasContent "한 코호트가 시간이 지나며 어떻게 빠지고 **어디서 평평해지는가**(Flattening)를 본다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -130,7 +130,7 @@ doc:da-t01-05 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t01-05/l46-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 표본이 작은 조각까지 무리하게 세분화하면 우연한 변동(노이즈)을 원인으로 착각하게 되므로, 작은 조각의 차이는 다음 단계인 **통계적 검정(Track 3)**으로 검증해야 한다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 표본이 작은 조각까지 무리하게 세분화하면 우연한 변동(노이즈)을 원인으로 착각하게 되므로, 작은 조각의 차이는 다음 단계인 **통계적 검정**(Track 3)으로 검증해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -150,7 +150,7 @@ tags: [학습자료, 데이터분석, 지표, 지표분해, 세그먼트, 코호
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-05/p10> a dds:Component ;
-    dds:hasContent "총합 지표(Aggregate Metric)는 **“무슨 일이 벌어졌는가(증상)”**만 알려줄 뿐, **“어디서 왜 벌어졌는가(원인)”**는 숨긴다. 숨은 변화를 꺼내는 두 가지 핵심 도구가 **지표 분해**와 **코호트 분석**이다."@ko ;
+    dds:hasContent "총합 지표(Aggregate Metric)는 “**무슨 일이 벌어졌는가(증상)**”만 알려줄 뿐, “**어디서 왜 벌어졌는가(원인)**”는 숨긴다. 숨은 변화를 꺼내는 두 가지 핵심 도구가 **지표 분해**와 **코호트 분석**이다."@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 
@@ -186,7 +186,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-05/p21> a dds:Component ;
-    dds:hasContent "“매출이 떨어졌다”는 막연한 문제를 쪼개자마자 **“방문자와 객단가는 멀쩡하니, 구매 전환 퍼널(상품 상세 → 장바구니 → 결제)만 집중 점검하면 된다”**로 질문이 좁혀진다."@ko ;
+    dds:hasContent "“매출이 떨어졌다”는 막연한 문제를 쪼개자마자 “**방문자와 객단가는 멀쩡하니, 구매 전환 퍼널(상품 상세 → 장바구니 → 결제)만 집중 점검하면 된다**”로 질문이 좁혀진다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -202,7 +202,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-05/p25> a dds:Component ;
-    dds:hasContent """**코호트(Cohort)**란 **“같은 시점(또는 같은 조건)에 출발한 사용자 집단”**을 뜻한다.
+    dds:hasContent """**코호트**(Cohort)란 “**같은 시점(또는 같은 조건)에 출발한 사용자 집단**”을 뜻한다.
 *(예: 1월 가입자 코호트, 2월 가입자 코호트, 3월 가입자 코호트)*"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
@@ -249,7 +249,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-05/p38> a dds:Component ;
-    dds:hasContent """세 칸은 모두 **“4월”**이다!
+    dds:hasContent """세 칸은 모두 “**4월**”이다!
 - 1월 가입 + 3개월 = **4월**
 - 2월 가입 + 2개월 = **4월**
 - 3월 가입 + 1개월 = **4월**"""@ko ;
@@ -258,7 +258,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t01-05/p39> a dds:Component ;
     dds:hasContent """특정 가입자 집단의 문제가 아니라, **4월이라는 시점에 전체 사용자를 동시에 때린 사건**(예: 대규모 장애, 가격 인상, 핵심 기능 개악, 경쟁사 대형 이벤트)이 있었음을 대각선 패턴 하나로 포착할 수 있다.
-실제로 4월 가입 코호트의 `M+1`(5월)이 다시 **45%**로 정상화된 것을 보면, 4월의 일시적 충격 이후 5월에 회복되었음을 알 수 있다."""@ko ;
+실제로 4월 가입 코호트의 `M+1`(5월)이 다시 `45%`로 정상화된 것을 보면, 4월의 일시적 충격 이후 5월에 회복되었음을 알 수 있다."""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
@@ -281,7 +281,7 @@ $$"""@ko ;
     dds:hasContent """1. **“전체 MAU·매출이 유지되고 있으니 문제없다.”**
    → 신규 유입 증가와 기존 이탈 악화가 서로 상쇄되어 평평해 보일 수 있다. 반드시 신규·유지·복귀로 분해한다.
 2. **“코호트 리텐션이 M+1에서 떨어졌으니 3월 온보딩이 실패했다.”**
-   → 세로(M+1)만 보지 말고 **대각선(달력 시점)**을 같이 봐야 한다. 4월 전체에 터진 장애 때문에 3월 가입자의 M+1이 깎였을 수 있다.
+   → 세로(M+1)만 보지 말고 **대각선**(달력 시점)을 같이 봐야 한다. 4월 전체에 터진 장애 때문에 3월 가입자의 M+1이 깎였을 수 있다.
 3. **“지표 분해는 무조건 잘게 쪼갤수록 좋다.”**
    → 세그먼트를 50개로 쪼개면 각 조각의 표본이 너무 작아져 노이즈만 보인다. **가설을 세우고 큰 축(신규/기존, 기기, 채널) 2~3개부터** 차례대로 자른다."""@ko ;
     dds:hasOrder 2 ;

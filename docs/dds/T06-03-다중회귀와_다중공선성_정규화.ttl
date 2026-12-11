@@ -86,12 +86,12 @@ doc:da-t06-03 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t06-03/l23-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 다중회귀 계수를 해석하기 전에 **VIF(5~10 기준)**를 먼저 확인하고, 수정된 결정계수(**Adjusted $R^2$**)로 변수 추가가 진짜 개선인지 점검한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 다중회귀 계수를 해석하기 전에 **VIF**(5~10 기준)를 먼저 확인하고, 수정된 결정계수(**Adjusted $R^2$**)로 변수 추가가 진짜 개선인지 점검한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t06-03/l23-i3> a dds:Component ;
-    dds:hasContent "**함정과 경계 (When / Limit):** 예측 성능만 중요할 때는 다중공선성이 치명적이지 않지만, **“어느 변수가 얼마나 영향을 미치는가”**를 해석하려 할 때는 공선성을 방치하면 정반대 결론을 내릴 수 있다."@ko ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 예측 성능만 중요할 때는 다중공선성이 치명적이지 않지만, “**어느 변수가 얼마나 영향을 미치는가**”를 해석하려 할 때는 공선성을 방치하면 정반대 결론을 내릴 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -103,7 +103,7 @@ doc:da-t06-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t06-03/l7-i1> a dds:Component ;
-    dds:hasContent "$b_1$의 정확한 뜻: **“$X_2, \\dots, X_p$를 모두 똑같이 고정해 둔 상태에서, $X_1$만 1단위 늘 때 $y$의 평균 변화량”**이다."@ko ;
+    dds:hasContent "$b_1$의 정확한 뜻: “다른 변수 $X_2, \\dots, X_p$를 모두 똑같이 고정해 둔 상태에서, $X_1$만 1단위 늘 때 $y$의 **평균 변화량**”이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -151,7 +151,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t06-03/p16> a dds:Component ;
-    dds:hasContent "변수가 많고 공선성·과적합이 우려될 때, 회귀 계수가 너무 커지지 않도록 **벌점(Penalty, $\\lambda$)**을 거는 방식이 정규화다. *(전제: 반드시 표준화 후 적용!)*"@ko ;
+    dds:hasContent "변수가 많고 공선성·과적합이 우려될 때, 회귀 계수가 너무 커지지 않도록 **벌점**(Penalty, $\\lambda$)을 거는 방식이 정규화다. *(전제: 반드시 표준화 후 적용!)*"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

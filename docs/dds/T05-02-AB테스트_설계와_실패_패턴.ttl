@@ -69,7 +69,7 @@ doc:da-t05-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t05-02/l12-i3> a dds:Component ;
-    dds:hasContent "**최소 실험 기간:** 요일 계절성을 덮기 위해 **최소 1~2주(7일 또는 14일)**를 채운다."@ko ;
+    dds:hasContent "**최소 실험 기간:** 요일 계절성을 덮기 위해 **최소 1~2주**(7일 또는 14일)를 채운다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -141,7 +141,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t05-02/p6> a dds:Component ;
     dds:hasContent """관찰 데이터에서는 고객 충성도·기기·소득 같은 수많은 교란변수(심지어 측정 못 한 변수까지)가 X와 Y에 동시에 영향을 준다.
-**무작위 배정(동전 던지기)**으로 A안과 B안을 나누면 **교란변수에서 X로 가는 화살표가 강제로 끊어진다.**"""@ko ;
+**무작위 배정**(동전 던지기)으로 A안과 B안을 나누면 **교란변수에서 X로 가는 화살표가 강제로 끊어진다.**"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

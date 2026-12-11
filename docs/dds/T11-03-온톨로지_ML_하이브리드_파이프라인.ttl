@@ -64,7 +64,7 @@ doc:da-t11-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t11-03/l16-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 온톨로지 × ML 하이브리드 파이프라인은 **입력 검증(SHACL) → 구조·추론 피처화(SPARQL) → 확률 예측(ML) → 정책 가드레일(규칙)**로 결정론과 확률론의 역할을 분리한다."@ko ;
+    dds:hasContent "**원리 (What):** 온톨로지 × ML 하이브리드 파이프라인은 **입력 검증(SHACL) → 구조·추론 피처화(SPARQL) → 확률 예측(ML) → 정책 가드레일**(규칙)로 결정론과 확률론의 역할을 분리한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 

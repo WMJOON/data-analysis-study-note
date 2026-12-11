@@ -46,7 +46,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-readme/p2> a dds:Component ;
-    dds:hasContent "**“온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자”**는 취지로 정리하는 학습 필기노트입니다."@ko ;
+    dds:hasContent "“**온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자**”는 취지로 정리하는 학습 필기노트입니다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

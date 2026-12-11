@@ -37,7 +37,7 @@ python3 notes/02-examples/11-time_series_and_survival/02_survival_kaplan_meier.p
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-examples-readme/p1> a dds:Component ;
-    dds:hasContent "노트에서 다룬 수식과 개념을 **작은 가상 데이터로 실행한 결과·비교표·차트(`README.md`)**와 **실행 스크립트(`.py`)**를 예제별 폴더로 묶어 둔 미니 실습 모음입니다. 폴더에 들어가면 결과 해설과 차트를 바로 읽을 수 있습니다."@ko ;
+    dds:hasContent "노트에서 다룬 수식과 개념을 **작은 가상 데이터로 실행한 결과·비교표·차트**(`README.md`)와 **실행 스크립트**(`.py`)를 예제별 폴더로 묶어 둔 미니 실습 모음입니다. 폴더에 들어가면 결과 해설과 차트를 바로 읽을 수 있습니다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 

@@ -44,12 +44,12 @@ doc:da-t02-02 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t02-02/l24-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 퍼널은 **단계별 이탈 지점(병목)**을, 리텐션은 **고객이 제품 가치를 반복 경험하는지(PMF)**를 측정한다."@ko ;
+    dds:hasContent "**원리 (What):** 퍼널은 **단계별 이탈 지점**(병목)을, 리텐션은 **고객이 제품 가치를 반복 경험하는지**(PMF)를 측정한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t02-02/l24-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 퍼널은 직전 대비 전환율로 최대 병목을 찾고, 리텐션은 서비스의 **자연 사용 주기(일간·주간·월간)**에 맞는 측정 방식(N-Day / Bracket / Rolling)을 고른다."@ko ;
+    dds:hasContent "**보는 법 (How):** 퍼널은 직전 대비 전환율로 최대 병목을 찾고, 리텐션은 서비스의 **자연 사용 주기**(일간·주간·월간)에 맞는 측정 방식(N-Day / Bracket / Rolling)을 고른다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -92,7 +92,7 @@ tags: [학습자료, 데이터분석, 퍼널, 리텐션, AARRR]
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t02-02/p18> a dds:Component ;
-    dds:hasContent """> 한 달에 한 번 장을 보는 온라인 마트 앱의 리텐션을 **N-Day(D30)**로 측정했더니 **3%**가 나왔다.
+    dds:hasContent """> 한 달에 한 번 장을 보는 온라인 마트 앱의 리텐션을 **N-Day**(D30)로 측정했더니 `3%`가 나왔다.
 > “고객 97%가 이탈했다”고 결론 내려도 될까?"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
@@ -105,7 +105,7 @@ tags: [학습자료, 데이터분석, 퍼널, 리텐션, AARRR]
 
 <https://example.org/data/component/da-t02-02/p20> a dds:Component ;
     dds:hasContent """**안 된다.** 한 달에 한 번 주문하는 고객이라도 정확히 30일째 날에 들어오지는 않는다(27일째나 33일째에 들어올 수 있다).
-이런 저빈도 서비스는 **Bracket 리텐션(예: 2개월 차 = D30~D59 내 재방문)**이나 **Rolling 리텐션**으로 봐야 실제 잔존율을 왜곡 없이 읽을 수 있다."""@ko ;
+이런 저빈도 서비스는 **Bracket 리텐션**(예: 2개월 차 = D30~D59 내 재방문)이나 **Rolling 리텐션**으로 봐야 실제 잔존율을 왜곡 없이 읽을 수 있다."""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -130,7 +130,7 @@ tags: [학습자료, 데이터분석, 퍼널, 리텐션, AARRR]
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t02-02/p6> a dds:Component ;
-    dds:hasContent "서비스 성장을 5단계 여정으로 쪼개는 대표 모델이 **AARRR(해적 지표)**이다."@ko ;
+    dds:hasContent "서비스 성장을 5단계 여정으로 쪼개는 대표 모델이 **AARRR**(해적 지표)이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

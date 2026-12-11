@@ -67,7 +67,7 @@ doc:da-t04-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t04-04/l23-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 베이즈 모델 결과를 볼 때는 추정치보다 먼저 **수렴 진단($\\hat{R} \\approx 1.0$, Trace Plot, ESS)**이 통과했는지 확인한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 베이즈 모델 결과를 볼 때는 추정치보다 먼저 **수렴 진단**($\\hat{R} \\approx 1.0$, Trace Plot, ESS)이 통과했는지 확인한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -155,7 +155,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t04-04/p8> a dds:Component ;
-    dds:hasContent "이때 적분을 직접 푸는 대신, **사후분포의 모양을 닮은 점들을 컴퓨터로 수만 개 뽑아(샘플링해) 분포 전체를 근사**하는 방법이 **MCMC (Markov Chain Monte Carlo)**다."@ko ;
+    dds:hasContent "이때 적분을 직접 푸는 대신, **사후분포의 모양을 닮은 점들을 컴퓨터로 수만 개 뽑아(샘플링해) 분포 전체를 근사**하는 방법이 **MCMC**(Markov Chain Monte Carlo)다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 

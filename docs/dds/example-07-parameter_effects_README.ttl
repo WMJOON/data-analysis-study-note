@@ -103,7 +103,7 @@ tags: [학습자료, 데이터분석, 파라미터, 하이퍼파라미터, Ridge
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-example-07-readme/p12> a dds:Component ;
-    dds:hasContent "**설정:** 사전 평균은 모두 **10%**로 똑같이 두고, 사전 믿음의 강도(가상 표본 수 $n = \\alpha + \\beta$)만 `10 → 50 → 500`으로 바꿨다."@ko ;
+    dds:hasContent "**설정:** 사전 평균은 모두 `10%`로 똑같이 두고, 사전 믿음의 강도(가상 표본 수 $n = \\alpha + \\beta$)만 `10 → 50 → 500`으로 바꿨다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

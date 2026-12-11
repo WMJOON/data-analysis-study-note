@@ -91,7 +91,7 @@ tags: [학습자료, 데이터분석, 사례, 온톨로지, 머신러닝, 트리
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-case-02/p3> a dds:Component ;
-    dds:hasContent """> **질문:** B2B 계약 심사 모델이 `CorpA`의 승인 확률을 **93.7%**로 예측했다. 자동 승인해도 될까?
+    dds:hasContent """> **질문:** B2B 계약 심사 모델이 `CorpA`의 승인 확률을 `93.7%`로 예측했다. 자동 승인해도 될까?
 > **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/02-ontology_risk_ml/run_case.py`, 표준 라이브러리만 사용)
 > **연결 개념:** [트리·앙상블](../../01-concepts/07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) · [교차검증·누수](../../01-concepts/07-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP 해석](../../01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) · [중심성](../../01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md) · [온톨로지×ML 파이프라인](../../01-concepts/11-kg_ml/03-온톨로지_ML_하이브리드_파이프라인.md)"""@ko ;
     dds:hasOrder 2 ;
@@ -103,7 +103,7 @@ tags: [학습자료, 데이터분석, 사례, 온톨로지, 머신러닝, 트리
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-case-02/p6> a dds:Component ;
-    dds:hasContent """기업 재무·결제 테이블만 학습한 ML 모델은 `CorpA`(연매출 120억, 연체 0회)에게 **승인 확률 93.7%**를 주었다.
+    dds:hasContent """기업 재무·결제 테이블만 학습한 ML 모델은 `CorpA`(연매출 120억, 연체 0회)에게 **승인 확률** `93.7%`를 주었다.
 하지만 기업 지배구조 지식그래프(TTL)에는 `CorpB --ownedBy--> CorpA --ownedBy--> HoldCoX(제재 기업)` 관계가 기록되어 있었다."""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .

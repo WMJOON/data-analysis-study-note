@@ -99,7 +99,7 @@ doc:da-t04-03 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t04-03/l19-i3> a dds:Component ;
-    dds:hasContent "베이즈에서도 **최소 관측 기간(예: 최소 1~2주 요일 주기 확보)**과 **기대 손실(Expected Loss) 임계값**(예: 기대 손실 < 0.1%p)을 사전 종료 기준으로 삼아야 안전하다."@ko ;
+    dds:hasContent "베이즈에서도 **최소 관측 기간**(예: 최소 1~2주 요일 주기 확보)과 **기대 손실(Expected Loss) 임계값**(예: 기대 손실 < 0.1%p)을 사전 종료 기준으로 삼아야 안전하다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -112,12 +112,12 @@ doc:da-t04-03 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t04-03/l22-i1> a dds:Component ;
-    dds:hasContent "**원리 (What):** 베이즈 A/B 테스트는 각 안의 사후분포에서 시뮬레이션으로 **승리 확률 $P(B > A)$**과 **기대 손실(Expected Loss)**을 직접 계산한다."@ko ;
+    dds:hasContent "**원리 (What):** 베이즈 A/B 테스트는 각 안의 사후분포에서 시뮬레이션으로 **승리 확률 $P(B > A)$**과 **기대 손실**(Expected Loss)을 직접 계산한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t04-03/l22-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** 이분법(`유의/비유의`) 대신 **“승리 확률 + 기대 손실 + 배포 비용”**을 저울질해 의사결정한다."@ko ;
+    dds:hasContent "**보는 법 (How):** 이분법(`유의/비유의`) 대신 “**승리 확률 + 기대 손실 + 배포 비용**”을 저울질해 의사결정한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -169,7 +169,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t04-03/p16> a dds:Component ;
     dds:hasContent """> [!important] 왜 의사결정자와 소통하기 좋은가?
-> 빈도주의에서는 `p = 0.0516`이라 “통계적으로 유의하지 않음(실패)”처럼 보였던 같은 데이터가, 베이즈에서는 **“B안이 나을 확률 97.4%, 틀렸을 때 기대 손실 0.03%p”**라는 리스크-보상 언어로 번역된다. 개발 비용이 작고 되돌리기 쉬운 변경이라면 충분히 배포를 선택할 수 있다."""@ko ;
+> 빈도주의에서는 `p = 0.0516`이라 “통계적으로 유의하지 않음(실패)”처럼 보였던 같은 데이터가, 베이즈에서는 “**B안이 나을 확률 97.4%, 틀렸을 때 기대 손실 0.03%p**”라는 리스크-보상 언어로 번역된다. 개발 비용이 작고 되돌리기 쉬운 변경이라면 충분히 배포를 선택할 수 있다."""@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Paragraph .
 
@@ -194,7 +194,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t04-03/p6> a dds:Component ;
-    dds:hasContent "실무자가 듣고 싶은 말은 “차이가 없다는 가정하에 p=0.04”가 아니라 **“그래서 진짜 전환율이 몇 %~몇 % 사이일 확률이 95%고, B안이 A안보다 나을 확률이 몇 %인가?”**다."@ko ;
+    dds:hasContent "실무자가 듣고 싶은 말은 “차이가 없다는 가정하에 p=0.04”가 아니라 “**그래서 진짜 전환율이 몇 %~몇 % 사이일 확률이 95%고, B안이 A안보다 나을 확률이 몇 %인가?**”다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

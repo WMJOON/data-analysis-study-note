@@ -51,7 +51,7 @@ doc:da-example-09-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-example-09-02/l6-i2> a dds:Component ;
-    dds:hasContent "단순 총점은 **`Precision@0.5 = 50.0%`, `Recall@0.5 = 50.0%`**로 절반을 틀렸는데, **왜 틀렸는지** TIDE 기준으로 6종 분해했다."@ko ;
+    dds:hasContent "단순 총점은 `Precision@0.5 = 50.0%`, `Recall@0.5 = 50.0%`로 절반을 틀렸는데, **왜 틀렸는지** TIDE 기준으로 6종 분해했다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 

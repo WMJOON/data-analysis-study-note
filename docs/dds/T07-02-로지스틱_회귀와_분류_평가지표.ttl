@@ -1029,7 +1029,7 @@ $$"""@ko ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-t07-02/s87-h> a dds:Component ;
-    dds:hasContent "⑤ 조건부 엔트로피 진단 ($H(Y \\mid \\hat{Y} = k)$)"@ko ;
+    dds:hasContent "⑤ 조건부 엔트로피 진단 (Conditional Entropy)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 

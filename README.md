@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.2` · **구성:** 개념 노트 42편 · 실습 예제 11개 폴더(15종) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.3` · **구성:** 개념 노트 42편 · 실습 예제 11개 폴더(15종) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 
 **“온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자”**는 취지로 정리하는 학습 필기노트입니다.
 
@@ -37,5 +37,6 @@ data-analysis-study-note/
 ---
 
 > **릴리스 이력:**
-> - `v0.2` (2026-12-11) — Track 11(지식그래프 ML: KGE·GNN·TTL→ML), Track 12(LLM·에이전트 평가 통계: McNemar·Bootstrap·Kappa), 특성별 비교표·파라미터 가이드, 실습 예제 7종 폴더 번들링, 실무 통합 사례 4종 추가.
+> - `v0.3` (2026-12-11) — 13개 영역 알고리즘 특성별 비교표(도메인·태스크 지도 포함)·파라미터 가이드, 분야별 실습 예제 11개 폴더(15종: NLP·CV·Document AI·시계열·생존분석 포함) MD 해설+코드 번들링, 실무 통합 사례 4종(KGE·GNN 벤치마크 및 트리플 규모별 연산비용 포함), 혼동행렬 Matrix Seriation 8종·에러 진단 5종, 전 폴더 `README.md`·`NN-단어_단어` 명명 통일, DDS/SHACL `86/86 PASS`.
+> - `v0.2` (2026-12-11) — Track 11(지식그래프 ML: KGE·GNN·TTL→ML), Track 12(LLM·에이전트 평가 통계: McNemar·Bootstrap·Kappa) 5편 및 Python 실습 추가.
 > - `v0.1` (2026-12-11) — Track 1~10 전 트랙(37편), 수식(`$$...$$`), Mermaid 차트, 분석기법 용어 사전, Python 미니 실습 초판 공개.

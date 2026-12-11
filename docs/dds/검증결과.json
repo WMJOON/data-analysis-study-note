@@ -1,6 +1,6 @@
 {
-  "total": 74,
-  "passed": 74,
+  "total": 75,
+  "passed": 75,
   "failed": 0,
   "design_system": "PlanningSystem",
   "results": [
@@ -215,8 +215,7 @@
       "source": "notes/01-concepts/07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md",
       "ttl": "docs/dds/T07-02-로지스틱_회귀와_분류_평가지표.ttl",
       "doc_id": "da-t07-02",
-      "conforms": true,
-      "exit_code": 0
+      "conforms": true
     },
     {
       "source": "notes/01-concepts/07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md",
@@ -492,6 +491,12 @@
       "source": "notes/01-concepts/12-eval-statistics/README.md",
       "ttl": "docs/dds/T12-README.ttl",
       "doc_id": "da-t12-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/08-confusion-matrix-seriation/README.md",
+      "ttl": "docs/dds/example-08-confusion-matrix-seriation.ttl",
+      "doc_id": "da-example-08",
       "conforms": true
     }
   ]

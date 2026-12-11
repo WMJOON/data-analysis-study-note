@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.2` · **구성:** 개념 노트 42편 · 실습 예제 7종 · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.2` · **구성:** 개념 노트 42편 · 실습 예제 8종 · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 
 **“온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자”**는 취지로 정리하는 학습 필기노트입니다.
 
@@ -15,10 +15,10 @@ data-analysis-study-note/
 │   ├── 02-분석기법-용어사전.md
 │   ├── 03-알고리즘-특성별-비교표.md
 │   ├── 04-알고리즘-파라미터-가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (74/74 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (75/75 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
-    ├── 02-examples/          # 실습 예제 번들 (7종 · 폴더별 README 해설 + Python 코드)
+    ├── 02-examples/          # 실습 예제 번들 (8종 · 폴더별 README 해설 + Python 코드)
     └── 03-cases/             # 실무 통합 사례집 (4종 · 글 + 원문 링크 + 실행 스크립트)
 ```
 
@@ -29,10 +29,10 @@ data-analysis-study-note/
 | 영역 | 바로가기 | 요약 |
 |---|---|---|
 | **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~12 전체 42편 상세 목차 (지표 → 통계 → 베이즈 → 인과 → 다변량 → ML → 그래프 → KG ML → LLM Eval) |
-| **실습 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | 결과표·Mermaid 차트 해설(`README.md`) + 실행 코드(`.py`) 7개 폴더 묶음 |
+| **실습 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | 결과표·Mermaid 차트 해설(`README.md`) + 실행 코드(`.py`) 8개 폴더 묶음 |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
 | **레퍼런스** | [로드맵](docs/01-학습-로드맵.md) · [용어사전](docs/02-분석기법-용어사전.md) · [특성별 비교표](docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](docs/04-알고리즘-파라미터-가이드.md) | 전체 학습 순서, 기법 용어, 12영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
-| **구조화 검증** | [docs/dds/구조화-결과.md](docs/dds/구조화-결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`74/74 PASS`) |
+| **구조화 검증** | [docs/dds/구조화-결과.md](docs/dds/구조화-결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`75/75 PASS`) |
 
 ---
 

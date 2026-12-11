@@ -24,7 +24,8 @@ python3 notes/02-examples/07-parameter-effects/07_parameter_effects_demo.py
 pip install numpy scikit-learn networkx shap
 python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
-python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py"""@ko ;
+python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
+python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seriation.py"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -52,7 +53,8 @@ python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_
         <https://example.org/data/component/da-examples-readme/t2-r5>,
         <https://example.org/data/component/da-examples-readme/t2-r6>,
         <https://example.org/data/component/da-examples-readme/t2-r7>,
-        <https://example.org/data/component/da-examples-readme/t2-r8> ;
+        <https://example.org/data/component/da-examples-readme/t2-r8>,
+        <https://example.org/data/component/da-examples-readme/t2-r9> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -277,6 +279,34 @@ python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c4> a dds:Component ;
     dds:hasContent "[파라미터 가이드](../../docs/04-알고리즘-파라미터-가이드.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-examples-readme/t2-r9-c1>,
+        <https://example.org/data/component/da-examples-readme/t2-r9-c2>,
+        <https://example.org/data/component/da-examples-readme/t2-r9-c3>,
+        <https://example.org/data/component/da-examples-readme/t2-r9-c4> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-examples-readme/t2-r9-c1> a dds:Component ;
+    dds:hasContent "[08. 혼동행렬 재배열과 에러 진단 (NLP·CV·문서)](08-confusion-matrix-seriation/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r9-c2> a dds:Component ;
+    dds:hasContent "[`08_confusion_matrix_seriation.py`](08-confusion-matrix-seriation/08_confusion_matrix_seriation.py)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r9-c3> a dds:Component ;
+    dds:hasContent "OLO·Fiedler 재배열, 조건부 엔트로피, 계층 오류·로짓 보정, OCR Slicing·Confident Learning"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r9-c4> a dds:Component ;
+    dds:hasContent "Track 7-02"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

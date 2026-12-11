@@ -15,7 +15,8 @@ doc:da-t07-readme a dds:Document ;
 <https://example.org/data/component/da-t07-readme/l5> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-t07-readme/l5-i1>,
         <https://example.org/data/component/da-t07-readme/l5-i2>,
-        <https://example.org/data/component/da-t07-readme/l5-i3> ;
+        <https://example.org/data/component/da-t07-readme/l5-i3>,
+        <https://example.org/data/component/da-t07-readme/l5-i4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
@@ -31,8 +32,13 @@ doc:da-t07-readme a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i3> a dds:Component ;
-    dds:hasContent "[특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)"@ko ;
+    dds:hasContent "[실습 08 — 혼동행렬 재배열·에러 진단 (NLP·CV·문서 분류)](../../02-examples/08-confusion-matrix-seriation/README.md)"@ko ;
     dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-readme/l5-i4> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)"@ko ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/p1> a dds:Component ;

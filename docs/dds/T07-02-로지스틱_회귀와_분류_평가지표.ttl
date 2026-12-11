@@ -11,8 +11,8 @@ doc:da-t07-02 a dds:Document ;
         <https://example.org/data/component/da-t07-02/s2>,
         <https://example.org/data/component/da-t07-02/s25>,
         <https://example.org/data/component/da-t07-02/s5>,
-        <https://example.org/data/component/da-t07-02/s72>,
-        <https://example.org/data/component/da-t07-02/s91> ;
+        <https://example.org/data/component/da-t07-02/s73>,
+        <https://example.org/data/component/da-t07-02/s92> ;
     dds:usesDesignSystem design:PlanningSystem .
 
 <https://example.org/data/component/da-t07-02/code21> a dds:Component ;
@@ -43,344 +43,327 @@ doc:da-t07-02 a dds:Document ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l31> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l31-i1>,
-        <https://example.org/data/component/da-t07-02/l31-i2> ;
+<https://example.org/data/component/da-t07-02/l32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l32-i1>,
+        <https://example.org/data/component/da-t07-02/l32-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l31-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l32-i1> a dds:Component ;
     dds:hasContent "**직관:** 먼저 비슷한(자주 헷갈리는) 클래스끼리 묶어 계층 트리(덴드로그램)를 만든다. 그런데 같은 트리라도 가지를 좌우로 뒤집으면($2^{K-1}$가지 경우의 수) 1차원 배치 순서가 달라진다. **최적 리프 정렬**(Bar-Joseph et al., 2001)은 트리의 구조를 유지하면서 **바로 옆에 놓인 클래스끼리의 유사도 합이 최대**가 되도록 가지 방향을 동적 계획법(DP)으로 최적화한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l31-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l32-i2> a dds:Component ;
     dds:hasContent "**전처리 수식 (대칭 유사도 → 거리 변환):** 혼동행렬 $C$는 비대칭이므로 행 정규화 후 대칭화한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l33> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l33-i1> ;
+<https://example.org/data/component/da-t07-02/l34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l34-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l33-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l34-i1> a dds:Component ;
     dds:hasContent "**목적함수 (인접 유사도 최대화):** 최종 순서 $\\pi = (\\pi_1, \\pi_2, \\dots, \\pi_K)$에 대해"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l35> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l35-i1> ;
+<https://example.org/data/component/da-t07-02/l36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l36-i1> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l35-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l36-i1> a dds:Component ;
     dds:hasContent "**장점 · 한계:** `seaborn.clustermap`이나 `scipy`로 몇 줄 만에 구현되며, 덴드로그램을 함께 그리면 **어느 계층에서 인텐트를 합칠지** 바로 판단할 수 있다. 다만 클래스가 수천 개 이상이면 DP 비용($O(K^3)$)이 커진다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l38> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l38-i1>,
-        <https://example.org/data/component/da-t07-02/l38-i2> ;
+<https://example.org/data/component/da-t07-02/l39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l39-i1>,
+        <https://example.org/data/component/da-t07-02/l39-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l38-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l39-i1> a dds:Component ;
     dds:hasContent "**직관:** 혼동행렬의 대칭 혼동량 $W_{ij} = \\frac{1}{2}(C_{ij} + C_{ji})$를 “클래스 $i$와 $j$를 끌어당기는 용수철의 세기”로 상상하자. 많이 헷갈리는 두 클래스는 강한 용수철로 묶여 있으므로, 모든 클래스를 1차원 직선 위에 놓았을 때 **용수철 에너지가 최소가 되는 위치**에 자연스럽게 가까이 모인다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l38-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l39-i2> a dds:Component ;
     dds:hasContent "**핵심 수식 (라플라시안 2차 형식 최소화):** 각 클래스의 1차원 위치 벡터를 $p = (p_1, \\dots, p_K)^T$라 할 때, 그래프 라플라시안 $L = \\mathrm{diag}(W\\mathbf{1}) - W$를 쓰면 다음 최적화 문제가 된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l40> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l40-i1>,
-        <https://example.org/data/component/da-t07-02/l40-i2> ;
+<https://example.org/data/component/da-t07-02/l41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l41-i1>,
+        <https://example.org/data/component/da-t07-02/l41-i2> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l40-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l41-i1> a dds:Component ;
     dds:hasContent "**해법:** 이 문제의 해석적 해가 바로 **라플라시안 $L$의 두 번째로 작은 고유값($\\lambda_2$)에 해당하는 고유벡터 — 피들러 벡터**(Fiedler Vector)다. 피들러 벡터의 원소 값 $p_i$를 오름차순(또는 내림차순)으로 정렬하면 곧바로 재배열 순서가 나온다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l40-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l41-i2> a dds:Component ;
     dds:hasContent "**장점 · 한계:** 덴드로그램 없이도 전역(Global) 관점에서 가장 매끄러운 1차원 순서를 뽑아준다. 단, 그래프가 완전히 단절된 연결 요소(Connected Components)로 나뉘면 컴포넌트별로 따로 계산해야 한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l43> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l43-i1>,
-        <https://example.org/data/component/da-t07-02/l43-i2> ;
+<https://example.org/data/component/da-t07-02/l44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l44-i1>,
+        <https://example.org/data/component/da-t07-02/l44-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l43-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l44-i1> a dds:Component ;
     dds:hasContent "**직관:** 원래 수치해석에서 거대한 희소 행렬의 **대역폭**(Bandwidth: 대각선에서 가장 멀리 떨어진 비영 원소까지의 거리)을 줄이기 위해 만든 알고리즘이다. 혼동행렬에서 “오분류율 1% 이상”처럼 임계값을 넘는 셀만 엣지로 연결한 뒤, 연결이 가장 적은 외곽 클래스부터 너비 우선 탐색(BFS)으로 이웃을 차례대로 번호 매기고 마지막에 순서를 뒤집는다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l43-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l44-i2> a dds:Component ;
     dds:hasContent "**핵심 목표 (대역폭 축소):**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l45> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l45-i1>,
-        <https://example.org/data/component/da-t07-02/l45-i2>,
-        <https://example.org/data/component/da-t07-02/l45-i3>,
-        <https://example.org/data/component/da-t07-02/l45-i4>,
-        <https://example.org/data/component/da-t07-02/l45-i5> ;
+<https://example.org/data/component/da-t07-02/l46> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l46-i1>,
+        <https://example.org/data/component/da-t07-02/l46-i2>,
+        <https://example.org/data/component/da-t07-02/l46-i3>,
+        <https://example.org/data/component/da-t07-02/l46-i4>,
+        <https://example.org/data/component/da-t07-02/l46-i5> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l45-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l46-i1> a dds:Component ;
     dds:hasContent "**동작 절차:**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l45-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l46-i2> a dds:Component ;
     dds:hasContent "혼동 빈도가 임계값 $\\tau$ 이상인 쌍만 남겨 희소 그래프 $G_\\tau$를 만든다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l45-i3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l46-i3> a dds:Component ;
     dds:hasContent "차수(Degree)가 가장 낮은 외곽 노드에서 시작해 BFS로 이웃을 차수 오름차순으로 방문한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l45-i4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l46-i4> a dds:Component ;
     dds:hasContent "얻은 순서를 역순(Reverse)으로 뒤집는다 *(역순으로 뒤집으면 행렬 분해·블록 집중도가 더 좋아진다)*."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l45-i5> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l46-i5> a dds:Component ;
     dds:hasContent "**장점 · 한계:** 시간복잡도가 $O(E \\log d_{\\max})$로 **압도적으로 빠르다.** 다만 임계값 $\\tau$를 잘못 잡으면 약한 혼동이 전부 잘려나가거나 반대로 너무 많이 연결돼 뭉개진다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l48> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l48-i1>,
-        <https://example.org/data/component/da-t07-02/l48-i2> ;
+<https://example.org/data/component/da-t07-02/l49> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l49-i1>,
+        <https://example.org/data/component/da-t07-02/l49-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l48-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l49-i1> a dds:Component ;
     dds:hasContent "**직관:** 앞의 세 기법은 행과 열에 **똑같은 순서 $\\pi$**를 적용하므로 **대칭 혼동**만 잘 잡는다. 하지만 실무 NLP에서는 **“실제 `환불요청`을 모델이 `결제오류`로 자주 틀리지만, 반대로 `결제오류`를 `환불요청`으로 틀리지는 않는” 비대칭 혼동**이 흔하다. 코클러스터링은 행(실제 라벨)과 열(예측 라벨)을 **이분 그래프**(Bipartite Graph)로 보고 **행 순서 $\\pi_{\\mathrm{row}}$와 열 순서 $\\pi_{\\mathrm{col}}$을 따로 최적화**한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l48-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l49-i2> a dds:Component ;
     dds:hasContent "**핵심 원리 (정규화 SVD):** 혼동행렬 $C$의 행 합 $D_r$, 열 합 $D_c$로 정규화한 행렬에 특이값 분해(SVD)를 적용한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l50> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l50-i1>,
-        <https://example.org/data/component/da-t07-02/l50-i2> ;
+<https://example.org/data/component/da-t07-02/l51> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l51-i1>,
+        <https://example.org/data/component/da-t07-02/l51-i2> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l50-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l51-i1> a dds:Component ;
     dds:hasContent "**동작 절차:** 상위 특이벡터 $U$(행 임베딩)와 $V$(열 임베딩)를 결합해 K-Means로 $k$개 블록을 나눈 뒤, 행과 열을 각각 블록 순서대로 재배열한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l50-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l51-i2> a dds:Component ;
     dds:hasContent "**장점 · 한계:** **비대칭 오분류 패턴**(특정 클래스 그룹이 특정 오답 클래스로 쏠리는 현상)을 직사각형 블록으로 선명하게 드러낸다. 단, 대각선 정렬이 깨질 수 있어 “일반적인 대각선 혼동행렬”보다 **에러 원인 분석 전용 뷰**로 쓰는 것이 좋다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l53> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l53-i1>,
-        <https://example.org/data/component/da-t07-02/l53-i2>,
-        <https://example.org/data/component/da-t07-02/l53-i3> ;
+<https://example.org/data/component/da-t07-02/l54> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l54-i1>,
+        <https://example.org/data/component/da-t07-02/l54-i2>,
+        <https://example.org/data/component/da-t07-02/l54-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l53-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l54-i1> a dds:Component ;
     dds:hasContent "**직관:** OLO나 Spectral은 클래스를 1차원으로 줄 세워 줄 뿐, “어디까지가 한 덩어리인지”는 사람이 눈으로 잘라야 한다. 반면 혼동행렬을 가중 그래프로 보고 **Louvain / Leiden** 커뮤니티 탐지를 돌리면, 서로 많이 헷갈리는 클래스들이 **자동으로 혼동 그룹**(Cluster ID)으로 묶인다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l53-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l54-i2> a dds:Component ;
     dds:hasContent "**동작 절차:** 대칭 혼동 가중치 $W_{ij}$로 그래프 구성 → 모듈러리티($Q$) 최대화로 커뮤니티 분할 → 같은 커뮤니티끼리 묶고 내부는 혼동 강도 순으로 배치."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l53-i3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l54-i3> a dds:Component ;
     dds:hasContent "**언제 쓰나:** NLP 인텐트 분류에서 “통합하거나 라벨 정의를 재작성해야 할 인텐트 묶음”을 자동으로 뽑아낼 때 가장 실용적이다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l55> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l55-i1> ;
+<https://example.org/data/component/da-t07-02/l56> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l56-i1> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l55-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l56-i1> a dds:Component ;
     dds:hasContent "**직관:** 모든 클래스를 한 번씩 거치면서 **인접한 두 클래스 사이의 거리 합을 최소화하는 최단 경로**(해밀턴 경로)를 찾는다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l57> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l57-i1> ;
+<https://example.org/data/component/da-t07-02/l58> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l58-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l57-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l58-i1> a dds:Component ;
     dds:hasContent "**OLO와의 차이:** OLO는 덴드로그램 트리 구조 안에서만 가지를 뒤집지만, TSP는 **트리 제약 없이 전역 최단 순서**를 찾는다. 통계 시각화(R `seriation`)의 고전 표준이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l59> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l59-i1>,
-        <https://example.org/data/component/da-t07-02/l59-i2> ;
+<https://example.org/data/component/da-t07-02/l60> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l60-i1>,
+        <https://example.org/data/component/da-t07-02/l60-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l59-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l60-i1> a dds:Component ;
     dds:hasContent "**직관:** 혼동 거리 행렬 $D$를 1차원 좌표축으로 투영해 그 좌표 순으로 행·열을 정렬한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l59-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l60-i2> a dds:Component ;
     dds:hasContent "**NLP 특화 응용:** 혼동행렬 자체가 아니라 **클래스별 평균 문장 임베딩(Centroid)을 1D UMAP/PCA로 정렬한 순서**를 혼동행렬에 씌워 보면, *“의미적으로 가까워서 헷갈리는 정상 혼동”*과 *“의미는 먼데 엉뚱하게 헷갈리는 데이터·라벨 버그”*를 한눈에 구분할 수 있다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l61> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l61-i1> ;
+<https://example.org/data/component/da-t07-02/l62> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l62-i1> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l61-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l62-i1> a dds:Component ;
     dds:hasContent "**직관:** 행렬에서 상하좌우로 맞닿은 셀 값끼리의 곱의 합(**결합 에너지**)이 최대가 되도록 행과 열을 하나씩 탐욕적으로 끼워 넣는 고전적 블록 대각화 알고리즘이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l63> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l63-i1> ;
+<https://example.org/data/component/da-t07-02/l64> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l64-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l63-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l64-i1> a dds:Component ;
     dds:hasContent "**장점:** 거리 행렬로 바꿀 필요 없이 원시 빈도 혼동행렬에 바로 적용할 수 있다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l67> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l67-i1>,
-        <https://example.org/data/component/da-t07-02/l67-i2> ;
+<https://example.org/data/component/da-t07-02/l68> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l68-i1>,
+        <https://example.org/data/component/da-t07-02/l68-i2> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l67-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l68-i1> a dds:Component ;
     dds:hasContent "**방향성 혼동 그래프**(Directed Confusion Graph): 오분류율 상위 엣지($A \\to B$)만 남겨 네트워크 그래프로 시각화(화살표 굵기 = 오분류 건수)."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l67-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l68-i2> a dds:Component ;
     dds:hasContent "**생키 / 코드 다이어그램**(Sankey / Chord Diagram): `실제 라벨 → 예측 라벨` 흐름을 띠 굵기로 표현해, 비대칭 오분류나 `기타/Fallback` 쏠림을 비개발 직군에게 직관적으로 보고."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l70> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l70-i1>,
-        <https://example.org/data/component/da-t07-02/l70-i2>,
-        <https://example.org/data/component/da-t07-02/l70-i3>,
-        <https://example.org/data/component/da-t07-02/l70-i4>,
-        <https://example.org/data/component/da-t07-02/l70-i5> ;
+<https://example.org/data/component/da-t07-02/l71> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l71-i1>,
+        <https://example.org/data/component/da-t07-02/l71-i2>,
+        <https://example.org/data/component/da-t07-02/l71-i3>,
+        <https://example.org/data/component/da-t07-02/l71-i4>,
+        <https://example.org/data/component/da-t07-02/l71-i5> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l70-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l71-i1> a dds:Component ;
     dds:hasContent "**재배열 전 (가나다순):** `[결제오류, 배송지연, 송장누락, 오배송, 카드거절, 환불요청]` → 결제 계열과 배송 계열 오분류가 행렬 사방에 흩어짐."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l70-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l71-i2> a dds:Component ;
     dds:hasContent "**OLO / Spectral 재배열 후:** **`[결제오류, 카드거절, 환불요청]`** | **`[배송지연, 송장누락, 오배송]`** → 대각선 주변에 **결제 블록**(3×3)과 **배송 블록**(3×3) 2덩어리가 선명하게 드러남."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l70-i3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l71-i3> a dds:Component ;
     dds:hasContent "**실무 해석 팁:**"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l70-i4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l71-i4> a dds:Component ;
     dds:hasContent "대각선 주변에 진한 **정사각형 블록**이 생기면 모델 튜닝보다 **라벨 정의 자체가 겹치는 클래스 통합·분리**가 우선이다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l70-i5> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l71-i5> a dds:Component ;
     dds:hasContent "블록이 아닌 **특정 열(Column) 전체가 진하면** 모델이 모르는 입력을 모두 `기타/Fallback` 클래스로 몰아넣고 있다는 신호다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l75> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l75-i1>,
-        <https://example.org/data/component/da-t07-02/l75-i2> ;
+<https://example.org/data/component/da-t07-02/l76> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l76-i1>,
+        <https://example.org/data/component/da-t07-02/l76-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l75-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l76-i1> a dds:Component ;
     dds:hasContent "**직관:** 혼동행렬이 지저분할 때 상당수는 모델이 못한 게 아니라 **원래 학습/평가 데이터의 정답 라벨 자체가 잘못 붙은 경우**다. Confident Learning(Northcutt et al., 2021)은 Out-of-Fold 예측 확률과 주어진 라벨 $\\tilde{y}$ 사이의 **신뢰 결합 행렬**(Confident Joint Matrix)을 추정해 라벨 오류 후보를 자동으로 골라낸다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l75-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l76-i2> a dds:Component ;
     dds:hasContent "**동작 원리:** 각 클래스 $j$의 평균 예측 확률을 임계값 $t_j$로 삼아, 모델이 다른 클래스 $j$라고 $t_j$ 이상 확신하는 샘플을 집계한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l77> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l77-i1> ;
+<https://example.org/data/component/da-t07-02/l78> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l78-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l77-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l78-i1> a dds:Component ;
     dds:hasContent "**실무 효과:** NLP 인텐트 분류에서 모델 튜닝 전에 `Cleanlab`부터 돌리면, 오분류의 20~40%가 사람의 라벨 불일치였다는 사실이 바로 드러난다."@ko ;
     dds:hasOrder 1 ;
-    dds:hasStructure structure:ListItem .
-
-<https://example.org/data/component/da-t07-02/l79> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l79-i1>,
-        <https://example.org/data/component/da-t07-02/l79-i2> ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:List ;
-    dds:ordered false .
-
-<https://example.org/data/component/da-t07-02/l79-i1> a dds:Component ;
-    dds:hasContent "**직관:** 전체 정확도는 92%인데 특정 조건(예: *“5단어 이하이면서 ‘취소’가 포함된 문장”*)에서만 정확도가 40%로 무너지는 **숨은 취약 구간**(Failure Mode / Slice)을 자동으로 찾는다."@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:ListItem .
-
-<https://example.org/data/component/da-t07-02/l79-i2> a dds:Component ;
-    dds:hasContent "**동작 원리:** 오분류 여부($e_i = \\mathbb{1}[y_i \\neq \\hat{y}_i]$)를 타깃으로 두고 얕은 의사결정나무를 학습하거나, 텍스트 임베딩 공간에서 **임베딩 + 오분류 여부를 함께 모델링하는 가우시안 혼합 모델**(GMM, `Domino`)로 오류가 밀집된 하위 군집을 추출한다."@ko ;
-    dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-02/l8> a dds:Component ;
@@ -400,92 +383,109 @@ doc:da-t07-02 a dds:Document ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l81> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l81-i1>,
-        <https://example.org/data/component/da-t07-02/l81-i2> ;
+<https://example.org/data/component/da-t07-02/l80> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l80-i1>,
+        <https://example.org/data/component/da-t07-02/l80-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l81-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l80-i1> a dds:Component ;
+    dds:hasContent "**직관:** 전체 정확도는 92%인데 특정 조건(예: *“5단어 이하이면서 ‘취소’가 포함된 문장”*)에서만 정확도가 40%로 무너지는 **숨은 취약 구간**(Failure Mode / Slice)을 자동으로 찾는다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-02/l80-i2> a dds:Component ;
+    dds:hasContent "**동작 원리:** 오분류 여부($e_i = \\mathbb{1}[y_i \\neq \\hat{y}_i]$)를 타깃으로 두고 얕은 의사결정나무를 학습하거나, 텍스트 임베딩 공간에서 **임베딩 + 오분류 여부를 함께 모델링하는 가우시안 혼합 모델**(GMM, `Domino`)로 오류가 밀집된 하위 군집을 추출한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-02/l82> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l82-i1>,
+        <https://example.org/data/component/da-t07-02/l82-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t07-02/l82-i1> a dds:Component ;
     dds:hasContent "**직관:** 불균형 다중 분류에서 소수 클래스가 다수 클래스로 빨려 들어가는 비대칭 쏠림을 **모델 재학습 없이** 로짓(Logit) 단계에서 바로 교정한다(Menon et al., ICLR 2021)."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l81-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l82-i2> a dds:Component ;
     dds:hasContent "**핵심 수식:** 클래스 $y$의 학습 데이터 사전확률(비율)을 $\\pi_y$, 보정 강도를 $\\tau > 0$(보통 `1.0`)라 할 때:"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l83> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l83-i1> ;
+<https://example.org/data/component/da-t07-02/l84> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l84-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l83-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l84-i1> a dds:Component ;
     dds:hasContent "**실무 효과:** 다수 클래스($\\pi_y$가 큼)의 로짓은 살짝 낮추고 소수 클래스($\\pi_y$가 작음)의 로짓은 높여 주어, 혼동행렬에서 특정 열로 몰리는 현상을 코드 한 줄로 극적으로 완화한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l85> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l85-i1>,
-        <https://example.org/data/component/da-t07-02/l85-i2> ;
+<https://example.org/data/component/da-t07-02/l86> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l86-i1>,
+        <https://example.org/data/component/da-t07-02/l86-i2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l85-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l86-i1> a dds:Component ;
     dds:hasContent "**직관:** 100개 클래스를 한 번에 분류하려다 헷갈리는 구간에서 무너질 때, 2.4의 혼동 블록을 그대로 **상위 메타 클래스**(예: `결제 그룹`, `배송 그룹`)로 승격시킨다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l85-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l86-i2> a dds:Component ;
     dds:hasContent "**동작 절차:** 1단계 분류기가 큰 그룹(Coarse)을 먼저 나누고, 2단계에서 해당 그룹 내부의 헷갈리는 세부 클래스(Fine)만 전용 분류기나 Reranker로 정밀 구분한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l87> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l87-i1> ;
+<https://example.org/data/component/da-t07-02/l88> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l88-i1> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l87-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l88-i1> a dds:Component ;
     dds:hasContent "**직관:** 모델이 클래스 $k$라고 예측했을 때 실제 정답 $Y$가 얼마나 뒤죽박죽 섞여 있는지 **불확실성 1개 숫자**로 정량화한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l89> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l89-i1> ;
+<https://example.org/data/component/da-t07-02/l90> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l90-i1> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l89-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l90-i1> a dds:Component ;
     dds:hasContent "**실무 효과:** 클래스가 수백 개여도 $H(Y \\mid \\hat{Y} = k)$가 가장 높은 상위 5개만 정렬하면, 모델이 모르는 입력을 쓸어 담고 있는 **가장 오염된 `Fallback` 클래스**를 즉시 특정할 수 있다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l92> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l92-i1>,
-        <https://example.org/data/component/da-t07-02/l92-i2>,
-        <https://example.org/data/component/da-t07-02/l92-i3> ;
+<https://example.org/data/component/da-t07-02/l93> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l93-i1>,
+        <https://example.org/data/component/da-t07-02/l93-i2>,
+        <https://example.org/data/component/da-t07-02/l93-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t07-02/l92-i1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l93-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** 로지스틱 회귀는 시그모이드 함수로 확률을 예측하고 교차엔트로피로 학습하며, 분류 성능은 **임계값에 따른 Precision–Recall 트레이드오프**로 읽는다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l92-i2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l93-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 불균형 분류에서 Accuracy는 버리고 **혼동행렬 · PR-AUC · 비즈니스 비용(FP vs FN)에 맞춘 임계값**으로 평가한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t07-02/l92-i3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/l93-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** 모델의 ROC-AUC가 0.95라도, 실무에서 임계값을 기본값 `0.5`로 둔 채 배포하면 오탐이 폭주하거나 정작 필요한 양성 절반을 놓칠 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -555,12 +555,12 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-02/p26> a dds:Component ;
-    dds:hasContent "NLP 의도 분류(Intent Classification)나 다중 클래스 분류에서 클래스가 20~100개를 넘으면, 알파벳·ID 순서로 그린 혼동행렬은 오분류가 흩어져 패턴이 안 보인다. 이때 **서로 자주 혼동되는 클래스끼리 행·열을 나란히 붙여 대각선 주변에 덩어리(Block)로 뭉치게 만드는 기법**을 **행렬 직렬화(Matrix Seriation)** 또는 **대각 블록화**(Block-Diagonalization)라 한다."@ko ;
+    dds:hasContent "> **실습 예제 (NLP · 컴퓨터비전 · 문서 분류):** [08. 혼동행렬 재배열과 에러 진단 3대 도메인 예제](../../02-examples/08-confusion-matrix-seriation/README.md)에서 OLO·Fiedler 재배열 전/후 행렬, 사후 로짓 보정, OCR Error Slicing, Confident Learning 결과를 바로 확인할 수 있다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p29> a dds:Component ;
-    dds:hasContent "---"@ko ;
+<https://example.org/data/component/da-t07-02/p27> a dds:Component ;
+    dds:hasContent "NLP 의도 분류(Intent Classification)나 다중 클래스 분류에서 클래스가 20~100개를 넘으면, 알파벳·ID 순서로 그린 혼동행렬은 오분류가 흩어져 패턴이 안 보인다. 이때 **서로 자주 혼동되는 클래스끼리 행·열을 나란히 붙여 대각선 주변에 덩어리(Block)로 뭉치게 만드는 기법**을 **행렬 직렬화(Matrix Seriation)** 또는 **대각 블록화**(Block-Diagonalization)라 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -569,30 +569,28 @@ $$"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p32> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p30> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-02/p33> a dds:Component ;
     dds:hasContent """$$
 S = \\frac{1}{2}\\left(C_{\\mathrm{norm}} + C_{\\mathrm{norm}}^T\\right), \\qquad D_{ij} = 1 - S_{ij} \\quad (D_{ii} = 0)
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p34> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p35> a dds:Component ;
     dds:hasContent """$$
 \\max_{\\pi} \\sum_{t=1}^{K-1} S_{\\pi_t, \\pi_{t+1}}
 $$"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p36> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p37> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 7 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/da-t07-02/p39> a dds:Component ;
-    dds:hasContent """$$
-\\min_{p} \\frac{1}{2} \\sum_{i,j} W_{ij}(p_i - p_j)^2 = \\min_{p} p^T L p \\quad \\text{s.t. } p^T \\mathbf{1} = 0, \\quad \\Vert p \\Vert_2 = 1
-$$"""@ko ;
-    dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-02/p4> a dds:Component ;
@@ -600,36 +598,43 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p41> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p40> a dds:Component ;
+    dds:hasContent """$$
+\\min_{p} \\frac{1}{2} \\sum_{i,j} W_{ij}(p_i - p_j)^2 = \\min_{p} p^T L p \\quad \\text{s.t. } p^T \\mathbf{1} = 0, \\quad \\Vert p \\Vert_2 = 1
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-02/p42> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p44> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p45> a dds:Component ;
     dds:hasContent """$$
 \\min_{\\pi} \\max_{W_{ij} > \\tau} \\lvert \\pi(i) - \\pi(j) \\rvert
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p46> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p47> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p49> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p50> a dds:Component ;
     dds:hasContent """$$
 C_n = D_r^{-1/2} C D_c^{-1/2} = U \\Sigma V^T
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p51> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p52> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p56> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p57> a dds:Component ;
     dds:hasContent """$$
 \\min_{\\pi} \\sum_{t=1}^{K-1} D_{\\pi_t, \\pi_{t+1}}
 $$"""@ko ;
@@ -642,24 +647,24 @@ $$"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p62> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p63> a dds:Component ;
     dds:hasContent """$$
 \\max_{\\pi} \\sum_{i=1}^{K} \\sum_{j=1}^{K} C_{ij} \\left(C_{i, j-1} + C_{i, j+1} + C_{i-1, j} + C_{i+1, j}\\right)
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p64> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p65> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p66> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p67> a dds:Component ;
     dds:hasContent "클래스가 너무 많으면 재배열을 해도 행렬 셀이 너무 작아져 읽기 어렵다. 이때 실무에서는 아래 2가지를 병행한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p68> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p69> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
@@ -671,31 +676,31 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p71> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p72> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p73> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p74> a dds:Component ;
     dds:hasContent "행렬 재배열(2.4)이 “눈으로 오분류 패턴을 찾는 1단계”라면, 실무에서 **오류 원인을 자동 분해하거나 재학습 없이 바로 교정**할 때는 아래 5가지 알고리즘을 함께 쓴다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p76> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p77> a dds:Component ;
     dds:hasContent """$$
 C_{\\tilde{y}, y^*}[i][j] = \\left\\lvert \\lbrace x \\in X_{\\tilde{y}=i} : \\hat{p}(y^* = j \\mid x) \\ge t_j \\rbrace \\right\\rvert
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p82> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p83> a dds:Component ;
     dds:hasContent """$$
 \\hat{y} = \\arg\\max_{y} \\left( f_y(x) - \\tau \\log \\pi_y \\right)
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p88> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p89> a dds:Component ;
     dds:hasContent """$$
 H(Y \\mid \\hat{Y} = k) = - \\sum_{i=1}^{K} P(Y = i \\mid \\hat{Y} = k) \\log P(Y = i \\mid \\hat{Y} = k)
 $$"""@ko ;
@@ -709,7 +714,7 @@ $$"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-t07-02/p90> a dds:Component ;
+<https://example.org/data/component/da-t07-02/p91> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
@@ -769,18 +774,19 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t07-02/s25> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-t07-02/p26>,
+        <https://example.org/data/component/da-t07-02/p27>,
         <https://example.org/data/component/da-t07-02/s25-h>,
-        <https://example.org/data/component/da-t07-02/s27>,
-        <https://example.org/data/component/da-t07-02/s30>,
-        <https://example.org/data/component/da-t07-02/s37>,
-        <https://example.org/data/component/da-t07-02/s42>,
-        <https://example.org/data/component/da-t07-02/s47>,
-        <https://example.org/data/component/da-t07-02/s52>,
-        <https://example.org/data/component/da-t07-02/s54>,
-        <https://example.org/data/component/da-t07-02/s58>,
-        <https://example.org/data/component/da-t07-02/s60>,
-        <https://example.org/data/component/da-t07-02/s65>,
-        <https://example.org/data/component/da-t07-02/s69> ;
+        <https://example.org/data/component/da-t07-02/s28>,
+        <https://example.org/data/component/da-t07-02/s31>,
+        <https://example.org/data/component/da-t07-02/s38>,
+        <https://example.org/data/component/da-t07-02/s43>,
+        <https://example.org/data/component/da-t07-02/s48>,
+        <https://example.org/data/component/da-t07-02/s53>,
+        <https://example.org/data/component/da-t07-02/s55>,
+        <https://example.org/data/component/da-t07-02/s59>,
+        <https://example.org/data/component/da-t07-02/s61>,
+        <https://example.org/data/component/da-t07-02/s66>,
+        <https://example.org/data/component/da-t07-02/s70> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
@@ -789,72 +795,72 @@ $$"""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s27> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/p29>,
-        <https://example.org/data/component/da-t07-02/s27-h>,
-        <https://example.org/data/component/da-t07-02/t28> ;
-    dds:hasOrder 3 ;
+<https://example.org/data/component/da-t07-02/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/p30>,
+        <https://example.org/data/component/da-t07-02/s28-h>,
+        <https://example.org/data/component/da-t07-02/t29> ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s27-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s28-h> a dds:Component ;
     dds:hasContent "한눈에 보는 4대 알고리즘"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s30> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l31>,
-        <https://example.org/data/component/da-t07-02/l33>,
-        <https://example.org/data/component/da-t07-02/l35>,
-        <https://example.org/data/component/da-t07-02/p32>,
-        <https://example.org/data/component/da-t07-02/p34>,
-        <https://example.org/data/component/da-t07-02/p36>,
-        <https://example.org/data/component/da-t07-02/s30-h> ;
-    dds:hasOrder 4 ;
+<https://example.org/data/component/da-t07-02/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l32>,
+        <https://example.org/data/component/da-t07-02/l34>,
+        <https://example.org/data/component/da-t07-02/l36>,
+        <https://example.org/data/component/da-t07-02/p33>,
+        <https://example.org/data/component/da-t07-02/p35>,
+        <https://example.org/data/component/da-t07-02/p37>,
+        <https://example.org/data/component/da-t07-02/s31-h> ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s30-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s31-h> a dds:Component ;
     dds:hasContent "① 계층적 군집화 + 최적 리프 정렬 (Hierarchical Clustering + Optimal Leaf Ordering, OLO)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s37> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l38>,
-        <https://example.org/data/component/da-t07-02/l40>,
-        <https://example.org/data/component/da-t07-02/p39>,
-        <https://example.org/data/component/da-t07-02/p41>,
-        <https://example.org/data/component/da-t07-02/s37-h> ;
-    dds:hasOrder 5 ;
+<https://example.org/data/component/da-t07-02/s38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l39>,
+        <https://example.org/data/component/da-t07-02/l41>,
+        <https://example.org/data/component/da-t07-02/p40>,
+        <https://example.org/data/component/da-t07-02/p42>,
+        <https://example.org/data/component/da-t07-02/s38-h> ;
+    dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s37-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s38-h> a dds:Component ;
     dds:hasContent "② 스펙트럴 재배열 (Spectral Seriation / Fiedler Vector)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s42> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l43>,
-        <https://example.org/data/component/da-t07-02/l45>,
-        <https://example.org/data/component/da-t07-02/p44>,
-        <https://example.org/data/component/da-t07-02/p46>,
-        <https://example.org/data/component/da-t07-02/s42-h> ;
-    dds:hasOrder 6 ;
+<https://example.org/data/component/da-t07-02/s43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l44>,
+        <https://example.org/data/component/da-t07-02/l46>,
+        <https://example.org/data/component/da-t07-02/p45>,
+        <https://example.org/data/component/da-t07-02/p47>,
+        <https://example.org/data/component/da-t07-02/s43-h> ;
+    dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s42-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s43-h> a dds:Component ;
     dds:hasContent "③ Reverse Cuthill-McKee (RCM)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s47> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l48>,
-        <https://example.org/data/component/da-t07-02/l50>,
-        <https://example.org/data/component/da-t07-02/p49>,
-        <https://example.org/data/component/da-t07-02/p51>,
-        <https://example.org/data/component/da-t07-02/s47-h> ;
-    dds:hasOrder 7 ;
+<https://example.org/data/component/da-t07-02/s48> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l49>,
+        <https://example.org/data/component/da-t07-02/l51>,
+        <https://example.org/data/component/da-t07-02/p50>,
+        <https://example.org/data/component/da-t07-02/p52>,
+        <https://example.org/data/component/da-t07-02/s48-h> ;
+    dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s47-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s48-h> a dds:Component ;
     dds:hasContent "④ 스펙트럴 코클러스터링 (Spectral Co-clustering / Biclustering)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -875,165 +881,165 @@ $$"""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s52> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l53>,
-        <https://example.org/data/component/da-t07-02/s52-h> ;
-    dds:hasOrder 8 ;
+<https://example.org/data/component/da-t07-02/s53> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l54>,
+        <https://example.org/data/component/da-t07-02/s53-h> ;
+    dds:hasOrder 9 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s52-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s53-h> a dds:Component ;
     dds:hasContent "⑤ 커뮤니티 탐지 기반 정렬 (Louvain / Leiden Ordering)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s54> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l55>,
-        <https://example.org/data/component/da-t07-02/l57>,
-        <https://example.org/data/component/da-t07-02/p56>,
-        <https://example.org/data/component/da-t07-02/s54-h> ;
-    dds:hasOrder 9 ;
+<https://example.org/data/component/da-t07-02/s55> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l56>,
+        <https://example.org/data/component/da-t07-02/l58>,
+        <https://example.org/data/component/da-t07-02/p57>,
+        <https://example.org/data/component/da-t07-02/s55-h> ;
+    dds:hasOrder 10 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s54-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s55-h> a dds:Component ;
     dds:hasContent "⑥ TSP 직렬화 (Traveling Salesperson Problem Seriation)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s58> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l59>,
-        <https://example.org/data/component/da-t07-02/s58-h> ;
-    dds:hasOrder 10 ;
+<https://example.org/data/component/da-t07-02/s59> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l60>,
+        <https://example.org/data/component/da-t07-02/s59-h> ;
+    dds:hasOrder 11 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s58-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s59-h> a dds:Component ;
     dds:hasContent "⑦ 1D 임베딩 · MDS 정렬 (1D MDS · 1D UMAP · 1D PCA)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s60> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l61>,
-        <https://example.org/data/component/da-t07-02/l63>,
-        <https://example.org/data/component/da-t07-02/p62>,
-        <https://example.org/data/component/da-t07-02/p64>,
-        <https://example.org/data/component/da-t07-02/s60-h> ;
-    dds:hasOrder 11 ;
+<https://example.org/data/component/da-t07-02/s61> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l62>,
+        <https://example.org/data/component/da-t07-02/l64>,
+        <https://example.org/data/component/da-t07-02/p63>,
+        <https://example.org/data/component/da-t07-02/p65>,
+        <https://example.org/data/component/da-t07-02/s61-h> ;
+    dds:hasOrder 12 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s60-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s61-h> a dds:Component ;
     dds:hasContent "⑧ BEA (Bond Energy Algorithm)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s65> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l67>,
-        <https://example.org/data/component/da-t07-02/p66>,
-        <https://example.org/data/component/da-t07-02/p68>,
-        <https://example.org/data/component/da-t07-02/s65-h> ;
-    dds:hasOrder 12 ;
+<https://example.org/data/component/da-t07-02/s66> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l68>,
+        <https://example.org/data/component/da-t07-02/p67>,
+        <https://example.org/data/component/da-t07-02/p69>,
+        <https://example.org/data/component/da-t07-02/s66-h> ;
+    dds:hasOrder 13 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s65-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s66-h> a dds:Component ;
     dds:hasContent "클래스가 50~100개 이상일 때: 행렬을 대체하는 시각화 대안 2가지"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s69> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l70>,
-        <https://example.org/data/component/da-t07-02/p71>,
-        <https://example.org/data/component/da-t07-02/s69-h> ;
-    dds:hasOrder 13 ;
+<https://example.org/data/component/da-t07-02/s70> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l71>,
+        <https://example.org/data/component/da-t07-02/p72>,
+        <https://example.org/data/component/da-t07-02/s70-h> ;
+    dds:hasOrder 14 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s69-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s70-h> a dds:Component ;
     dds:hasContent "재배열 전 vs 후 직관 예시 (고객상담 6개 인텐트)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s72> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/p73>,
-        <https://example.org/data/component/da-t07-02/s72-h>,
-        <https://example.org/data/component/da-t07-02/s74>,
-        <https://example.org/data/component/da-t07-02/s78>,
-        <https://example.org/data/component/da-t07-02/s80>,
-        <https://example.org/data/component/da-t07-02/s84>,
-        <https://example.org/data/component/da-t07-02/s86> ;
+<https://example.org/data/component/da-t07-02/s73> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/p74>,
+        <https://example.org/data/component/da-t07-02/s73-h>,
+        <https://example.org/data/component/da-t07-02/s75>,
+        <https://example.org/data/component/da-t07-02/s79>,
+        <https://example.org/data/component/da-t07-02/s81>,
+        <https://example.org/data/component/da-t07-02/s85>,
+        <https://example.org/data/component/da-t07-02/s87> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s72-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s73-h> a dds:Component ;
     dds:hasContent "2.5 다중 분류 에러 진단 · 사후 교정 알고리즘 5종"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s74> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l75>,
-        <https://example.org/data/component/da-t07-02/l77>,
-        <https://example.org/data/component/da-t07-02/p76>,
-        <https://example.org/data/component/da-t07-02/s74-h> ;
+<https://example.org/data/component/da-t07-02/s75> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l76>,
+        <https://example.org/data/component/da-t07-02/l78>,
+        <https://example.org/data/component/da-t07-02/p77>,
+        <https://example.org/data/component/da-t07-02/s75-h> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s74-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s75-h> a dds:Component ;
     dds:hasContent "① Confident Learning (`Cleanlab`) — 라벨 오류(Label Noise) 자동 탐지"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s78> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l79>,
-        <https://example.org/data/component/da-t07-02/s78-h> ;
+<https://example.org/data/component/da-t07-02/s79> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l80>,
+        <https://example.org/data/component/da-t07-02/s79-h> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s78-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s79-h> a dds:Component ;
     dds:hasContent "② Error Slicing / Subgroup Discovery (`Domino`, `SliceFinder`, 오분류 트리)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s80> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l81>,
-        <https://example.org/data/component/da-t07-02/l83>,
-        <https://example.org/data/component/da-t07-02/p82>,
-        <https://example.org/data/component/da-t07-02/s80-h> ;
+<https://example.org/data/component/da-t07-02/s81> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l82>,
+        <https://example.org/data/component/da-t07-02/l84>,
+        <https://example.org/data/component/da-t07-02/p83>,
+        <https://example.org/data/component/da-t07-02/s81-h> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s80-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s81-h> a dds:Component ;
     dds:hasContent "③ 사후 로짓 보정 (Post-hoc Logit Adjustment)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s84> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l85>,
-        <https://example.org/data/component/da-t07-02/s84-h> ;
+<https://example.org/data/component/da-t07-02/s85> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l86>,
+        <https://example.org/data/component/da-t07-02/s85-h> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s84-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s85-h> a dds:Component ;
     dds:hasContent "④ 혼동 기반 계층 분류 (Confusion-driven Hierarchical Classification / Coarse-to-Fine)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s86> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l87>,
-        <https://example.org/data/component/da-t07-02/l89>,
-        <https://example.org/data/component/da-t07-02/p88>,
-        <https://example.org/data/component/da-t07-02/p90>,
-        <https://example.org/data/component/da-t07-02/s86-h> ;
+<https://example.org/data/component/da-t07-02/s87> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l88>,
+        <https://example.org/data/component/da-t07-02/l90>,
+        <https://example.org/data/component/da-t07-02/p89>,
+        <https://example.org/data/component/da-t07-02/p91>,
+        <https://example.org/data/component/da-t07-02/s87-h> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s86-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s87-h> a dds:Component ;
     dds:hasContent "⑤ 조건부 엔트로피 진단 ($H(Y \\mid \\hat{Y} = k)$)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-t07-02/s91> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/l92>,
-        <https://example.org/data/component/da-t07-02/s91-h> ;
+<https://example.org/data/component/da-t07-02/s92> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/l93>,
+        <https://example.org/data/component/da-t07-02/s92-h> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-t07-02/s91-h> a dds:Component ;
+<https://example.org/data/component/da-t07-02/s92-h> a dds:Component ;
     dds:hasContent "2.6 [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -1207,267 +1213,267 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r1>,
-        <https://example.org/data/component/da-t07-02/t28-r2>,
-        <https://example.org/data/component/da-t07-02/t28-r3>,
-        <https://example.org/data/component/da-t07-02/t28-r4>,
-        <https://example.org/data/component/da-t07-02/t28-r5>,
-        <https://example.org/data/component/da-t07-02/t28-r6>,
-        <https://example.org/data/component/da-t07-02/t28-r7>,
-        <https://example.org/data/component/da-t07-02/t28-r8>,
-        <https://example.org/data/component/da-t07-02/t28-r9> ;
+<https://example.org/data/component/da-t07-02/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r1>,
+        <https://example.org/data/component/da-t07-02/t29-r2>,
+        <https://example.org/data/component/da-t07-02/t29-r3>,
+        <https://example.org/data/component/da-t07-02/t29-r4>,
+        <https://example.org/data/component/da-t07-02/t29-r5>,
+        <https://example.org/data/component/da-t07-02/t29-r6>,
+        <https://example.org/data/component/da-t07-02/t29-r7>,
+        <https://example.org/data/component/da-t07-02/t29-r8>,
+        <https://example.org/data/component/da-t07-02/t29-r9> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/da-t07-02/t28-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r1-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r1-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r1-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r1-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r1-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r1-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r1-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r1-c4> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r1-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r1-c1> a dds:Component ;
     dds:hasContent "알고리즘"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r1-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r1-c2> a dds:Component ;
     dds:hasContent "핵심 원리"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r1-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r1-c3> a dds:Component ;
     dds:hasContent "추천 상황"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r1-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r1-c4> a dds:Component ;
     dds:hasContent "Python 구현"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r2-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r2-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r2-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r2-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r2-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r2-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r2-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r2-c4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r2-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r2-c1> a dds:Component ;
     dds:hasContent "**① 계층적 군집화 + 최적 리프 정렬 (OLO)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r2-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r2-c2> a dds:Component ;
     dds:hasContent "덴드로그램 리프 순서를 인접 거리 최소화로 정렬"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r2-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r2-c3> a dds:Component ;
     dds:hasContent "**NLP 실무 1순위** (덴드로그램과 함께 인텐트 통폐합 판단)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r2-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r2-c4> a dds:Component ;
     dds:hasContent "`scipy.cluster.hierarchy.optimal_leaf_ordering`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r3-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r3-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r3-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r3-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r3-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r3-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r3-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r3-c4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r3-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r3-c1> a dds:Component ;
     dds:hasContent "**② 스펙트럴 재배열 (Fiedler Vector)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r3-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r3-c2> a dds:Component ;
     dds:hasContent "그래프 라플라시안 2번째 고유벡터 크기 순 정렬"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r3-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r3-c3> a dds:Component ;
     dds:hasContent "클래스 수백 개 이상에서 전역적으로 매끄러운 1차원 정렬"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r3-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r3-c4> a dds:Component ;
     dds:hasContent "`scipy.sparse.csgraph.laplacian`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r4-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r4-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r4-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r4-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r4-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r4-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r4-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r4-c4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r4-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r4-c1> a dds:Component ;
     dds:hasContent "**③ Reverse Cuthill-McKee (RCM)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r4-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r4-c2> a dds:Component ;
     dds:hasContent "임계값 이상 혼동 쌍을 BFS로 탐색해 대역폭 축소"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r4-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r4-c3> a dds:Component ;
     dds:hasContent "초고속($O(E)$), 희소한 대형 행렬의 비대각 원소 집중"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r4-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r4-c4> a dds:Component ;
     dds:hasContent "`scipy.sparse.csgraph.reverse_cuthill_mckee`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r5-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r5-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r5-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r5-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r5-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r5-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r5-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r5-c4> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r5-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r5-c1> a dds:Component ;
     dds:hasContent "**④ 스펙트럴 코클러스터링 (Co-clustering)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r5-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r5-c2> a dds:Component ;
     dds:hasContent "행(실제)과 열(예측)을 서로 다른 순서로 동시 정렬"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r5-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r5-c3> a dds:Component ;
     dds:hasContent "**비대칭 혼동** 분석 (A→B는 잦으나 B→A는 드물 때)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r5-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r5-c4> a dds:Component ;
     dds:hasContent "`sklearn.cluster.SpectralCoclustering`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r6-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r6-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r6-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r6-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r6-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r6-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r6-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r6-c4> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r6-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r6-c1> a dds:Component ;
     dds:hasContent "**⑤ 커뮤니티 탐지 정렬 (Louvain / Leiden)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r6-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r6-c2> a dds:Component ;
     dds:hasContent "혼동행렬 가중 그래프에서 혼동 군집(모듈) 자동 분할"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r6-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r6-c3> a dds:Component ;
     dds:hasContent "**그룹 경계(Cluster ID) 자동 분리** (인텐트 통폐합 리포트)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r6-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r6-c4> a dds:Component ;
     dds:hasContent "`networkx.community.louvain_communities`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r7-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r7-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r7-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r7-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r7-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r7-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r7-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r7-c4> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r7-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r7-c1> a dds:Component ;
     dds:hasContent "**⑥ TSP 직렬화 (TSP Seriation)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r7-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r7-c2> a dds:Component ;
     dds:hasContent "인접 거리 합을 최소화하는 해밀턴 경로(최단 경로) 탐색"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r7-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r7-c3> a dds:Component ;
     dds:hasContent "덴드로그램 제약 없는 전역 최단 순서"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r7-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r7-c4> a dds:Component ;
     dds:hasContent "`python-tsp` / R `seriation`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r8> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r8-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r8-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r8-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r8-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r8-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r8-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r8-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r8-c4> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r8-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r8-c1> a dds:Component ;
     dds:hasContent "**⑦ 1D 임베딩 · MDS 정렬**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r8-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r8-c2> a dds:Component ;
     dds:hasContent "혼동 거리나 클래스 평균 임베딩을 1D로 투영해 정렬"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r8-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r8-c3> a dds:Component ;
     dds:hasContent "“의미적 유사성 vs 실제 혼동” 대조 분석 (NLP 특화)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r8-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r8-c4> a dds:Component ;
     dds:hasContent "`sklearn.manifold.MDS` / `umap`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r9> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t07-02/t28-r9-c1>,
-        <https://example.org/data/component/da-t07-02/t28-r9-c2>,
-        <https://example.org/data/component/da-t07-02/t28-r9-c3>,
-        <https://example.org/data/component/da-t07-02/t28-r9-c4> ;
+<https://example.org/data/component/da-t07-02/t29-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-02/t29-r9-c1>,
+        <https://example.org/data/component/da-t07-02/t29-r9-c2>,
+        <https://example.org/data/component/da-t07-02/t29-r9-c3>,
+        <https://example.org/data/component/da-t07-02/t29-r9-c4> ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/da-t07-02/t28-r9-c1> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r9-c1> a dds:Component ;
     dds:hasContent "**⑧ BEA (Bond Energy Algorithm)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r9-c2> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r9-c2> a dds:Component ;
     dds:hasContent "상하좌우 인접 셀 곱의 합(결합 에너지)을 탐욕적 최대화"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r9-c3> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r9-c3> a dds:Component ;
     dds:hasContent "별도 거리 변환 없이 원시 빈도 행렬에 바로 블록화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/da-t07-02/t28-r9-c4> a dds:Component ;
+<https://example.org/data/component/da-t07-02/t29-r9-c4> a dds:Component ;
     dds:hasContent "직접 구현 / R `seriation`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

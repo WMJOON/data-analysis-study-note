@@ -11,6 +11,7 @@
 | [05. 온톨로지→ML 하이브리드 파이프라인](05-ttl-to-ml-pipeline/README.md) | [`05_ttl_to_ml_pipeline.py`](05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py) | 온톨로지 전이 추론·OWA(`None`) 피처화 → 확률 예측 → 정책 가드레일 | Track 11-03 |
 | [06. 평가 통계 (McNemar·Bootstrap·Kappa)](06-eval-mcnemar-kappa/README.md) | [`06_eval_mcnemar_and_kappa.py`](06-eval-mcnemar-kappa/06_eval_mcnemar_and_kappa.py) | McNemar 정확 이항검정, Paired Bootstrap 95% CI, Cohen's Kappa | Track 12-01, 02 |
 | [07. 파라미터 변화 체감 예제](07-parameter-effects/README.md) | [`07_parameter_effects_demo.py`](07-parameter-effects/07_parameter_effects_demo.py) | Ridge `alpha`, 베이즈 사전 강도, PageRank `d`, 트리 `max_depth` 변화 | [파라미터 가이드](../../docs/04-알고리즘-파라미터-가이드.md) |
+| [08. 혼동행렬 재배열과 에러 진단 (NLP·CV·문서)](08-confusion-matrix-seriation/README.md) | [`08_confusion_matrix_seriation.py`](08-confusion-matrix-seriation/08_confusion_matrix_seriation.py) | OLO·Fiedler 재배열, 조건부 엔트로피, 계층 오류·로짓 보정, OCR Slicing·Confident Learning | Track 7-02 |
 
 ## 직접 실행 예시
 
@@ -26,4 +27,5 @@ pip install numpy scikit-learn networkx shap
 python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
 python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
+python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seriation.py
 ```

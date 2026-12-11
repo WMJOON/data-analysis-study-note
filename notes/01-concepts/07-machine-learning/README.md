@@ -19,4 +19,5 @@
 
 - [실습 03 — ML 파이프라인과 변수 중요도](../../02-examples/03-ml-pipeline-shap/README.md)
 - [실습 07 — 파라미터 변화 체감 (트리 max_depth)](../../02-examples/07-parameter-effects/README.md)
+- [실습 08 — 혼동행렬 재배열·에러 진단 (NLP·CV·문서 분류)](../../02-examples/08-confusion-matrix-seriation/README.md)
 - [특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)

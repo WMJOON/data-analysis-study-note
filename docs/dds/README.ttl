@@ -21,7 +21,9 @@ doc:da-readme a dds:Document ;
 ├── docs/
 │   ├── 01-학습-로드맵.md
 │   ├── 02-분석기법-용어사전.md
-│   └── 03-알고리즘-특성별-비교표.md
+│   ├── 03-알고리즘-특성별-비교표.md
+│   ├── 04-알고리즘-파라미터-가이드.md
+│   └── dds/                  # DDS Turtle ABox (53편) + SHACL 검증 결과 (53/53 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
     ├── 02-examples/          # Python 미니 실습 스크립트 (6종)
@@ -446,7 +448,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-readme/s5-h> a dds:Component ;
-    dds:hasContent "전체 목차 ([상세 로드맵](docs/01-학습-로드맵.md) · [분석기법 용어 사전](docs/02-분석기법-용어사전.md) · [알고리즘 특성별 비교표](docs/03-알고리즘-특성별-비교표.md))"@ko ;
+    dds:hasContent "전체 목차 ([상세 로드맵](docs/01-학습-로드맵.md) · [분석기법 용어 사전](docs/02-분석기법-용어사전.md) · [알고리즘 특성별 비교표](docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](docs/04-알고리즘-파라미터-가이드.md))"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 

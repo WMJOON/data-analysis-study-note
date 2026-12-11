@@ -98,7 +98,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-doc-03/p3> a dds:Component ;
-    dds:hasContent """> **상위 목차:** [README.md](../README.md) · [01-학습-로드맵.md](01-학습-로드맵.md) · [02-분석기법-용어사전.md](02-분석기법-용어사전.md)
+    dds:hasContent """> **상위 목차:** [README.md](../README.md) · [01-학습-로드맵.md](01-학습-로드맵.md) · [02-분석기법-용어사전.md](02-분석기법-용어사전.md) · [04-알고리즘-파라미터-가이드.md](04-알고리즘-파라미터-가이드.md)
 >
 > “내 데이터와 문제 특성이 이렇다면, 어떤 지표·전처리·알고리즘·평가지표를 골라야 하는가?”를 **12개 영역 통합 비교표**로 한 문서에 모았습니다."""@ko ;
     dds:hasOrder 2 ;

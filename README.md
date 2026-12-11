@@ -8,7 +8,7 @@
 
 ---
 
-## 전체 목차 ([상세 로드맵](docs/01-학습-로드맵.md) · [분석기법 용어 사전](docs/02-분석기법-용어사전.md) · [알고리즘 특성별 비교표](docs/03-알고리즘-특성별-비교표.md))
+## 전체 목차 ([상세 로드맵](docs/01-학습-로드맵.md) · [분석기법 용어 사전](docs/02-분석기법-용어사전.md) · [알고리즘 특성별 비교표](docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](docs/04-알고리즘-파라미터-가이드.md))
 
 - **Track 1. 지표를 보는 법 (`notes/01-concepts/01-metrics/`)** *(5편)*
   1. [01-지표란 무엇인가](notes/01-concepts/01-metrics/01-지표란_무엇인가.md)
@@ -83,7 +83,8 @@ data-analysis-study-note/
 │   ├── 01-학습-로드맵.md
 │   ├── 02-분석기법-용어사전.md
 │   ├── 03-알고리즘-특성별-비교표.md
-│   └── dds/                  # DDS Turtle ABox (52편) + SHACL 검증 결과 (52/52 PASS)
+│   ├── 04-알고리즘-파라미터-가이드.md
+│   └── dds/                  # DDS Turtle ABox (53편) + SHACL 검증 결과 (53/53 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
     ├── 02-examples/          # Python 미니 실습 스크립트 (6종)

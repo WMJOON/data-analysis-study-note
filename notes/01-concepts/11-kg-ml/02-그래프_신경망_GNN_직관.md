@@ -13,7 +13,7 @@ tags: [학습자료, 데이터분석, GNN, 그래프신경망, GCN, GraphSAGE, G
 
 # 02. 그래프 신경망(GNN) 직관 — GCN · GraphSAGE · GAT
 
-> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 20분 · **이전:** [01-지식그래프 임베딩(KGE): TransE · RotatE](01-지식그래프_임베딩_TransE_RotatE.md) · **다음:** [03-온톨로지 × ML 하이브리드 파이프라인](03-온톨로지_ML_하이브리드_파이프라인.md)
+> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 20분 · **이전:** [01-지식그래프 임베딩(KGE): TransE · RotatE](01-지식그래프_임베딩_TransE_RotatE.md) · **다음:** [03-온톨로지 × ML 하이브리드 파이프라인](03-온톨로지_ML_하이브리드_파이프라인.md) · **연결 사례:** [사례 04. KGE · GNN 실제 성능과 실무 선택](../../03-cases/04-kg-ml-benchmark/README.md)
 
 ---
 

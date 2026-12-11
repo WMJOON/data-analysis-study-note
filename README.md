@@ -66,11 +66,12 @@
   2. [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](notes/01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md)
 - **Python 미니 실습 모음 (`notes/02-examples/`)** *(6종)*
   - [실습 안내 및 실행법 (README)](notes/02-examples/README.md)
-- **실무 통합 사례집 (`notes/03-cases/`)** *(글 · 원문 링크 · 실행 스크립트 묶음 3종)*
+- **실무 통합 사례집 (`notes/03-cases/`)** *(글 · 원문 링크 · 실행 스크립트 묶음 4종)*
   - [사례 목차 (README)](notes/03-cases/README.md)
   1. [사례 01. 전환율 착시와 A/B 의사결정](notes/03-cases/01-ab-decision/README.md) (`run_case.py` 동봉)
   2. [사례 02. 온톨로지 기반 기업 리스크 ML](notes/03-cases/02-ontology-risk-ml/README.md) (`run_case.py` 동봉)
   3. [사례 03. RAG · 에이전트 Eval 검증 사례](notes/03-cases/03-rag-eval/README.md) (`run_case.py` 동봉)
+  4. [사례 04. KGE · GNN 실제 성능과 실무 선택](notes/03-cases/04-kg-ml-benchmark/README.md) (`run_case.py` 동봉)
 
 ---
 
@@ -84,7 +85,7 @@ data-analysis-study-note/
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
     ├── 02-examples/          # Python 미니 실습 스크립트 (6종)
-    └── 03-cases/             # 실무 통합 사례집 (3편)
+    └── 03-cases/             # 실무 통합 사례집 (4종)
 ```
 
 > **릴리스 이력:**

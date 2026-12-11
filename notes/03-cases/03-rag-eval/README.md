@@ -4,6 +4,7 @@ category: 실무 통합 사례
 order: 3
 parent: "../README.md"
 prev: "[사례 02. 온톨로지 기반 기업 리스크 ML](../02-ontology-risk-ml/README.md)"
+next: "[사례 04. KGE · GNN 실제 성능과 실무 선택](../04-kg-ml-benchmark/README.md)"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 사례, RAG, 임베딩, NDCG, 맥니마검정, CohensKappa]

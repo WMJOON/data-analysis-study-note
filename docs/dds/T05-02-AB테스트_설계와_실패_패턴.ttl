@@ -1,0 +1,392 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t05-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t05-02/p1>,
+        <https://example.org/data/component/da-t05-02/s14>,
+        <https://example.org/data/component/da-t05-02/s17>,
+        <https://example.org/data/component/da-t05-02/s2>,
+        <https://example.org/data/component/da-t05-02/s5>,
+        <https://example.org/data/component/da-t05-02/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t05-02/code7> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef cut fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    classDef ok fill:#ecfdf5,stroke:#059669,color:#065f46
+    classDef n fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+
+    R["무작위 배정 (50:50)"]:::ok --> X["처치 (A안 vs B안)"]:::n
+    Z["관측·미관측 모든 교란변수"]:::cut -.->|"화살표 차단!"| X
+    Z --> Y["결과 지표 (구매·매출)"]:::n
+    X -->|"순수 인과 효과"| Y"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t05-02/l10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/l10-i1>,
+        <https://example.org/data/component/da-t05-02/l10-i2>,
+        <https://example.org/data/component/da-t05-02/l10-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t05-02/l10-i1> a dds:Component ;
+    dds:hasContent "**단일 핵심 지표(OEC) + 가드레일 지표:** 무엇이 올라가야 성공이고, 무엇이 망가지면 즉시 중단할지 미리 못 박는다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l10-i2> a dds:Component ;
+    dds:hasContent "**배정 단위(Randomization Unit):** 보통 **사용자(User ID)** 단위. *(세션 단위로 나누면 같은 사람이 어제는 A안, 오늘은 B안을 보고 혼란을 겪는다.)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l10-i3> a dds:Component ;
+    dds:hasContent "**최소 탐지 효과(MDE)와 표본 크기:** “최소 +1%p 이상 차이를 80% 검정력($\\alpha=0.05$)으로 잡으려면 그룹당 몇 명이 필요한가?”를 사전에 계산한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/l12-i1>,
+        <https://example.org/data/component/da-t05-02/l12-i2>,
+        <https://example.org/data/component/da-t05-02/l12-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t05-02/l12-i1> a dds:Component ;
+    dds:hasContent "**$n$:** 그룹당 필요 표본 수 · **$\\sigma^2$:** 지표의 분산 · **$\\delta$:** 탐지하려는 최소 효과 크기(MDE)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l12-i2> a dds:Component ;
+    dds:hasContent "**직관:** 탐지하려는 차이($\\delta$)를 절반으로 줄이면(예: `2%p → 1%p`), 분모가 $\\delta^2$이므로 필요 표본 수는 **4배**로 뛴다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l12-i3> a dds:Component ;
+    dds:hasContent "**최소 실험 기간:** 요일 계절성을 덮기 위해 **최소 1~2주(7일 또는 14일)**를 채운다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/l18-i1>,
+        <https://example.org/data/component/da-t05-02/l18-i2>,
+        <https://example.org/data/component/da-t05-02/l18-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t05-02/l18-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** A/B 테스트(무작위 대조 실험)는 동전 던지기로 **알고 있는 교란변수와 모르는 교란변수를 한꺼번에 차단**해 순수 인과 효과를 재는 황금 표준이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l18-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 결과를 믿기 전에 **① SRM 통과 여부 → ② 목표 기간(요일 주기)·표본 충족 → ③ 핵심 지표 + 가드레일 동시 확인** 순서로 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/l18-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 배정이 깨진(SRM) 실험이나 네트워크 간섭이 큰 양면 시장에서는 아무리 정교한 통계를 돌려도 인과 추정이 왜곡된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. A/B 테스트 설계와 실패 패턴
+track: Track 5 (실험과 인과 추론)
+order: 2
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[01-상관과 인과 — 교란변수와 DAG](01-상관과_인과_교란변수와_DAG.md)"
+next: "[03-준실험 직관: DID와 매칭](03-준실험_직관_DID와_매칭.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 인과추론, AB테스트, 무작위배정, SRM, MDE]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p11> a dds:Component ;
+    dds:hasContent """$$
+n \\approx \\frac{16 \\sigma^2}{\\delta^2} \\quad \\left(\\text{비율 지표일 때 } \\sigma^2 = p(1 - p)\\right)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p13> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 5. 실험과 인과 추론 · **소요 시간:** 약 15분 · **이전:** [01-상관과 인과 — 교란변수와 DAG](01-상관과_인과_교란변수와_DAG.md) · **다음:** [03-준실험 직관: DID와 매칭](03-준실험_직관_DID와_매칭.md) · **비교표:** [2. 인과 추론 · 실험 설계](../../../docs/03-알고리즘-특성별-비교표.md#2-인과-추론--실험-설계)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p6> a dds:Component ;
+    dds:hasContent """관찰 데이터에서는 고객 충성도·기기·소득 같은 수많은 교란변수(심지어 측정 못 한 변수까지)가 X와 Y에 동시에 영향을 준다.
+**무작위 배정(동전 던지기)**으로 A안과 B안을 나누면 **교란변수에서 X로 가는 화살표가 강제로 끊어진다.**"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-02/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/p16>,
+        <https://example.org/data/component/da-t05-02/s14-h>,
+        <https://example.org/data/component/da-t05-02/t15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-02/s14-h> a dds:Component ;
+    dds:hasContent "2.3 실무 A/B 테스트 5대 실패 패턴"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-02/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/l18>,
+        <https://example.org/data/component/da-t05-02/s17-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-02/s17-h> a dds:Component ;
+    dds:hasContent "2.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/p3>,
+        <https://example.org/data/component/da-t05-02/p4>,
+        <https://example.org/data/component/da-t05-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-02/s2-h> a dds:Component ;
+    dds:hasContent "02. A/B 테스트 설계와 실패 패턴"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/code7>,
+        <https://example.org/data/component/da-t05-02/p6>,
+        <https://example.org/data/component/da-t05-02/p8>,
+        <https://example.org/data/component/da-t05-02/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-02/s5-h> a dds:Component ;
+    dds:hasContent "2.1 무작위 배정(Randomization)이 교란변수를 끊는 원리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-02/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/l10>,
+        <https://example.org/data/component/da-t05-02/l12>,
+        <https://example.org/data/component/da-t05-02/p11>,
+        <https://example.org/data/component/da-t05-02/p13>,
+        <https://example.org/data/component/da-t05-02/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-02/s9-h> a dds:Component ;
+    dds:hasContent "2.2 실험 시작 전 반드시 정하는 4가지 (사전 설계)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-02/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r1>,
+        <https://example.org/data/component/da-t05-02/t15-r2>,
+        <https://example.org/data/component/da-t05-02/t15-r3>,
+        <https://example.org/data/component/da-t05-02/t15-r4>,
+        <https://example.org/data/component/da-t05-02/t15-r5>,
+        <https://example.org/data/component/da-t05-02/t15-r6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t05-02/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r1-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r1-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r1-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r1-c1> a dds:Component ;
+    dds:hasContent "실패 패턴"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r1-c2> a dds:Component ;
+    dds:hasContent "증상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r1-c3> a dds:Component ;
+    dds:hasContent "왜 위험한가"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r1-c4> a dds:Component ;
+    dds:hasContent "예방법"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r2-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r2-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r2-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**① SRM (표본 비율 불일치)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r2-c2> a dds:Component ;
+    dds:hasContent "50:50 배정인데 실제 로그가 52:48"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r2-c3> a dds:Component ;
+    dds:hasContent "봇·리다이렉트 누락·앱 버전 버그로 배정이 깨짐"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r2-c4> a dds:Component ;
+    dds:hasContent "시작 1~2일 내 **카이제곱 적합도 검정**으로 배분 확인"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r3-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r3-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r3-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**② Peeking (훔쳐보기)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r3-c2> a dds:Component ;
+    dds:hasContent "매일 p-value 보다가 0.05 넘은 날 종료"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r3-c3> a dds:Component ;
+    dds:hasContent "거짓 양성률이 5% → 25%+로 폭증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r3-c4> a dds:Component ;
+    dds:hasContent "목표 표본·기간 도달 전까지 판정 보류"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r4-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r4-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r4-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**③ 신기함 효과 (Novelty Effect)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r4-c2> a dds:Component ;
+    dds:hasContent "새 UI 배포 직후 3일간 클릭 폭증 후 원복"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r4-c3> a dds:Component ;
+    dds:hasContent "기존 사용자가 호기심에 눌러본 단기 착시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r4-c4> a dds:Component ;
+    dds:hasContent "최소 2주 이상 관찰, 신규 vs 기존 유저 분리"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r5-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r5-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r5-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r5-c1> a dds:Component ;
+    dds:hasContent "**④ 네트워크 간섭 (SUTVA 위반)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r5-c2> a dds:Component ;
+    dds:hasContent "마켓플레이스·SNS에서 A그룹 행동이 B그룹에 영향"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r5-c3> a dds:Component ;
+    dds:hasContent "B그룹에 할인 쿠폰을 줬더니 재고가 동나 A그룹 매출 하락"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r5-c4> a dds:Component ;
+    dds:hasContent "사용자 대신 **지역·시간·클러스터 단위** 실험"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-02/t15-r6-c1>,
+        <https://example.org/data/component/da-t05-02/t15-r6-c2>,
+        <https://example.org/data/component/da-t05-02/t15-r6-c3>,
+        <https://example.org/data/component/da-t05-02/t15-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-02/t15-r6-c1> a dds:Component ;
+    dds:hasContent "**⑤ 다중 지표 체리피킹**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r6-c2> a dds:Component ;
+    dds:hasContent "핵심 지표 실패 후 보조 지표 15개 중 1개만 성공 보고"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r6-c3> a dds:Component ;
+    dds:hasContent "우연한 1종 오류를 성과로 포장"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-02/t15-r6-c4> a dds:Component ;
+    dds:hasContent "사전 지정한 핵심 지표 1~2개로만 최종 판정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

@@ -1,0 +1,749 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-04 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-04/p1>,
+        <https://example.org/data/component/da-t01-04/s12>,
+        <https://example.org/data/component/da-t01-04/s16>,
+        <https://example.org/data/component/da-t01-04/s2>,
+        <https://example.org/data/component/da-t01-04/s25>,
+        <https://example.org/data/component/da-t01-04/s33>,
+        <https://example.org/data/component/da-t01-04/s40>,
+        <https://example.org/data/component/da-t01-04/s43>,
+        <https://example.org/data/component/da-t01-04/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-04/code30> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "일일 DAU (막대: 요일 톱니) vs 7일 이동평균 (선: 완만한 하락 추세)"
+    x-axis ["일1", "월2", "화2", "수2", "목2", "금2", "토2", "일2"]
+    y-axis "DAU (명)" 0 --> 11000
+    bar [1800, 9500, 9400, 9200, 9100, 8900, 1900, 1700]
+    line [7886, 7743, 7600, 7443, 7286, 7129, 7114, 7100]"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-04/code36> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "[왜곡] Y축을 9.5~10.2로 자른 차트 (폭등처럼 보임)"
+    x-axis ["1주", "2주", "3주", "4주"]
+    y-axis "전환율 (%)" 9.5 --> 10.2
+    line [9.8, 9.9, 10.0, 10.1]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-04/code37> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "[정상] Y축을 0부터 그린 차트 (실제는 거의 평평)"
+    x-axis ["1주", "2주", "3주", "4주"]
+    y-axis "전환율 (%)" 0 --> 12
+    line [9.8, 9.9, 10.0, 10.1]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-04/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l22-i1>,
+        <https://example.org/data/component/da-t01-04/l22-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t01-04/l22-i1> a dds:Component ;
+    dds:hasContent "DoD로 보면 `1,800 → 9,500`(+428%)으로 폭등한 것처럼 보이지만, 단순히 주말이 끝나고 출근한 것뿐이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l22-i2> a dds:Component ;
+    dds:hasContent "**지난주 월요일(WoW)**, 그리고 가능하다면 **최근 4주간 월요일 평균**과 비교해야 한다. 만약 지난주 월요일이 10,500명이었다면, 사실은 폭등이 아니라 **-9.5% 하락**한 상태다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l27-i1> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-04/l27-i1> a dds:Component ;
+    dds:hasContent "**계산:** 매일의 값 대신, **오늘 포함 최근 7일간의 평균**을 점으로 찍는다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l35-i1>,
+        <https://example.org/data/component/da-t01-04/l35-i2>,
+        <https://example.org/data/component/da-t01-04/l35-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t01-04/l35-i1> a dds:Component ;
+    dds:hasContent "**Y축 잘라내기 (Truncated Y-Axis):**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l35-i2> a dds:Component ;
+    dds:hasContent "전환율이 `9.8% → 10.1%`로 겨우 0.3%p 변했는데, Y축을 `9.5% ~ 10.2%`로 확대해 그리면 마치 수직 폭등한 것처럼 보인다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l35-i3> a dds:Component ;
+    dds:hasContent "**체크:** 그래프의 기울기에 놀라기 전에 **왼쪽 Y축의 최솟값과 최댓값**을 먼저 본다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l38-i1>,
+        <https://example.org/data/component/da-t01-04/l38-i2>,
+        <https://example.org/data/component/da-t01-04/l38-i3>,
+        <https://example.org/data/component/da-t01-04/l38-i4>,
+        <https://example.org/data/component/da-t01-04/l38-i5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t01-04/l38-i1> a dds:Component ;
+    dds:hasContent "**기간 창 자르기 (Cherry-Picking Window):**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l38-i2> a dds:Component ;
+    dds:hasContent "1년 전체로 보면 우하향 중인데, 최근 2주 반등 구간만 잘라 보여주면 성장 중인 것처럼 보인다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l38-i3> a dds:Component ;
+    dds:hasContent "**체크:** “이 그래프를 3개월·1년 단위로 넓혀보면 어떤 모양인가?”를 확인한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l38-i4> a dds:Component ;
+    dds:hasContent "**이중 Y축 (Dual Axis)의 거짓 상관:**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l38-i5> a dds:Component ;
+    dds:hasContent "왼쪽 Y축(예: 앱 설치 수)과 오른쪽 Y축(예: 매출)의 스케일을 임의로 맞추면, 전혀 무관한 두 선도 나란히 움직이는 것처럼 겹쳐 보인다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l44-i1>,
+        <https://example.org/data/component/da-t01-04/l44-i2>,
+        <https://example.org/data/component/da-t01-04/l44-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-04/l44-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 시계열의 변동은 **추세·계절성·외부 이벤트·노이즈** 네 성분이 섞인 결과다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l44-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 계절성을 맞추는 비교 기준(**WoW·YoY·일평균 보정**)을 고르고, 추세는 **7일/28일 이동평균**으로, 그래프는 **Y축 범위와 전체 기간 창**을 먼저 확인한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l44-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 일일 노이즈나 달력 효과(요일·월 일수·공휴일)를 걷어내지 않은 채 전일·전월 대비로 즉시 원인을 단정하면, 정상 리듬에 과잉 대응하게 된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l7-i1>,
+        <https://example.org/data/component/da-t01-04/l7-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-04/l7-i1> a dds:Component ;
+    dds:hasContent "**1월 총매출:** `3억 1,000만 원`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/l7-i2> a dds:Component ;
+    dds:hasContent "**2월 총매출:** `2억 8,200만 원` (**전월 대비 -9.0%**)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-04/p1> a dds:Component ;
+    dds:hasContent """---
+title: 04. 시계열과 추세 읽기
+track: Track 1 (지표를 보는 법)
+order: 4
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[03-평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md)"
+next: "[05-지표 분해와 코호트](05-지표_분해와_코호트.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 지표, 시계열, 추세, 계절성, 이동평균]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p10> a dds:Component ;
+    dds:hasContent "시간 흐름에 따라 쌓인 데이터(**시계열, Time Series**)를 읽을 때는 숫자 그 자체보다 **“무엇과 비교했는가”**와 **“반복되는 리듬(계절성)을 걷어냈는가”**가 핵심이다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p13> a dds:Component ;
+    dds:hasContent "어느 날 지표가 뚝 떨어졌을 때, 그 변동은 아래 4가지 중 하나(또는 조합)에서 온다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p17> a dds:Component ;
+    dds:hasContent "시계열 비교에서 가장 흔한 실수는 **계절성이 있는 지표를 잘못된 기준과 비교하는 것**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p20> a dds:Component ;
+    dds:hasContent """> B2B 업무툴의 금요일 DAU가 10,000명, 토요일 DAU가 2,000명이었다.
+> 월요일 아침에 DAU가 9,500명으로 집계됐다.
+>
+> 1. **어제(일요일, 1,800명) 대비 DoD**로 보면 어떤 착시가 생길까?
+> 2. 이 월요일 DAU가 건강한지 확인하려면 **어느 날과 비교**해야 할까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p21> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p23> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p24> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p26> a dds:Component ;
+    dds:hasContent """일일 그래프는 주말마다 푹 꺼지는 톱니 모양이라 진짜 추세가 오르는지 내리는지 눈으로 보기 어렵다.
+이때 가장 간단하고 강력한 도구가 **7일 이동평균(7-Day Moving Average, 7DMA)**이다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p28> a dds:Component ;
+    dds:hasContent """$$
+\\text{MA}_7(t) = \\frac{1}{7}\\sum_{k=0}^{6} y_{t-k} = \\frac{y_t + y_{t-1} + \\dots + y_{t-6}}{7}
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p29> a dds:Component ;
+    dds:hasContent """*(여기서 $y_t$는 $t$일의 원시 지표값이다.)*
+- **왜 7일인가?** 어느 날짜를 잡든 그 7일 안에 **월·화·수·목·금·토·일이 정확히 하루씩** 들어가므로, 요일 계절성이 깔끔하게 지워지고 장기 추세(Trend)만 부드럽게 남는다.
+- **주의할 점 (지연, Lag):** 이동평균은 과거 7일을 섞기 때문에, **어제 갑자기 터진 급락(장애)을 바로 알아차리기엔 반응이 둔하다.**
+  - **추세를 볼 때:** 7일(또는 28일) 이동평균선
+  - **장애·이상을 잡을 때:** 일별 원시값(또는 동요일 대비)을 함께 본다."""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 지표를 보는 법 · **소요 시간:** 약 15분 · **이전:** [03-평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md) · **다음:** [05-지표 분해와 코호트](05-지표_분해와_코호트.md) · **비교표:** [10. 시계열 비교 기준 & 전처리(스케일링 · 인코딩) 비교](../../../docs/03-알고리즘-특성별-비교표.md#10-시계열-비교-기준--전처리스케일링--인코딩-비교)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p31> a dds:Component ;
+    dds:hasContent "*(막대만 보면 주말→월요일 폭등에 시선이 빼앗기지만, 7일 이동평균선은 `7,886 → 7,100`으로 서서히 꺾이는 진짜 추세를 보여준다.)*"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p32> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p34> a dds:Component ;
+    dds:hasContent "숫자가 틀리지 않았는데도 그래프가 거짓 인상을 주는 경우가 많다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p39> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p41> a dds:Component ;
+    dds:hasContent """1. **“어제보다 5% 떨어졌으니 어제 배포한 기능 때문이다.”**
+   → 평소 일일 자연 변동(노이즈)이 ±5%인 서비스라면 아무 일도 일어나지 않은 것이다. 평소 변동 폭(최근 4주 동요일 분포)을 먼저 봐야 한다.
+2. **“최근 3일 연속 하락했으니 명백한 하락 추세다.”**
+   → 동전을 던져도 3번 연속 뒷면이 나올 확률은 12.5%(8번 중 1번)다. 단기 며칠의 연속 등락을 추세로 단정하면 잦은 오판을 부른다.
+3. **“월별 총합이 줄었으니 2월 성과가 나빴다.”**
+   → 달력 일수(28/30/31일)와 영업일 수(공휴일 포함 여부)를 보정하지 않은 월간 총합 비교는 착시다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p42> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p6> a dds:Component ;
+    dds:hasContent "3월 초 월간 보고에서 B2B SaaS 팀이 비상이 걸렸다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p8> a dds:Component ;
+    dds:hasContent """진짜 사업이 꺾인 걸까? 달력을 펴보면 바로 답이 나온다.
+**1월은 31일, 2월은 28일이다.** 일수만 따져도 2월은 1월보다 `3 ÷ 31 = 9.7%` 짧다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/p9> a dds:Component ;
+    dds:hasContent """일평균 매출로 다시 나눠보면:
+- **1월 일평균:** `3억 1,000만 ÷ 31일 = 1,000만 원/일`
+- **2월 일평균:** `2억 8,200만 ÷ 28일 = 1,007만 원/일` (**오히려 +0.7% 성장!**)"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-04/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/p13>,
+        <https://example.org/data/component/da-t01-04/p15>,
+        <https://example.org/data/component/da-t01-04/s12-h>,
+        <https://example.org/data/component/da-t01-04/t14> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s12-h> a dds:Component ;
+    dds:hasContent "4.2 시계열을 이루는 4가지 성분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/p17>,
+        <https://example.org/data/component/da-t01-04/s16-h>,
+        <https://example.org/data/component/da-t01-04/s19>,
+        <https://example.org/data/component/da-t01-04/t18> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s16-h> a dds:Component ;
+    dds:hasContent "4.3 비교 기준 고르기: DoD · WoW · MoM · YoY"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l22>,
+        <https://example.org/data/component/da-t01-04/p20>,
+        <https://example.org/data/component/da-t01-04/p21>,
+        <https://example.org/data/component/da-t01-04/p23>,
+        <https://example.org/data/component/da-t01-04/p24>,
+        <https://example.org/data/component/da-t01-04/s19-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s19-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/p3>,
+        <https://example.org/data/component/da-t01-04/p4>,
+        <https://example.org/data/component/da-t01-04/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s2-h> a dds:Component ;
+    dds:hasContent "04. 시계열과 추세 읽기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/code30>,
+        <https://example.org/data/component/da-t01-04/l27>,
+        <https://example.org/data/component/da-t01-04/p26>,
+        <https://example.org/data/component/da-t01-04/p28>,
+        <https://example.org/data/component/da-t01-04/p29>,
+        <https://example.org/data/component/da-t01-04/p31>,
+        <https://example.org/data/component/da-t01-04/p32>,
+        <https://example.org/data/component/da-t01-04/s25-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s25-h> a dds:Component ;
+    dds:hasContent "4.4 노이즈와 요일 효과를 걷어내는 도구: 이동평균 (Moving Average)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/code36>,
+        <https://example.org/data/component/da-t01-04/code37>,
+        <https://example.org/data/component/da-t01-04/l35>,
+        <https://example.org/data/component/da-t01-04/l38>,
+        <https://example.org/data/component/da-t01-04/p34>,
+        <https://example.org/data/component/da-t01-04/p39>,
+        <https://example.org/data/component/da-t01-04/s33-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s33-h> a dds:Component ;
+    dds:hasContent "4.5 시계열 차트에서 자주 당하는 3가지 시각적 왜곡"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/p41>,
+        <https://example.org/data/component/da-t01-04/p42>,
+        <https://example.org/data/component/da-t01-04/s40-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s40-h> a dds:Component ;
+    dds:hasContent "4.6 [오해 점검] 시계열에 대한 3가지 착각"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l44>,
+        <https://example.org/data/component/da-t01-04/s43-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s43-h> a dds:Component ;
+    dds:hasContent "4.7 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/l7>,
+        <https://example.org/data/component/da-t01-04/p10>,
+        <https://example.org/data/component/da-t01-04/p11>,
+        <https://example.org/data/component/da-t01-04/p6>,
+        <https://example.org/data/component/da-t01-04/p8>,
+        <https://example.org/data/component/da-t01-04/p9>,
+        <https://example.org/data/component/da-t01-04/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-04/s5-h> a dds:Component ;
+    dds:hasContent "4.1 문제에서 출발하기: “2월 매출이 1월보다 9% 떨어졌습니다!”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-04/t14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r1>,
+        <https://example.org/data/component/da-t01-04/t14-r2>,
+        <https://example.org/data/component/da-t01-04/t14-r3>,
+        <https://example.org/data/component/da-t01-04/t14-r4>,
+        <https://example.org/data/component/da-t01-04/t14-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-04/t14-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r1-c1>,
+        <https://example.org/data/component/da-t01-04/t14-r1-c2>,
+        <https://example.org/data/component/da-t01-04/t14-r1-c3>,
+        <https://example.org/data/component/da-t01-04/t14-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t14-r1-c1> a dds:Component ;
+    dds:hasContent "성분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r1-c2> a dds:Component ;
+    dds:hasContent "뜻"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r1-c3> a dds:Component ;
+    dds:hasContent "실무 예시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r1-c4> a dds:Component ;
+    dds:hasContent "대응 방향"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r2-c1>,
+        <https://example.org/data/component/da-t01-04/t14-r2-c2>,
+        <https://example.org/data/component/da-t01-04/t14-r2-c3>,
+        <https://example.org/data/component/da-t01-04/t14-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t14-r2-c1> a dds:Component ;
+    dds:hasContent "**① 추세 (Trend)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r2-c2> a dds:Component ;
+    dds:hasContent "몇 달~몇 년에 걸쳐 서서히 올라가거나 내려가는 장기 방향"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r2-c3> a dds:Component ;
+    dds:hasContent "6개월 연속 월 활성 사용자(MAU) 완만히 감소"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r2-c4> a dds:Component ;
+    dds:hasContent "**진짜 구조적 변화.** 전략·제품 차원의 원인 분석 필요"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r3-c1>,
+        <https://example.org/data/component/da-t01-04/t14-r3-c2>,
+        <https://example.org/data/component/da-t01-04/t14-r3-c3>,
+        <https://example.org/data/component/da-t01-04/t14-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t14-r3-c1> a dds:Component ;
+    dds:hasContent "**② 계절성 (Seasonality)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r3-c2> a dds:Component ;
+    dds:hasContent "하루·일주일·한 달·1년 주기로 **규칙적으로 반복**되는 패턴"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r3-c3> a dds:Component ;
+    dds:hasContent "B2B는 주말 급감·월요일 급증 / 커머스는 월급날·블프 급증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r3-c4> a dds:Component ;
+    dds:hasContent "**정상 리듬.** 전일 대비가 아니라 **같은 요일·같은 달**과 비교"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r4-c1>,
+        <https://example.org/data/component/da-t01-04/t14-r4-c2>,
+        <https://example.org/data/component/da-t01-04/t14-r4-c3>,
+        <https://example.org/data/component/da-t01-04/t14-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t14-r4-c1> a dds:Component ;
+    dds:hasContent "**③ 외부 이벤트 (Shock / Event)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r4-c2> a dds:Component ;
+    dds:hasContent "특정 시점에 일회성으로 터진 사건"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r4-c3> a dds:Component ;
+    dds:hasContent "설 연휴, 대규모 TV 광고, 서버 장애, 결제사 점검"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r4-c4> a dds:Component ;
+    dds:hasContent "**일회성 요인 분리.** 이벤트 기간을 따로 표시해 추세와 섞지 않음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t14-r5-c1>,
+        <https://example.org/data/component/da-t01-04/t14-r5-c2>,
+        <https://example.org/data/component/da-t01-04/t14-r5-c3>,
+        <https://example.org/data/component/da-t01-04/t14-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t14-r5-c1> a dds:Component ;
+    dds:hasContent "**④ 불규칙 노이즈 (Noise)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r5-c2> a dds:Component ;
+    dds:hasContent "특별한 이유 없이 매일 생기는 무작위 등락"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r5-c3> a dds:Component ;
+    dds:hasContent "하루 ±3~5% 수준의 자연 변동"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t14-r5-c4> a dds:Component ;
+    dds:hasContent "**과잉 반응 금지.** 하루 등락에 매번 원인 찾고 정책 바꾸면 안 됨"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r1>,
+        <https://example.org/data/component/da-t01-04/t18-r2>,
+        <https://example.org/data/component/da-t01-04/t18-r3>,
+        <https://example.org/data/component/da-t01-04/t18-r4>,
+        <https://example.org/data/component/da-t01-04/t18-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-04/t18-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r1-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r1-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r1-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r1-c1> a dds:Component ;
+    dds:hasContent "약어"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r1-c2> a dds:Component ;
+    dds:hasContent "비교 대상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r1-c3> a dds:Component ;
+    dds:hasContent "잘 맞는 상황"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r1-c4> a dds:Component ;
+    dds:hasContent "조심할 점"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r2-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r2-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r2-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r2-c1> a dds:Component ;
+    dds:hasContent "**DoD** *(Day-over-Day)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r2-c2> a dds:Component ;
+    dds:hasContent "어제 vs 오늘"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r2-c3> a dds:Component ;
+    dds:hasContent "장애 감지, 실시간 캠페인 직후 반응"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r2-c4> a dds:Component ;
+    dds:hasContent "**요일 효과에 매우 취약.** 일요일→월요일 비교는 무의미"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r3-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r3-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r3-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r3-c1> a dds:Component ;
+    dds:hasContent "**WoW** *(Week-over-Week)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r3-c2> a dds:Component ;
+    dds:hasContent "지난주 같은 요일 vs 오늘 *(또는 지난주 vs 이번주)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r3-c3> a dds:Component ;
+    dds:hasContent "주간 운영 모니터링, 요일 패턴이 강한 B2B·앱 서비스"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r3-c4> a dds:Component ;
+    dds:hasContent "공휴일이 낀 주에는 왜곡됨"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r4-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r4-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r4-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r4-c1> a dds:Component ;
+    dds:hasContent "**MoM** *(Month-over-Month)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r4-c2> a dds:Component ;
+    dds:hasContent "지난달 vs 이번달"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r4-c3> a dds:Component ;
+    dds:hasContent "빠른 성장기 스타트업의 월간 추이"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r4-c4> a dds:Component ;
+    dds:hasContent "**월별 일수(28/30/31일)와 주말 수 차이**를 보정(일평균)해야 함"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-04/t18-r5-c1>,
+        <https://example.org/data/component/da-t01-04/t18-r5-c2>,
+        <https://example.org/data/component/da-t01-04/t18-r5-c3>,
+        <https://example.org/data/component/da-t01-04/t18-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-04/t18-r5-c1> a dds:Component ;
+    dds:hasContent "**YoY** *(Year-over-Year)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r5-c2> a dds:Component ;
+    dds:hasContent "작년 같은 달/주 vs 올해"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r5-c3> a dds:Component ;
+    dds:hasContent "계절성이 강한 커머스·여행·교육·유통"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-04/t18-r5-c4> a dds:Component ;
+    dds:hasContent "작년 해당 시점에 특수 이벤트(예: 설날 위치 이동)가 있었는지 확인"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

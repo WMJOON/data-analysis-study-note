@@ -1,0 +1,197 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-cases-readme a dds:Document ;
+    skos:prefLabel "실무 통합 사례집 (`notes/03-cases/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-cases-readme/p1>,
+        <https://example.org/data/component/da-cases-readme/t2> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-cases-readme/p1> a dds:Component ;
+    dds:hasContent "각 사례 폴더는 **해설 글(`README.md`) + 원문 논문·공식 레퍼런스 링크 + 바로 실행 가능한 스크립트(`run_case.py`)**를 한 묶음으로 제공합니다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-cases-readme/t2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r1>,
+        <https://example.org/data/component/da-cases-readme/t2-r2>,
+        <https://example.org/data/component/da-cases-readme/t2-r3>,
+        <https://example.org/data/component/da-cases-readme/t2-r4>,
+        <https://example.org/data/component/da-cases-readme/t2-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-cases-readme/t2-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r1-c1>,
+        <https://example.org/data/component/da-cases-readme/t2-r1-c2>,
+        <https://example.org/data/component/da-cases-readme/t2-r1-c3>,
+        <https://example.org/data/component/da-cases-readme/t2-r1-c4>,
+        <https://example.org/data/component/da-cases-readme/t2-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-cases-readme/t2-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r1-c2> a dds:Component ;
+    dds:hasContent "사례 폴더"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 문제"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r1-c4> a dds:Component ;
+    dds:hasContent "동봉 스크립트"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r1-c5> a dds:Component ;
+    dds:hasContent "주요 원문 레퍼런스"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r2-c1>,
+        <https://example.org/data/component/da-cases-readme/t2-r2-c2>,
+        <https://example.org/data/component/da-cases-readme/t2-r2-c3>,
+        <https://example.org/data/component/da-cases-readme/t2-r2-c4>,
+        <https://example.org/data/component/da-cases-readme/t2-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-cases-readme/t2-r2-c1> a dds:Component ;
+    dds:hasContent "**01**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r2-c2> a dds:Component ;
+    dds:hasContent "[01-ab-decision/](01-ab-decision/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r2-c3> a dds:Component ;
+    dds:hasContent "“개편 후 전체 전환율이 떨어졌는데 배포해야 할까?”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r2-c4> a dds:Component ;
+    dds:hasContent "[`run_case.py`](01-ab-decision/run_case.py)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r2-c5> a dds:Component ;
+    dds:hasContent "Microsoft ExP SRM (KDD 2019), VWO Bayesian A/B"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r3-c1>,
+        <https://example.org/data/component/da-cases-readme/t2-r3-c2>,
+        <https://example.org/data/component/da-cases-readme/t2-r3-c3>,
+        <https://example.org/data/component/da-cases-readme/t2-r3-c4>,
+        <https://example.org/data/component/da-cases-readme/t2-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-cases-readme/t2-r3-c1> a dds:Component ;
+    dds:hasContent "**02**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r3-c2> a dds:Component ;
+    dds:hasContent "[02-ontology-risk-ml/](02-ontology-risk-ml/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r3-c3> a dds:Component ;
+    dds:hasContent "“B2B 심사에서 ML 확률이 93%인데 왜 거절해야 하나?”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r3-c4> a dds:Component ;
+    dds:hasContent "[`run_case.py`](02-ontology-risk-ml/run_case.py)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r3-c5> a dds:Component ;
+    dds:hasContent "W3C OWL 2·SHACL, SHAP (NeurIPS 2017), R-GCN"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r4-c1>,
+        <https://example.org/data/component/da-cases-readme/t2-r4-c2>,
+        <https://example.org/data/component/da-cases-readme/t2-r4-c3>,
+        <https://example.org/data/component/da-cases-readme/t2-r4-c4>,
+        <https://example.org/data/component/da-cases-readme/t2-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-cases-readme/t2-r4-c1> a dds:Component ;
+    dds:hasContent "**03**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r4-c2> a dds:Component ;
+    dds:hasContent "[03-rag-eval/](03-rag-eval/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r4-c3> a dds:Component ;
+    dds:hasContent "“리트리버·프롬프트를 고쳤는데 진짜 좋아졌는지 어떻게 증명하나?”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r4-c4> a dds:Component ;
+    dds:hasContent "[`run_case.py`](03-rag-eval/run_case.py)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r4-c5> a dds:Component ;
+    dds:hasContent "LLM-as-a-Judge (NeurIPS 2023), MRL, UMAP, Dietterich (1998)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-cases-readme/t2-r5-c1>,
+        <https://example.org/data/component/da-cases-readme/t2-r5-c2>,
+        <https://example.org/data/component/da-cases-readme/t2-r5-c3>,
+        <https://example.org/data/component/da-cases-readme/t2-r5-c4>,
+        <https://example.org/data/component/da-cases-readme/t2-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-cases-readme/t2-r5-c1> a dds:Component ;
+    dds:hasContent "**04**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r5-c2> a dds:Component ;
+    dds:hasContent "[04-kg-ml-benchmark/](04-kg-ml-benchmark/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r5-c3> a dds:Component ;
+    dds:hasContent "“KGE·GNN 수식은 좋은데 실제 벤치마크 정확도와 연산 비용은?”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r5-c4> a dds:Component ;
+    dds:hasContent "[`run_case.py`](04-kg-ml-benchmark/run_case.py)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-cases-readme/t2-r5-c5> a dds:Component ;
+    dds:hasContent "RotatE (ICLR 2019), Ruffinelli (ICLR 2020), ComplEx, GraphSAGE, R-GCN"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

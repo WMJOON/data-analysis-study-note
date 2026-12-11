@@ -1,0 +1,433 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t10-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t10-03/p1>,
+        <https://example.org/data/component/da-t10-03/s11>,
+        <https://example.org/data/component/da-t10-03/s17>,
+        <https://example.org/data/component/da-t10-03/s2>,
+        <https://example.org/data/component/da-t10-03/s24>,
+        <https://example.org/data/component/da-t10-03/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t10-03/code21> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef b fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef s fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef o fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    User["신규 사용자 유입"]:::b --> Draw["A/B/C 각 Beta 분포에서<br>확률 샘플 1개씩 추출"]:::s
+    Draw --> Pick["가장 높은 샘플이 나온 안 노출"]:::o
+    Pick --> Obs["클릭/전환 결과 관측"]:::b
+    Obs -.->|"성공 시 α+1, 실패 시 β+1"| Draw"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t10-03/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/l22-i1> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-03/l22-i1> a dds:Component ;
+    dds:hasContent "**A/B 테스트 vs 밴딧:** 장기 제품 의사결정·명확한 인과 추론에는 **고정 A/B 테스트**, 단기 프로모션 배너·헤드라인처럼 **기회비용(손실)을 줄이며 빠르게 수익을 극대화**할 때는 **톰슨 샘플링**이 유리하다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/l25-i1>,
+        <https://example.org/data/component/da-t10-03/l25-i2>,
+        <https://example.org/data/component/da-t10-03/l25-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-03/l25-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 확률 보정은 예측 점수를 실제 확률에 맞추고, 업리프트는 개인별 인과 순효과($\\tau(x)$)를, 톰슨 샘플링은 베이즈 사후분포로 탐색·활용을 실시간 최적화한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l25-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 확률에 금액을 곱하는 모델은 **Brier/ECE**, 프로모션 타깃팅은 **Uplift(Qini 곡선)**, 단기 소재 최적화는 **밴딧**을 적용한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l25-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 업리프트 모델을 학습하려면 반드시 **무작위 대조군(쿠폰을 안 준 그룹)** 데이터가 있어야 하며, 밴딧은 트래픽 비율이 실시간으로 바뀌어 사후 통계 추론이 까다로워진다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/l9-i1>,
+        <https://example.org/data/component/da-t10-03/l9-i2>,
+        <https://example.org/data/component/da-t10-03/l9-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-03/l9-i1> a dds:Component ;
+    dds:hasContent "**Brier Score:** 예측 확률과 실제 정답(`0/1`)의 제곱 오차 평균 (0에 가까울수록 완벽)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l9-i2> a dds:Component ;
+    dds:hasContent "**ECE (Expected Calibration Error):** 예측 확률을 구간(예: 0~10%, 10~20%, ...)으로 나눴을 때, 각 구간의 평균 예측 확률($\\text{conf}$)과 실제 양성 비율($\\text{acc}$)의 가중 평균 차이."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/l9-i3> a dds:Component ;
+    dds:hasContent "**보정 방법:** 검증 데이터로 **Platt Scaling(시그모이드 적합)** 또는 **Isotonic Regression(단조 회귀)**을 덧씌운다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 확률 보정(Calibration) · 업리프트 모델링 · 밴딧(Thompson Sampling)
+track: Track 10 (실전 심화 주제)
+order: 3
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[02-시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md)"
+next: "[04-생존 분석: 카플란-마이어와 콕스 회귀](04-생존_분석_카플란마이어_콕스회귀.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 확률보정, Calibration, 업리프트모델링, CATE, 밴딧, ThompsonSampling]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p12> a dds:Component ;
+    dds:hasContent "일반 이탈/구매 예측 모델은 **“원래 살 확률이 높은 사람”**에게 쿠폰을 준다. 하지만 그 사람들은 **쿠폰을 안 줘도 어차피 살 고객(Sure Things)**이라 마케팅비만 낭비된다!"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p13> a dds:Component ;
+    dds:hasContent "**업리프트 모델링**은 머신러닝과 인과 추론(Track 5)을 결합해, **“처치(쿠폰)를 줬을 때와 안 줬을 때의 조건부 순효과(CATE)”**를 개인별로 예측한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p14> a dds:Component ;
+    dds:hasContent """$$
+\\tau(x) = \\mathbb{E}[Y \\mid X = x, do(T = 1)] - \\mathbb{E}[Y \\mid X = x, do(T = 0)]
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p18> a dds:Component ;
+    dds:hasContent """고정 A/B 테스트는 B안이 훨씬 좋은 게 눈에 보여도 실험이 끝날 때까지 50% 트래픽을 손해 보며 A안에 계속 흘려보낸다.
+**멀티암드 밴딧(MAB)**은 **탐색(Exploration, 정보 수집)**과 **활용(Exploitation, 이기는 안에 트래픽 몰아주기)**의 균형을 실시간으로 자동 조절한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p20> a dds:Component ;
+    dds:hasContent """Track 4에서 배운 **Beta-Binomial 사후분포**를 그대로 쓴다!
+1. 각 안(A, B, C)의 전환율 사후분포 $\\text{Beta}(\\alpha_k + s_k, \\beta_k + f_k)$를 유지한다.
+2. 새 사용자가 들어오면 **각 안의 베타 분포에서 무작위 숫자 1개씩 뽑아, 가장 큰 숫자가 나온 안을 노출**한다.
+3. 결과를 관찰해 해당 안의 $\\alpha$(성공) 또는 $\\beta$(실패)를 +1 업데이트한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p23> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 10. 실전 심화 주제 · **소요 시간:** 약 20분 · **이전:** [02-시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md) · **다음:** [04-생존 분석: 카플란-마이어와 콕스 회귀](04-생존_분석_카플란마이어_콕스회귀.md) · **비교표:** [2. 인과 추론 · 실험 설계](../../../docs/03-알고리즘-특성별-비교표.md#2-인과-추론--실험-설계) / [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p6> a dds:Component ;
+    dds:hasContent "ROC-AUC가 0.90인 모델은 **순위(줄 세우기)**는 잘하지만, 출력한 숫자(`0.70`)가 **실제 발생 확률 70%**와 일치한다는 보장은 없다. *(특히 트리 앙상블·SMOTE 적용 모델·신경망은 확률이 과신되거나 쏠리기 쉽다.)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p7> a dds:Component ;
+    dds:hasContent "기대 수익(`예측 확률 × 객단가`)이나 보험료·리스크 금액을 계산할 때는 반드시 **확률 보정(Calibration)**을 확인한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/p8> a dds:Component ;
+    dds:hasContent """$$
+\\text{Brier Score} = \\frac{1}{n}\\sum_{i=1}^{n}(\\hat{p}_i - y_i)^2, \\qquad \\text{ECE} = \\sum_{b=1}^{B}\\frac{n_b}{n}\\left|\\text{acc}(b) - \\text{conf}(b)\\right|
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-03/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/p12>,
+        <https://example.org/data/component/da-t10-03/p13>,
+        <https://example.org/data/component/da-t10-03/p14>,
+        <https://example.org/data/component/da-t10-03/p16>,
+        <https://example.org/data/component/da-t10-03/s11-h>,
+        <https://example.org/data/component/da-t10-03/t15> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s11-h> a dds:Component ;
+    dds:hasContent "3.2 업리프트 모델링 (Uplift Modeling / CATE): “누구에게 쿠폰을 줄 것인가?”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/p18>,
+        <https://example.org/data/component/da-t10-03/s17-h>,
+        <https://example.org/data/component/da-t10-03/s19> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s17-h> a dds:Component ;
+    dds:hasContent "3.3 멀티암드 밴딧 (Multi-Armed Bandit) & 톰슨 샘플링"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/code21>,
+        <https://example.org/data/component/da-t10-03/l22>,
+        <https://example.org/data/component/da-t10-03/p20>,
+        <https://example.org/data/component/da-t10-03/p23>,
+        <https://example.org/data/component/da-t10-03/s19-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s19-h> a dds:Component ;
+    dds:hasContent "가장 우아한 밴딧: 톰슨 샘플링 (Thompson Sampling)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/p3>,
+        <https://example.org/data/component/da-t10-03/p4>,
+        <https://example.org/data/component/da-t10-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s2-h> a dds:Component ;
+    dds:hasContent "03. 확률 보정(Calibration) · 업리프트 모델링 · 밴딧(Thompson Sampling)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/l25>,
+        <https://example.org/data/component/da-t10-03/s24-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s24-h> a dds:Component ;
+    dds:hasContent "3.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/l9>,
+        <https://example.org/data/component/da-t10-03/p10>,
+        <https://example.org/data/component/da-t10-03/p6>,
+        <https://example.org/data/component/da-t10-03/p7>,
+        <https://example.org/data/component/da-t10-03/p8>,
+        <https://example.org/data/component/da-t10-03/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-03/s5-h> a dds:Component ;
+    dds:hasContent "3.1 확률 보정 (Calibration): “예측 70%가 진짜 70%인가?”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-03/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r1>,
+        <https://example.org/data/component/da-t10-03/t15-r2>,
+        <https://example.org/data/component/da-t10-03/t15-r3>,
+        <https://example.org/data/component/da-t10-03/t15-r4>,
+        <https://example.org/data/component/da-t10-03/t15-r5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t10-03/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r1-c1>,
+        <https://example.org/data/component/da-t10-03/t15-r1-c2>,
+        <https://example.org/data/component/da-t10-03/t15-r1-c3>,
+        <https://example.org/data/component/da-t10-03/t15-r1-c4>,
+        <https://example.org/data/component/da-t10-03/t15-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-03/t15-r1-c1> a dds:Component ;
+    dds:hasContent "고객 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r1-c2> a dds:Component ;
+    dds:hasContent "쿠폰 안 줌 ($T=0$)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r1-c3> a dds:Component ;
+    dds:hasContent "쿠폰 줌 ($T=1$)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r1-c4> a dds:Component ;
+    dds:hasContent "업리프트 $\\tau(x)$"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r1-c5> a dds:Component ;
+    dds:hasContent "마케팅 액션"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r2-c1>,
+        <https://example.org/data/component/da-t10-03/t15-r2-c2>,
+        <https://example.org/data/component/da-t10-03/t15-r2-c3>,
+        <https://example.org/data/component/da-t10-03/t15-r2-c4>,
+        <https://example.org/data/component/da-t10-03/t15-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-03/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**설득 가능층 (Persuadables)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r2-c2> a dds:Component ;
+    dds:hasContent "안 삼 (0)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r2-c3> a dds:Component ;
+    dds:hasContent "**삼 (1)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r2-c4> a dds:Component ;
+    dds:hasContent "**`+1` (핵심 타깃!)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r2-c5> a dds:Component ;
+    dds:hasContent "**집중 발송**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r3-c1>,
+        <https://example.org/data/component/da-t10-03/t15-r3-c2>,
+        <https://example.org/data/component/da-t10-03/t15-r3-c3>,
+        <https://example.org/data/component/da-t10-03/t15-r3-c4>,
+        <https://example.org/data/component/da-t10-03/t15-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-03/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**확실 구매층 (Sure Things)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r3-c2> a dds:Component ;
+    dds:hasContent "삼 (1)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r3-c3> a dds:Component ;
+    dds:hasContent "삼 (1)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r3-c4> a dds:Component ;
+    dds:hasContent "`0`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r3-c5> a dds:Component ;
+    dds:hasContent "발송 금지 (비용 낭비)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r4-c1>,
+        <https://example.org/data/component/da-t10-03/t15-r4-c2>,
+        <https://example.org/data/component/da-t10-03/t15-r4-c3>,
+        <https://example.org/data/component/da-t10-03/t15-r4-c4>,
+        <https://example.org/data/component/da-t10-03/t15-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-03/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**무관심층 (Lost Causes)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r4-c2> a dds:Component ;
+    dds:hasContent "안 삼 (0)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r4-c3> a dds:Component ;
+    dds:hasContent "안 삼 (0)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r4-c4> a dds:Component ;
+    dds:hasContent "`0`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r4-c5> a dds:Component ;
+    dds:hasContent "발송 금지"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-03/t15-r5-c1>,
+        <https://example.org/data/component/da-t10-03/t15-r5-c2>,
+        <https://example.org/data/component/da-t10-03/t15-r5-c3>,
+        <https://example.org/data/component/da-t10-03/t15-r5-c4>,
+        <https://example.org/data/component/da-t10-03/t15-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-03/t15-r5-c1> a dds:Component ;
+    dds:hasContent "**역효과층 (Sleeping Dogs)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r5-c2> a dds:Component ;
+    dds:hasContent "삼 (1)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r5-c3> a dds:Component ;
+    dds:hasContent "**안 삼 / 이탈 (0)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r5-c4> a dds:Component ;
+    dds:hasContent "**`-1` (위험!)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-03/t15-r5-c5> a dds:Component ;
+    dds:hasContent "절대 발송 금지 *(알림 피로로 해지 유발)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

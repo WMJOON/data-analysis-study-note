@@ -1,0 +1,496 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t04-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t04-02/p1>,
+        <https://example.org/data/component/da-t04-02/s2>,
+        <https://example.org/data/component/da-t04-02/s20>,
+        <https://example.org/data/component/da-t04-02/s27>,
+        <https://example.org/data/component/da-t04-02/s5>,
+        <https://example.org/data/component/da-t04-02/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t04-02/code23> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "데이터 누적에 따른 베이즈 사후 평균 수렴 (사전 10% -> 진짜 20%)"
+    x-axis ["0명(사전)", "2명(1/2)", "20명(4/20)", "100명(20/100)", "1,000명(200/1000)"]
+    y-axis "추정 클릭률 (%)" 0 --> 55
+    bar [10.0, 50.0, 20.0, 20.0, 20.0]
+    line [10.0, 13.6, 15.0, 18.3, 19.8]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t04-02/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/l11-i1>,
+        <https://example.org/data/component/da-t04-02/l11-i2>,
+        <https://example.org/data/component/da-t04-02/l11-i3>,
+        <https://example.org/data/component/da-t04-02/l11-i4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-02/l11-i1> a dds:Component ;
+    dds:hasContent "**직관적 해석:**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l11-i2> a dds:Component ;
+    dds:hasContent "$\\alpha$: 미리 관찰해 둔 **가상의 성공(클릭) 횟수**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l11-i3> a dds:Component ;
+    dds:hasContent "$\\beta$: 미리 관찰해 둔 **가상의 실패(미클릭) 횟수**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l11-i4> a dds:Component ;
+    dds:hasContent "**$\\alpha + \\beta$가 클수록:** 사전 믿음이 강하고 분포가 뾰족(좁음)하다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/l21-i1>,
+        <https://example.org/data/component/da-t04-02/l21-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-02/l21-i1> a dds:Component ;
+    dds:hasContent "**사전 믿음 (Prior):** “우리 배너는 보통 10%쯤 (가상 20명 중 2명 클릭 수준)” → $\\text{Beta}(2, 18)$ (평균 **10.0%**)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l21-i2> a dds:Component ;
+    dds:hasContent "**실제 진짜 클릭률(숨겨진 현실):** **20%**라고 가정하고 데이터가 순차적으로 들어올 때 사후 평균의 변화를 보자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/l28-i1>,
+        <https://example.org/data/component/da-t04-02/l28-i2>,
+        <https://example.org/data/component/da-t04-02/l28-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-02/l28-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** Beta-Binomial 모델은 전환율에 대한 사전 믿음($\\alpha, \\beta$)에 관측된 성공·실패 횟수를 그대로 더해 사후분포를 갱신한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l28-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 데이터가 적을 때는 **사전 믿음이 극단적 노이즈를 눌러주고(수축)**, 데이터가 충분히 쌓이면 **사전 믿음의 영향은 사라지고 데이터로 수렴**한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/l28-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 사전 믿음의 강도($\\alpha + \\beta$)를 근거 없이 너무 크게(예: 10,000) 잡으면 실제 데이터가 아무리 들어와도 사후분포가 움직이지 않는 고집스러운 모델이 된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. 켤레 사전분포와 Beta-Binomial 업데이트
+track: Track 4 (베이즈 통계)
+order: 2
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[01-빈도주의 vs 베이즈, 그리고 베이즈 정리](01-빈도주의_vs_베이즈와_베이즈_정리.md)"
+next: "[03-신용구간과 베이즈 A/B 테스트](03-신용구간과_베이즈_AB테스트.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 베이즈통계, 켤레사전분포, 베타분포, 전환율]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p10> a dds:Component ;
+    dds:hasContent "전환율·클릭률처럼 `0 ~ 1` 사이의 확률 $\\theta$를 표현하는 가장 대표적인 분포가 **$\\text{Beta}(\\alpha, \\beta)$**다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p12> a dds:Component ;
+    dds:hasContent """$$
+f(\\theta; \\alpha, \\beta) \\propto \\theta^{\\alpha - 1}(1 - \\theta)^{\\beta - 1} \\quad (0 \\le \\theta \\le 1)
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p13> a dds:Component ;
+    dds:hasContent """$$
+\\mathbb{E}[\\theta] = \\frac{\\alpha}{\\alpha + \\beta}, \\qquad \\text{Var}(\\theta) = \\frac{\\alpha\\beta}{(\\alpha + \\beta)^2(\\alpha + \\beta + 1)}
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p14> a dds:Component ;
+    dds:hasContent "*(분모에 $(\\alpha + \\beta)^2$가 있으므로, 데이터가 쌓여 $\\alpha + \\beta$가 커질수록 분산이 빠르게 줄어들며 분포가 뾰족해진다.)*"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p16> a dds:Component ;
+    dds:hasContent "사전분포가 $\\text{Beta}(\\alpha, \\beta)$일 때, 실제 데이터에서 **$s$번 성공, $f$번 실패**를 관측하면 사후분포는 **그대로 베타 분포**가 된다:"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p17> a dds:Component ;
+    dds:hasContent """$$
+\\text{Prior: } \\text{Beta}(\\alpha, \\beta) \\quad + \\quad \\text{Data: } (s\\text{ 성공}, f\\text{ 실패}) \\quad \\Longrightarrow \\quad \\text{Posterior: } \\mathbf{\\text{Beta}(\\alpha + s, \\beta + f)}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p18> a dds:Component ;
+    dds:hasContent "적분 없이 **성공은 $\\alpha$에 더하고, 실패는 $\\beta$에 더하기만 하면 끝**이다! 이것이 **켤레 사전분포(Conjugate Prior)**의 편리함이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p24> a dds:Component ;
+    dds:hasContent "*(막대: 단순 관측 비율 — 2명일 때 50%로 튐 / 선: 베이즈 사후 평균 — 초기 노이즈를 부드럽게 눌러주고 데이터가 쌓이면 20%로 수렴)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p25> a dds:Component ;
+    dds:hasContent """> [!tip] 실무 활용: 랭킹·추천의 “리뷰 1개짜리 별점 5.0” 문제 해결
+> 리뷰 1개에 별점 5.0인 상품이 리뷰 500개에 별점 4.8인 상품보다 상단에 뜨는 문제를 막을 때 바로 이 **베이즈 수축(Bayesian Shrinkage / Empirical Bayes)**을 쓴다. 사전 믿음(전체 평균 별점)을 가상 리뷰 10~20개만큼 더해두면, 리뷰가 적은 상품은 전체 평균 쪽으로 당겨지고 리뷰가 많은 상품은 자기 점수를 유지한다."""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 4. 베이즈 통계 · **소요 시간:** 약 20분 · **이전:** [01-빈도주의 vs 베이즈, 그리고 베이즈 정리](01-빈도주의_vs_베이즈와_베이즈_정리.md) · **다음:** [03-신용구간과 베이즈 A/B 테스트](03-신용구간과_베이즈_AB테스트.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p6> a dds:Component ;
+    dds:hasContent """새 배너를 올린 직후 **2명이 보고 1명이 클릭**했다.
+단순 비율은 **50%**지만, 우리 서비스 평균 배너 클릭률(CTR)은 보통 **10%** 안팎이다.
+아무도 이 배너의 진짜 클릭률이 50%라고 믿지 않는다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p7> a dds:Component ;
+    dds:hasContent "베이즈 통계는 이 직관(“원래 10%쯤일 텐데, 2명 중 1명 클릭했으니 10%보다는 살짝 높겠지”)을 **베타 분포(Beta Distribution)** 하나로 깔끔하게 수학화한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-02/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/p16>,
+        <https://example.org/data/component/da-t04-02/p17>,
+        <https://example.org/data/component/da-t04-02/p18>,
+        <https://example.org/data/component/da-t04-02/p19>,
+        <https://example.org/data/component/da-t04-02/s15-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s15-h> a dds:Component ;
+    dds:hasContent "켤레(Conjugate) 업데이트 공식 — 덧셈 한 줄!"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/p3>,
+        <https://example.org/data/component/da-t04-02/p4>,
+        <https://example.org/data/component/da-t04-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s2-h> a dds:Component ;
+    dds:hasContent "02. 켤레 사전분포와 Beta-Binomial 업데이트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/code23>,
+        <https://example.org/data/component/da-t04-02/l21>,
+        <https://example.org/data/component/da-t04-02/p24>,
+        <https://example.org/data/component/da-t04-02/p25>,
+        <https://example.org/data/component/da-t04-02/p26>,
+        <https://example.org/data/component/da-t04-02/s20-h>,
+        <https://example.org/data/component/da-t04-02/t22> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s20-h> a dds:Component ;
+    dds:hasContent "2.3 데이터가 쌓일수록 사전 믿음이 데이터로 수렴하는 과정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/l28>,
+        <https://example.org/data/component/da-t04-02/s27-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s27-h> a dds:Component ;
+    dds:hasContent "2.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/p6>,
+        <https://example.org/data/component/da-t04-02/p7>,
+        <https://example.org/data/component/da-t04-02/p8>,
+        <https://example.org/data/component/da-t04-02/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s5-h> a dds:Component ;
+    dds:hasContent "2.1 문제에서 출발하기: 신규 배너에 2명 중 1명이 클릭했다 (50%?)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/l11>,
+        <https://example.org/data/component/da-t04-02/p10>,
+        <https://example.org/data/component/da-t04-02/p12>,
+        <https://example.org/data/component/da-t04-02/p13>,
+        <https://example.org/data/component/da-t04-02/p14>,
+        <https://example.org/data/component/da-t04-02/s15>,
+        <https://example.org/data/component/da-t04-02/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-02/s9-h> a dds:Component ;
+    dds:hasContent "2.2 베타 분포 $\\text{Beta}(\\alpha, \\beta)$와 켤레 사전분포의 마법"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-02/t22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r1>,
+        <https://example.org/data/component/da-t04-02/t22-r2>,
+        <https://example.org/data/component/da-t04-02/t22-r3>,
+        <https://example.org/data/component/da-t04-02/t22-r4>,
+        <https://example.org/data/component/da-t04-02/t22-r5>,
+        <https://example.org/data/component/da-t04-02/t22-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t04-02/t22-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r1-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r1-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r1-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r1-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r1-c1> a dds:Component ;
+    dds:hasContent "단계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r1-c2> a dds:Component ;
+    dds:hasContent "누적 관측 데이터 (클릭 / 노출)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r1-c3> a dds:Component ;
+    dds:hasContent "사후분포 $\\text{Beta}(\\alpha+s, \\beta+f)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r1-c4> a dds:Component ;
+    dds:hasContent "단순 관측 비율"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r1-c5> a dds:Component ;
+    dds:hasContent "**베이즈 사후 평균**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r2-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r2-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r2-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r2-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r2-c1> a dds:Component ;
+    dds:hasContent "**0. 시작 전**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r2-c2> a dds:Component ;
+    dds:hasContent "`0 / 0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r2-c3> a dds:Component ;
+    dds:hasContent "$\\text{Beta}(2, 18)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r2-c4> a dds:Component ;
+    dds:hasContent "—"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r2-c5> a dds:Component ;
+    dds:hasContent "**10.0%**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r3-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r3-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r3-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r3-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r3-c1> a dds:Component ;
+    dds:hasContent "**1. 극초기**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r3-c2> a dds:Component ;
+    dds:hasContent "`1 / 2` *(우연히 50%)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r3-c3> a dds:Component ;
+    dds:hasContent "$\\text{Beta}(3, 19)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r3-c4> a dds:Component ;
+    dds:hasContent "50.0% *(과잉반응)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r3-c5> a dds:Component ;
+    dds:hasContent "**13.6%** *(안정적 수축)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r4-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r4-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r4-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r4-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r4-c1> a dds:Component ;
+    dds:hasContent "**2. 소표본**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r4-c2> a dds:Component ;
+    dds:hasContent "`4 / 20`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r4-c3> a dds:Component ;
+    dds:hasContent "$\\text{Beta}(6, 34)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r4-c4> a dds:Component ;
+    dds:hasContent "20.0%"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r4-c5> a dds:Component ;
+    dds:hasContent "**15.0%** *(사전과 데이터 반반)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r5-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r5-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r5-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r5-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r5-c1> a dds:Component ;
+    dds:hasContent "**3. 중표본**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r5-c2> a dds:Component ;
+    dds:hasContent "`20 / 100`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r5-c3> a dds:Component ;
+    dds:hasContent "$\\text{Beta}(22, 98)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r5-c4> a dds:Component ;
+    dds:hasContent "20.0%"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r5-c5> a dds:Component ;
+    dds:hasContent "**18.3%** *(데이터 비중 ↑)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-02/t22-r6-c1>,
+        <https://example.org/data/component/da-t04-02/t22-r6-c2>,
+        <https://example.org/data/component/da-t04-02/t22-r6-c3>,
+        <https://example.org/data/component/da-t04-02/t22-r6-c4>,
+        <https://example.org/data/component/da-t04-02/t22-r6-c5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-02/t22-r6-c1> a dds:Component ;
+    dds:hasContent "**4. 대표본**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r6-c2> a dds:Component ;
+    dds:hasContent "`200 / 1,000`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r6-c3> a dds:Component ;
+    dds:hasContent "$\\text{Beta}(202, 818)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r6-c4> a dds:Component ;
+    dds:hasContent "20.0%"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-02/t22-r6-c5> a dds:Component ;
+    dds:hasContent "**19.8%** *(진짜 값에 수렴)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

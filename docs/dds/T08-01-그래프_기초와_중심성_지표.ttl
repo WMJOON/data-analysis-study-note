@@ -1,0 +1,466 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t08-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t08-01/p1>,
+        <https://example.org/data/component/da-t08-01/s11>,
+        <https://example.org/data/component/da-t08-01/s2>,
+        <https://example.org/data/component/da-t08-01/s20>,
+        <https://example.org/data/component/da-t08-01/s26>,
+        <https://example.org/data/component/da-t08-01/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t08-01/code13> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """graph LR
+    classDef hub fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef bridge fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    classDef normal fill:#f9fafb,stroke:#6b7280,color:#111827
+
+    A((A)):::normal --- H1((H1 허브)):::hub
+    B((B)):::normal --- H1
+    C((C)):::normal --- H1
+    D((D)):::normal --- H1
+
+    H1 --- M((M 브리지)):::bridge
+    M --- H2((H2 허브)):::hub
+
+    H2 --- E((E)):::normal
+    H2 --- F((F)):::normal
+    H2 --- G((G)):::normal"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t08-01/l18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l18-i1>,
+        <https://example.org/data/component/da-t08-01/l18-i2>,
+        <https://example.org/data/component/da-t08-01/l18-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t08-01/l18-i1> a dds:Component ;
+    dds:hasContent "**$\\sigma_{st}$:** 노드 $s$에서 $t$로 가는 최단 경로 총 개수, **$\\sigma_{st}(v)$:** 그중 노드 $v$를 거치는 개수."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l18-i2> a dds:Component ;
+    dds:hasContent "**$d(v, u)$:** 노드 $v$와 $u$ 사이의 최단 거리(홉 수)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l18-i3> a dds:Component ;
+    dds:hasContent "**$PR(v)$ (PageRank):** 감쇠 계수 $d \\approx 0.85$(링크를 따라 이동할 확률), $\\text{In}(v)$는 $v$를 가리키는 노드들, $L(u)$는 노드 $u$의 나가는 링크 수. 즉 **중요한 노드가 적은 곳에 집중해서 연결해 줄수록** 점수가 커진다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l27-i1>,
+        <https://example.org/data/component/da-t08-01/l27-i2>,
+        <https://example.org/data/component/da-t08-01/l27-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t08-01/l27-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 그래프 분석은 개별 속성이 아니라 **연결 구조**에서 중요도를 측정하며, 중요도의 정의에 따라 Degree·Betweenness·Closeness·PageRank가 전혀 다른 노드를 가리킨다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l27-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 마당발을 찾을 땐 **Degree**, 병목·단절 리스크를 찾을 땐 **Betweenness**, 빠른 전파 거점은 **Closeness**, 권위·영향력은 **PageRank**를 본다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l27-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 방향 그래프(예: 팔로우)에서는 들어오는 연결(**In-Degree**, 인기)과 나가는 연결(**Out-Degree**, 활동성)을 반드시 구분해야 하며, 엣지 가중치를 무시하면 1원 송금과 1억 송금이 똑같이 취급된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l7-i1>,
+        <https://example.org/data/component/da-t08-01/l7-i2>,
+        <https://example.org/data/component/da-t08-01/l7-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t08-01/l7-i1> a dds:Component ;
+    dds:hasContent "송금·결제 네트워크 (사기 조직 탐지)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l7-i2> a dds:Component ;
+    dds:hasContent "사용자–상품 구매 관계 (**이분 그래프**, 추천 시스템)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l7-i3> a dds:Component ;
+    dds:hasContent "조직 협업·문서 인용·서비스 의존성(MSA 장애 전파) · 지식그래프"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l9-i1>,
+        <https://example.org/data/component/da-t08-01/l9-i2>,
+        <https://example.org/data/component/da-t08-01/l9-i3>,
+        <https://example.org/data/component/da-t08-01/l9-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t08-01/l9-i1> a dds:Component ;
+    dds:hasContent "**노드 (Node / Vertex):** 개체 (사람, 계정, 상품, 문서, 서버)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l9-i2> a dds:Component ;
+    dds:hasContent "**엣지 (Edge / Link):** 관계 (송금, 팔로우, 공동구매, 호출)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l9-i3> a dds:Component ;
+    dds:hasContent "**방향성 (Directed vs Undirected):** 팔로우·송금은 방향 그래프(`A → B`), 친구·공동구매는 무방향 그래프(`A — B`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/l9-i4> a dds:Component ;
+    dds:hasContent "**가중치 (Weighted):** 엣지에 실린 강도 (송금액, 통화 횟수, 클릭 빈도)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 01. 그래프 기초와 중심성 지표 (Centrality)
+track: Track 8 (그래프 분석)
+order: 1
+parent: "../../../docs/01-학습-로드맵.md"
+next: "[02-커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 그래프분석, 네트워크, 중심성, PageRank, Betweenness]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p12> a dds:Component ;
+    dds:hasContent "그래프에서 “중요하다”는 말은 목적에 따라 **4가지 전혀 다른 뜻**을 가진다. 아래 네트워크 하나에서 누가 각 지표의 1등인지 비교해 보자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p16> a dds:Component ;
+    dds:hasContent """$$
+C_D(v) = \\deg(v), \\qquad C_B(v) = \\sum_{s \\ne v \\ne t} \\frac{\\sigma_{st}(v)}{\\sigma_{st}}, \\qquad C_C(v) = \\frac{n - 1}{\\sum_{u \\ne v} d(v, u)}
+$$"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p17> a dds:Component ;
+    dds:hasContent """$$
+PR(v) = \\frac{1 - d}{N} + d \\sum_{u \\in \\text{In}(v)} \\frac{PR(u)}{L(u)}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p21> a dds:Component ;
+    dds:hasContent """> 위 그래프에서:
+> - **H1**은 팀 내 4명과 연결된 팀장(Degree 5)이다.
+> - **M**은 연결선이 딱 **2개**(Degree 2)뿐이지만, 개발팀(H1 쪽)과 영업팀(H2 쪽)을 잇는 유일한 PM이다.
+>
+> 만약 **연결 수(Degree) 상위 10%만 핵심 인재로 관리**한다면 어떤 리스크를 놓치게 될까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p22> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p23> a dds:Component ;
+    dds:hasContent """**M(브리지 노드)을 완전히 놓친다.**
+M은 Degree가 2로 하위권이지만 **매개 중심성(Betweenness) 1등**이다. M이 빠지면 두 집단 사이의 정보 흐름이 완전히 단절(Disconnected)된다.
+인프라(서버·API 의존성)에서도 호출 수는 적지만 **매개 중심성이 높은 공통 인증·게이트웨이 모듈**이 단일 장애점(SPOF)이 된다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p24> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 8. 그래프 분석 · **소요 시간:** 약 20분 · **다음:** [02-커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md) · **비교표:** [7. 그래프(네트워크) 구조 분석](../../../docs/03-알고리즘-특성별-비교표.md#7-그래프네트워크-구조-분석)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/p6> a dds:Component ;
+    dds:hasContent """일반 표(행=고객, 열=속성)는 각 고객을 **서로 독립된 점**으로 다룬다.
+하지만 현실에서는 **누가 누구와 연결되어 있는가**가 핵심 신호인 경우가 많다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-01/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/code13>,
+        <https://example.org/data/component/da-t08-01/p12>,
+        <https://example.org/data/component/da-t08-01/s11-h>,
+        <https://example.org/data/component/da-t08-01/s15>,
+        <https://example.org/data/component/da-t08-01/t14> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s11-h> a dds:Component ;
+    dds:hasContent "1.2 “누가 가장 중요한 노드인가?” — 중심성(Centrality) 4대 지표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l18>,
+        <https://example.org/data/component/da-t08-01/p16>,
+        <https://example.org/data/component/da-t08-01/p17>,
+        <https://example.org/data/component/da-t08-01/p19>,
+        <https://example.org/data/component/da-t08-01/s15-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s15-h> a dds:Component ;
+    dds:hasContent "중심성 4종의 수식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/p3>,
+        <https://example.org/data/component/da-t08-01/p4>,
+        <https://example.org/data/component/da-t08-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s2-h> a dds:Component ;
+    dds:hasContent "01. 그래프 기초와 중심성 지표 (Centrality)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/p21>,
+        <https://example.org/data/component/da-t08-01/p22>,
+        <https://example.org/data/component/da-t08-01/p23>,
+        <https://example.org/data/component/da-t08-01/p24>,
+        <https://example.org/data/component/da-t08-01/p25>,
+        <https://example.org/data/component/da-t08-01/s20-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s20-h> a dds:Component ;
+    dds:hasContent "1.3 [먼저 예측해보기] 사내 협업 네트워크에서 누가 퇴사하면 가장 위험할까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l27>,
+        <https://example.org/data/component/da-t08-01/s26-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s26-h> a dds:Component ;
+    dds:hasContent "1.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l7>,
+        <https://example.org/data/component/da-t08-01/p6>,
+        <https://example.org/data/component/da-t08-01/s5-h>,
+        <https://example.org/data/component/da-t08-01/s8> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s5-h> a dds:Component ;
+    dds:hasContent "1.1 왜 그래프 분석인가?: 표(Table)가 놓치는 “연결의 힘”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/l9>,
+        <https://example.org/data/component/da-t08-01/p10>,
+        <https://example.org/data/component/da-t08-01/s8-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-01/s8-h> a dds:Component ;
+    dds:hasContent "그래프의 기본 구성 4요소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-01/t14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r1>,
+        <https://example.org/data/component/da-t08-01/t14-r2>,
+        <https://example.org/data/component/da-t08-01/t14-r3>,
+        <https://example.org/data/component/da-t08-01/t14-r4>,
+        <https://example.org/data/component/da-t08-01/t14-r5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t08-01/t14-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r1-c1>,
+        <https://example.org/data/component/da-t08-01/t14-r1-c2>,
+        <https://example.org/data/component/da-t08-01/t14-r1-c3>,
+        <https://example.org/data/component/da-t08-01/t14-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-01/t14-r1-c1> a dds:Component ;
+    dds:hasContent "중심성 지표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r1-c2> a dds:Component ;
+    dds:hasContent "정의 (쉬운 뜻)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r1-c3> a dds:Component ;
+    dds:hasContent "위 그래프 1등"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r1-c4> a dds:Component ;
+    dds:hasContent "실무 해석 & 활용"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r2-c1>,
+        <https://example.org/data/component/da-t08-01/t14-r2-c2>,
+        <https://example.org/data/component/da-t08-01/t14-r2-c3>,
+        <https://example.org/data/component/da-t08-01/t14-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-01/t14-r2-c1> a dds:Component ;
+    dds:hasContent "**① 연결 중심성 (Degree)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r2-c2> a dds:Component ;
+    dds:hasContent "직접 연결된 이웃(엣지)의 개수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r2-c3> a dds:Component ;
+    dds:hasContent "**H1** *(5개)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r2-c4> a dds:Component ;
+    dds:hasContent "가장 마당발인 노드. 단순 인기·트래픽 집중도"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r3-c1>,
+        <https://example.org/data/component/da-t08-01/t14-r3-c2>,
+        <https://example.org/data/component/da-t08-01/t14-r3-c3>,
+        <https://example.org/data/component/da-t08-01/t14-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-01/t14-r3-c1> a dds:Component ;
+    dds:hasContent "**② 매개 중심성 (Betweenness)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r3-c2> a dds:Component ;
+    dds:hasContent "다른 모든 노드 쌍의 **최단 경로 중 이 노드를 거치는 비율**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r3-c3> a dds:Component ;
+    dds:hasContent "**M** *(브리지!)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r3-c4> a dds:Component ;
+    dds:hasContent "**정보·물류·장애의 병목(게이트키퍼).** M이 빠지면 조직이 둘로 쪼개짐"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r4-c1>,
+        <https://example.org/data/component/da-t08-01/t14-r4-c2>,
+        <https://example.org/data/component/da-t08-01/t14-r4-c3>,
+        <https://example.org/data/component/da-t08-01/t14-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-01/t14-r4-c1> a dds:Component ;
+    dds:hasContent "**③ 근접 중심성 (Closeness)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r4-c2> a dds:Component ;
+    dds:hasContent "다른 모든 노드까지의 **평균 거리의 역수**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r4-c3> a dds:Component ;
+    dds:hasContent "**M** *(중앙 위치)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r4-c4> a dds:Component ;
+    dds:hasContent "소문·공지를 퍼뜨릴 때 **가장 빨리 전체에 도달**하는 발신 지점"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-01/t14-r5-c1>,
+        <https://example.org/data/component/da-t08-01/t14-r5-c2>,
+        <https://example.org/data/component/da-t08-01/t14-r5-c3>,
+        <https://example.org/data/component/da-t08-01/t14-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-01/t14-r5-c1> a dds:Component ;
+    dds:hasContent "**④ 고유벡터 중심성 / PageRank**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r5-c2> a dds:Component ;
+    dds:hasContent "**중요한 노드로부터 연결을 많이 받을수록** 점수가 높음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r5-c3> a dds:Component ;
+    dds:hasContent "**H1** *(연결 많고 M·H2와 인접)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-01/t14-r5-c4> a dds:Component ;
+    dds:hasContent "단순 링크 수가 아니라 **권위 있는 노드와의 연결** 중시 (구글 검색, 인플루언서)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

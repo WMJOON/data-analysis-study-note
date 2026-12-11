@@ -1,0 +1,367 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t04-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t04-03/p1>,
+        <https://example.org/data/component/da-t04-03/s18>,
+        <https://example.org/data/component/da-t04-03/s2>,
+        <https://example.org/data/component/da-t04-03/s21>,
+        <https://example.org/data/component/da-t04-03/s5>,
+        <https://example.org/data/component/da-t04-03/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t04-03/code15> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef d fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef s fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef r fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    A["A안: 50/500<br>Beta(51, 451)"]:::d --> MC["각 분포에서<br>10만 번 샘플링 비교"]:::s
+    B["B안: 70/500<br>Beta(71, 431)"]:::d --> MC
+    MC --> Win["승리 확률<br>P(B > A) = 97.4%"]:::r
+    MC --> Loss["B 선택 시 기대 손실<br>Expected Loss = 0.03%p"]:::r"""@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t04-03/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/l11-i1>,
+        <https://example.org/data/component/da-t04-03/l11-i2>,
+        <https://example.org/data/component/da-t04-03/l11-i3>,
+        <https://example.org/data/component/da-t04-03/l11-i4>,
+        <https://example.org/data/component/da-t04-03/l11-i5>,
+        <https://example.org/data/component/da-t04-03/l11-i6>,
+        <https://example.org/data/component/da-t04-03/l11-i7>,
+        <https://example.org/data/component/da-t04-03/l11-i8> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t04-03/l11-i1> a dds:Component ;
+    dds:hasContent "**사후분포 생성:**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i2> a dds:Component ;
+    dds:hasContent "A안 사후분포: $\\theta_A \\sim \\text{Beta}(1 + 50, 1 + 450) = \\text{Beta}(51, 451)$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i3> a dds:Component ;
+    dds:hasContent "B안 사후분포: $\\theta_B \\sim \\text{Beta}(1 + 70, 1 + 430) = \\text{Beta}(71, 431)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i4> a dds:Component ;
+    dds:hasContent "**난수 100,000번 뽑기 (Monte Carlo Simulation):**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i5> a dds:Component ;
+    dds:hasContent "A안 분포에서 숫자 10만 개, B안 분포에서 숫자 10만 개를 무작위로 뽑아 쌍으로 비교한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i6> a dds:Component ;
+    dds:hasContent "**두 가지 의사결정 숫자 산출:**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i7> a dds:Component ;
+    dds:hasContent "**승리 확률 $P(\\theta_B > \\theta_A)$:** 10만 쌍 중 B가 더 큰 비율 ≈ **97.4%**"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l11-i8> a dds:Component ;
+    dds:hasContent "**기대 손실 (Expected Loss of choosing B):** B를 택했을 때 오히려 A보다 낮았던 경우의 평균 손실 ≈ **0.03%p** *(거의 리스크 없음!)*"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/l19-i1>,
+        <https://example.org/data/component/da-t04-03/l19-i2>,
+        <https://example.org/data/component/da-t04-03/l19-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-03/l19-i1> a dds:Component ;
+    dds:hasContent "**아니다!** 흔한 오해 중 하나가 “베이즈는 매일 보고 `P(B > A) > 95%`가 뜨는 순간 멈춰도 된다”는 말이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l19-i2> a dds:Component ;
+    dds:hasContent "실제로는 효과가 0인 실험을 매일 들여다보다가 95%가 넘은 날 멈추면 오탐률이 여전히 올라간다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l19-i3> a dds:Component ;
+    dds:hasContent "베이즈에서도 **최소 관측 기간(예: 최소 1~2주 요일 주기 확보)**과 **기대 손실(Expected Loss) 임계값**(예: 기대 손실 < 0.1%p)을 사전 종료 기준으로 삼아야 안전하다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/l22-i1>,
+        <https://example.org/data/component/da-t04-03/l22-i2>,
+        <https://example.org/data/component/da-t04-03/l22-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-03/l22-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 베이즈 A/B 테스트는 각 안의 사후분포에서 시뮬레이션으로 **승리 확률 $P(B > A)$**과 **기대 손실(Expected Loss)**을 직접 계산한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l22-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 이분법(`유의/비유의`) 대신 **“승리 확률 + 기대 손실 + 배포 비용”**을 저울질해 의사결정한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/l22-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 베이즈 접근이라도 최소 표본·요일 주기를 채우지 않고 승리 확률만 보며 조기 종료하면 오판 위험이 커진다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 신용구간과 베이즈 A/B 테스트
+track: Track 4 (베이즈 통계)
+order: 3
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[02-켤레 사전분포와 Beta-Binomial 업데이트](02-켤레_사전분포와_Beta-Binomial_업데이트.md)"
+next: "[04-MCMC와 베이즈 모델링 직관](04-MCMC와_베이즈_모델링_직관.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 베이즈통계, 신용구간, 베이즈AB테스트, 기대손실]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p10> a dds:Component ;
+    dds:hasContent """Track 3 카이제곱 편에서 본 똑같은 데이터(`A안 50/500 = 10%`, `B안 70/500 = 14%`)를 베이즈로 풀어보자.
+*(약한 무정보 사전분포 $\\text{Beta}(1, 1)$ 사용)*"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p12> a dds:Component ;
+    dds:hasContent """$$
+P(\\theta_B > \\theta_A) \\approx \\frac{1}{M}\\sum_{m=1}^{M} \\mathbf{1}\\left(\\theta_B^{(m)} > \\theta_A^{(m)}\\right)
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p13> a dds:Component ;
+    dds:hasContent """$$
+\\text{Expected Loss}(B) = \\mathbb{E}\\left[\\max(\\theta_A - \\theta_B, 0)\\right] \\approx \\frac{1}{M}\\sum_{m=1}^{M} \\max\\left(\\theta_A^{(m)} - \\theta_B^{(m)}, 0\\right)
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p14> a dds:Component ;
+    dds:hasContent "*(여기서 $M$은 몬테카를로 시뮬레이션 횟수(예: 100,000), $\\mathbf{1}(\\cdot)$은 조건이 참이면 1, 거짓이면 0인 지시함수다.)*"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p16> a dds:Component ;
+    dds:hasContent """> [!important] 왜 의사결정자와 소통하기 좋은가?
+> 빈도주의에서는 `p = 0.0516`이라 “통계적으로 유의하지 않음(실패)”처럼 보였던 같은 데이터가, 베이즈에서는 **“B안이 나을 확률 97.4%, 틀렸을 때 기대 손실 0.03%p”**라는 리스크-보상 언어로 번역된다. 개발 비용이 작고 되돌리기 쉬운 변경이라면 충분히 배포를 선택할 수 있다."""@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p17> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p20> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 4. 베이즈 통계 · **소요 시간:** 약 15분 · **이전:** [02-켤레 사전분포와 Beta-Binomial 업데이트](02-켤레_사전분포와_Beta-Binomial_업데이트.md) · **다음:** [04-MCMC와 베이즈 모델링 직관](04-MCMC와_베이즈_모델링_직관.md) · **연결 사례:** [사례 01. 전환율 착시와 A/B 의사결정](../../03-cases/01-ab-decision/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p6> a dds:Component ;
+    dds:hasContent "실무자가 듣고 싶은 말은 “차이가 없다는 가정하에 p=0.04”가 아니라 **“그래서 진짜 전환율이 몇 %~몇 % 사이일 확률이 95%고, B안이 A안보다 나을 확률이 몇 %인가?”**다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-03/s18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/l19>,
+        <https://example.org/data/component/da-t04-03/p20>,
+        <https://example.org/data/component/da-t04-03/s18-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-03/s18-h> a dds:Component ;
+    dds:hasContent "3.3 [오해 점검] 베이즈 A/B 테스트는 훔쳐보기(Peeking)가 완전히 자유로울까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/p3>,
+        <https://example.org/data/component/da-t04-03/p4>,
+        <https://example.org/data/component/da-t04-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-03/s2-h> a dds:Component ;
+    dds:hasContent "03. 신용구간과 베이즈 A/B 테스트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-03/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/l22>,
+        <https://example.org/data/component/da-t04-03/s21-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-03/s21-h> a dds:Component ;
+    dds:hasContent "3.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/p6>,
+        <https://example.org/data/component/da-t04-03/p8>,
+        <https://example.org/data/component/da-t04-03/s5-h>,
+        <https://example.org/data/component/da-t04-03/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-03/s5-h> a dds:Component ;
+    dds:hasContent "3.1 신뢰구간(CI) vs 신용구간(Credible Interval)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-03/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/code15>,
+        <https://example.org/data/component/da-t04-03/l11>,
+        <https://example.org/data/component/da-t04-03/p10>,
+        <https://example.org/data/component/da-t04-03/p12>,
+        <https://example.org/data/component/da-t04-03/p13>,
+        <https://example.org/data/component/da-t04-03/p14>,
+        <https://example.org/data/component/da-t04-03/p16>,
+        <https://example.org/data/component/da-t04-03/p17>,
+        <https://example.org/data/component/da-t04-03/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-03/s9-h> a dds:Component ;
+    dds:hasContent "3.2 베이즈 A/B 테스트는 어떻게 계산하는가? (몬테카를로 3단계)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-03/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/t7-r1>,
+        <https://example.org/data/component/da-t04-03/t7-r2>,
+        <https://example.org/data/component/da-t04-03/t7-r3>,
+        <https://example.org/data/component/da-t04-03/t7-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t04-03/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/t7-r1-c1>,
+        <https://example.org/data/component/da-t04-03/t7-r1-c2>,
+        <https://example.org/data/component/da-t04-03/t7-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-03/t7-r1-c1> a dds:Component ;
+    dds:hasContent "비교 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r1-c2> a dds:Component ;
+    dds:hasContent "빈도주의 95% 신뢰구간 (Confidence)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r1-c3> a dds:Component ;
+    dds:hasContent "베이즈 95% 신용구간 (Credible)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/t7-r2-c1>,
+        <https://example.org/data/component/da-t04-03/t7-r2-c2>,
+        <https://example.org/data/component/da-t04-03/t7-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-03/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**해석**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r2-c2> a dds:Component ;
+    dds:hasContent "같은 절차를 100번 반복하면 95개 구간이 진짜 값을 포함"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r2-c3> a dds:Component ;
+    dds:hasContent "**현재 데이터 기준, 진짜 값이 이 구간 안에 있을 확률이 95%**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/t7-r3-c1>,
+        <https://example.org/data/component/da-t04-03/t7-r3-c2>,
+        <https://example.org/data/component/da-t04-03/t7-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-03/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**A/B 판단 언어**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r3-c2> a dds:Component ;
+    dds:hasContent "`p = 0.032 < 0.05` (귀무가설 기각)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r3-c3> a dds:Component ;
+    dds:hasContent "**“B안이 A안보다 나을 확률 = 96.8%”**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-03/t7-r4-c1>,
+        <https://example.org/data/component/da-t04-03/t7-r4-c2>,
+        <https://example.org/data/component/da-t04-03/t7-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-03/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**리스크 표현**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r4-c2> a dds:Component ;
+    dds:hasContent "효과 크기·신뢰구간 별도 확인"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-03/t7-r4-c3> a dds:Component ;
+    dds:hasContent "**기대 손실 (Expected Loss):** “B안을 골랐는데 사실 A안이 더 좋았을 때 잃을 평균 전환율”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

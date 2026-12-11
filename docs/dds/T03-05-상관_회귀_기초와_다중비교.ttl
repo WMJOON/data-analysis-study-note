@@ -1,0 +1,390 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t03-05 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t03-05/p1>,
+        <https://example.org/data/component/da-t03-05/s12>,
+        <https://example.org/data/component/da-t03-05/s17>,
+        <https://example.org/data/component/da-t03-05/s2>,
+        <https://example.org/data/component/da-t03-05/s28>,
+        <https://example.org/data/component/da-t03-05/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t03-05/code20> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "동시 검정 횟수에 따른 거짓 양성(최소 1개 오탐) 확률 급증 (alpha=0.05)"
+    x-axis ["1회", "5회", "10회", "20회", "50회"]
+    y-axis "거짓 양성 확률 (%)" 0 --> 100
+    bar [5.0, 22.6, 40.1, 64.2, 92.3]
+    line [5.0, 22.6, 40.1, 64.2, 92.3]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t03-05/l15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l15-i1>,
+        <https://example.org/data/component/da-t03-05/l15-i2>,
+        <https://example.org/data/component/da-t03-05/l15-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-05/l15-i1> a dds:Component ;
+    dds:hasContent "**기울기 ($b$):** 광고비($x$) 100만 원 늘릴 때 매출($y$)이 평균 350만 원 증가 → $b = 3.5$"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l15-i2> a dds:Component ;
+    dds:hasContent "**결정계수 ($R^2$):** 전체 변동(분모) 대비 예측 오차(잔차 제곱합, 분자)를 얼마나 줄였는지 비율 (`0 ~ 1`). 단순 선형회귀에서는 $R^2 = r^2$이다. *(예: $r = 0.7$이면 $R^2 = 0.49$, 즉 변동의 49% 설명)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l15-i3> a dds:Component ;
+    dds:hasContent "**주의:** 회귀식의 기울기가 유의하다고 해서 **$x$가 $y$의 원인(인과)**이라는 보장은 없다. *(→ Track 5 인과 추론)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l22-i1>,
+        <https://example.org/data/component/da-t03-05/l22-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t03-05/l22-i1> a dds:Component ;
+    dds:hasContent "**지표·세그먼트 싹쓸이 탐색 (p-hacking):** A/B 테스트 전체 결과가 유의하지 않자 20개 세그먼트를 쪼개보다가 “30대 안드로이드 여성에서 `p = 0.03`!”을 찾아 성공이라 보고하는 경우."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l22-i2> a dds:Component ;
+    dds:hasContent "**매일 결과 훔쳐보기 (Peeking):** 실험 도중 매일 p-value를 확인하다가 `p < 0.05`가 뜬 날 바로 실험을 멈추면, 실제 거짓 양성률은 5%가 아니라 **20~30% 이상**으로 치솟는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l24-i1>,
+        <https://example.org/data/component/da-t03-05/l24-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-05/l24-i1> a dds:Component ;
+    dds:hasContent "**사전 지정:** 실험 전에 핵심 지표 1~2개와 목표 표본 크기를 미리 정한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l24-i2> a dds:Component ;
+    dds:hasContent "**보정:** 여러 개를 동시에 비교해야 한다면 **본페로니 보정**이나 **FDR(Benjamini-Hochberg)**을 적용한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l29-i1>,
+        <https://example.org/data/component/da-t03-05/l29-i2>,
+        <https://example.org/data/component/da-t03-05/l29-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-05/l29-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 상관계수는 두 변수의 동행 강도를, 선형회귀는 단위 변화당 기대 변화량(기울기)을 추정하며, 다중 비교는 검정 횟수가 늘수록 거짓 양성 확률을 기하급수적으로 키운다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l29-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 치우친 데이터에는 **스피어만 상관**을 함께 보고, 여러 세그먼트·지표를 동시에 훑어 찾은 `p < 0.05`는 **가설 발굴**로만 받아들이고 별도 검증한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/l29-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 빈도주의 p-value는 “단 한 번, 정해진 표본 크기에서 검정한다”는 약속 위에서 작동한다. 매일 훔쳐보며 조기 종료하려면 순차 검정이나 **베이즈 접근(Track 4)**을 고려해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-05/p1> a dds:Component ;
+    dds:hasContent """---
+title: 05. 상관·회귀 기초와 다중 비교 함정
+track: Track 3 (빈도주의 기초통계 검정)
+order: 5
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[04-범주와 비율 비교: 카이제곱 검정](04-범주와_비율_비교_카이제곱_검정.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 기초통계, 상관계수, 선형회귀, 다중비교, Peeking]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p10> a dds:Component ;
+    dds:hasContent """> [!warning] 상관계수만 보지 말고 반드시 산점도(Scatter Plot)를 확인한다
+> 유명한 **앤스콤의 4중주(Anscombe's Quartet)**처럼, 평균·표준편차·피어슨 상관계수(`r = 0.816`)가 소수점 둘째 자리까지 완전히 똑같아도 실제 점들의 모양은 직선·곡선·이상치 1개짜리로 전혀 다를 수 있다."""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p13> a dds:Component ;
+    dds:hasContent "상관이 “얼마나 같이 움직이는가(방향·강도)”만 말한다면, **선형회귀(Linear Regression)**는 **“$x$가 1단위 늘 때 $y$가 평균적으로 얼마나 변하는가(기울기 $b$)”**를 추정한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p14> a dds:Component ;
+    dds:hasContent """$$
+\\hat{y} = a + b x, \\qquad b = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2} = r \\cdot \\frac{s_y}{s_x}, \\qquad R^2 = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p18> a dds:Component ;
+    dds:hasContent """유의수준 $\\alpha = 0.05$는 **“효과가 전혀 없어도 20번 중 1번은 우연히 유의하게 나온다”**는 뜻이다.
+만약 효과가 0인 지표 20개를 동시에 검정하면, **적어도 1개 이상에서 가짜 유의성(거짓 양성)이 나올 확률**은:"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p19> a dds:Component ;
+    dds:hasContent """$$
+1 - (1 - 0.05)^{20} = 1 - 0.358 = \\mathbf{64.2\\%}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p25> a dds:Component ;
+    dds:hasContent """$$
+\\text{FWER} = 1 - (1 - \\alpha)^m, \\qquad \\alpha_{\\text{Bonferroni}} = \\frac{\\alpha}{m}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p26> a dds:Component ;
+    dds:hasContent "*(여기서 $m$은 동시 검정 횟수다. 예: 10개 지표를 동시에 검정하면 $\\alpha_{\\text{Bonferroni}} = 0.05 / 10 = 0.005$를 기준으로 삼는다.)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p27> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 3. 빈도주의 기초통계 검정 · **소요 시간:** 약 15분 · **이전:** [04-범주와 비율 비교: 카이제곱 검정](04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p6> a dds:Component ;
+    dds:hasContent "두 연속형 변수(예: 방문 횟수와 월 결제금액)가 **얼마나 함께 움직이는가**를 `-1 ~ +1` 사이로 나타낸 값이 상관계수다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p8> a dds:Component ;
+    dds:hasContent """$$
+r = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_i - \\bar{x})^2} \\sqrt{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}}
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/p9> a dds:Component ;
+    dds:hasContent "*(분자는 $x$와 $y$가 평균 기준으로 같은 방향(+)인지 반대 방향(-)인지 곱해 더한 **공분산**, 분모는 각 변수의 퍼짐 크기로 나눠 단위를 없앤 정규화 항이다.)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-05/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l15>,
+        <https://example.org/data/component/da-t03-05/p13>,
+        <https://example.org/data/component/da-t03-05/p14>,
+        <https://example.org/data/component/da-t03-05/p16>,
+        <https://example.org/data/component/da-t03-05/s12-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s12-h> a dds:Component ;
+    dds:hasContent "5.2 단순 선형회귀 직관: $y = a + bx$"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/code20>,
+        <https://example.org/data/component/da-t03-05/p18>,
+        <https://example.org/data/component/da-t03-05/p19>,
+        <https://example.org/data/component/da-t03-05/s17-h>,
+        <https://example.org/data/component/da-t03-05/s21>,
+        <https://example.org/data/component/da-t03-05/s23> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s17-h> a dds:Component ;
+    dds:hasContent "5.3 다중 비교(Multiple Testing)와 훔쳐보기(Peeking) 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/p3>,
+        <https://example.org/data/component/da-t03-05/p4>,
+        <https://example.org/data/component/da-t03-05/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s2-h> a dds:Component ;
+    dds:hasContent "05. 상관·회귀 기초와 다중 비교 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l22>,
+        <https://example.org/data/component/da-t03-05/s21-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s21-h> a dds:Component ;
+    dds:hasContent "실무에서 이 함정에 빠지는 2가지 패턴"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l24>,
+        <https://example.org/data/component/da-t03-05/p25>,
+        <https://example.org/data/component/da-t03-05/p26>,
+        <https://example.org/data/component/da-t03-05/p27>,
+        <https://example.org/data/component/da-t03-05/s23-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s23-h> a dds:Component ;
+    dds:hasContent "대응 원칙"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/l29>,
+        <https://example.org/data/component/da-t03-05/s28-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s28-h> a dds:Component ;
+    dds:hasContent "5.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/p10>,
+        <https://example.org/data/component/da-t03-05/p11>,
+        <https://example.org/data/component/da-t03-05/p6>,
+        <https://example.org/data/component/da-t03-05/p8>,
+        <https://example.org/data/component/da-t03-05/p9>,
+        <https://example.org/data/component/da-t03-05/s5-h>,
+        <https://example.org/data/component/da-t03-05/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-05/s5-h> a dds:Component ;
+    dds:hasContent "5.1 상관계수: 피어슨($r$) vs 스피어만($\\rho$)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-05/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/t7-r1>,
+        <https://example.org/data/component/da-t03-05/t7-r2>,
+        <https://example.org/data/component/da-t03-05/t7-r3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t03-05/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/t7-r1-c1>,
+        <https://example.org/data/component/da-t03-05/t7-r1-c2>,
+        <https://example.org/data/component/da-t03-05/t7-r1-c3>,
+        <https://example.org/data/component/da-t03-05/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-05/t7-r1-c1> a dds:Component ;
+    dds:hasContent "종류"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r1-c2> a dds:Component ;
+    dds:hasContent "측정 대상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r1-c3> a dds:Component ;
+    dds:hasContent "특징"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r1-c4> a dds:Component ;
+    dds:hasContent "언제 쓰나"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/t7-r2-c1>,
+        <https://example.org/data/component/da-t03-05/t7-r2-c2>,
+        <https://example.org/data/component/da-t03-05/t7-r2-c3>,
+        <https://example.org/data/component/da-t03-05/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-05/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**피어슨 상관계수 ($r$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r2-c2> a dds:Component ;
+    dds:hasContent "**직선(선형) 관계**의 강도"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r2-c3> a dds:Component ;
+    dds:hasContent "극단값 1개에 매우 민감. 곡선(U자형) 관계는 `r ≈ 0`으로 놓침"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r2-c4> a dds:Component ;
+    dds:hasContent "정규에 가까운 연속형 변수"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-05/t7-r3-c1>,
+        <https://example.org/data/component/da-t03-05/t7-r3-c2>,
+        <https://example.org/data/component/da-t03-05/t7-r3-c3>,
+        <https://example.org/data/component/da-t03-05/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-05/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**스피어만 상관계수 ($\\rho$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r3-c2> a dds:Component ;
+    dds:hasContent "값 대신 **순위(Rank)**의 단조 관계"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r3-c3> a dds:Component ;
+    dds:hasContent "이상치에 강하고, 직선이 아니어도 꾸준히 증가·감소하면 포착"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-05/t7-r3-c4> a dds:Component ;
+    dds:hasContent "치우친 비즈니스 데이터(매출·방문수), 순서형 설문(1~5점)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

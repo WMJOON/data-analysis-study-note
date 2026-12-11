@@ -1,0 +1,438 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t03-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t03-03/p1>,
+        <https://example.org/data/component/da-t03-03/s12>,
+        <https://example.org/data/component/da-t03-03/s15>,
+        <https://example.org/data/component/da-t03-03/s2>,
+        <https://example.org/data/component/da-t03-03/s27>,
+        <https://example.org/data/component/da-t03-03/s30>,
+        <https://example.org/data/component/da-t03-03/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t03-03/code10> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TB
+    classDef q fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef a fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    Start["연속형 지표(매출·체류시간) 비교"]:::q --> G{"비교 그룹 수?"}
+    G -->|"2개 그룹"| P{"같은 대상의 전/후?"}
+    G -->|"3개 이상 그룹"| AN["일원 분산분석 (One-way ANOVA)<br>유의하면 사후검정(Tukey HSD)"]:::a
+    P -->|"예 (전/후 비교)"| Pair["대응표본 t-검정<br>(Paired t-test)"]:::a
+    P -->|"아니오 (독립 2그룹)"| Skew{"극단값·치우침 심함?"}
+    Skew -->|"보통 (또는 표본 충분)"| Welch["Welch's t-검정<br>(등분산 가정 불필요, 기본 권장)"]:::a
+    Skew -->|"매우 심함 + 소표본"| MW["맨-휘트니 U 검정<br>(Mann-Whitney U, 비모수)"]:::a"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t03-03/l19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l19-i1>,
+        <https://example.org/data/component/da-t03-03/l19-i2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-03/l19-i1> a dds:Component ;
+    dds:hasContent "**$MSB$ (그룹 간 평균제곱):** 각 그룹 평균($\\bar{X}_j$)이 전체 평균($\\bar{X}$)에서 떨어진 정도 *(자유도 $k-1$, $k$는 그룹 수)*."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l19-i2> a dds:Component ;
+    dds:hasContent "**$MSW$ (그룹 내 평균제곱):** 개별 관측치($X_{ij}$)가 자기 그룹 평균($\\bar{X}_j$)에서 떨어진 정도 *(자유도 $N-k$, $N$은 전체 표본 수)*."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l20-i1>,
+        <https://example.org/data/component/da-t03-03/l20-i2> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-03/l20-i1> a dds:Component ;
+    dds:hasContent "그룹끼리 평균이 크게 다르고(분자 ↑), 각 그룹 내부는 고르게 모여 있을수록(분모 ↓) **$F$ 값이 커지고 p-value가 작아진다.**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l20-i2> a dds:Component ;
+    dds:hasContent "**주의:** ANOVA에서 `p < 0.05`가 나와도 “어느 채널과 어느 채널이 다른지”는 알려주지 않는다. 반드시 **사후검정(Post-hoc test, 예: Tukey HSD)**으로 짝별 차이를 확인한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l31-i1>,
+        <https://example.org/data/component/da-t03-03/l31-i2>,
+        <https://example.org/data/component/da-t03-03/l31-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-03/l31-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** t-검정과 ANOVA는 모두 **“그룹 간 평균 차이(신호) ÷ 그룹 내 변동성(노이즈)”** 비율로 우연 여부를 판정한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l31-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 독립 2그룹은 **Welch's t-검정**, 동일 대상 전/후는 **대응표본 t-검정**, 3그룹 이상은 **ANOVA + 사후검정(Tukey HSD)**을 사용한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l31-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 3개 이상 그룹을 t-검정으로 여러 번 짝지어 비교하면 거짓 양성이 급증하며, 극단값이 심한 소표본에서는 평균 비교 자체가 왜곡되므로 비모수 검정을 검토한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l8-i1>,
+        <https://example.org/data/component/da-t03-03/l8-i2>,
+        <https://example.org/data/component/da-t03-03/l8-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-03/l8-i1> a dds:Component ;
+    dds:hasContent "**분자($\\bar{X}_B - \\bar{X}_A$, 신호):** 두 그룹 평균이 얼마나 벌어졌는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l8-i2> a dds:Component ;
+    dds:hasContent "**분모($\\sqrt{s_A^2/n_A + s_B^2/n_B}$, 노이즈):** 각 그룹 내부 분산($s^2$)을 표본 크기($n$)로 나눈 평균 차이의 표준오차."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/l8-i3> a dds:Component ;
+    dds:hasContent "**대응표본($t_{\\text{Paired}}$):** 개인별 전후 차이 $d_i = X_{i,\\text{후}} - X_{i,\\text{전}}$의 평균 $\\bar{d}$와 표준편차 $s_d$를 사용."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 평균 비교 — t-검정과 ANOVA
+track: Track 3 (빈도주의 기초통계 검정)
+order: 3
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[02-가설검정과 p-value](02-가설검정과_p-value.md)"
+next: "[04-범주와 비율 비교: 카이제곱 검정](04-범주와_비율_비교_카이제곱_검정.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 기초통계, t검정, Welch, ANOVA, 비모수]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p14> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p16> a dds:Component ;
+    dds:hasContent "마케팅 채널 4개(검색·SNS·이메일·제휴)의 평균 객단가가 다른지 보고 싶을 때, **t-검정을 짝지어 6번($\\binom{4}{2}$) 돌리면 안 된다.** 검정을 여러 번 반복할수록 우연히 `p < 0.05`가 걸리는 **다중 비교 문제(거짓 양성 폭증)**가 생기기 때문이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p17> a dds:Component ;
+    dds:hasContent "이때 한 번에 “4개 그룹 중 적어도 하나는 평균이 다른가?”를 검사하는 것이 **ANOVA(Analysis of Variance)**다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p18> a dds:Component ;
+    dds:hasContent """$$
+F = \\frac{MSB}{MSW} = \\frac{\\dfrac{1}{k-1}\\sum_{j=1}^{k} n_j (\\bar{X}_j - \\bar{X})^2}{\\dfrac{1}{N-k}\\sum_{j=1}^{k}\\sum_{i=1}^{n_j} (X_{ij} - \\bar{X}_j)^2}
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p22> a dds:Component ;
+    dds:hasContent """> A, B, C 세 팀의 평균 객단가가 각각 `5만 원, 6만 원, 7만 원`이다.
+> - **상황 1:** 각 팀 내부의 주문금액 표준편차가 `2천 원`이다.
+> - **상황 2:** 각 팀 내부의 주문금액 표준편차가 `4만 원`이다.
+>
+> 어느 상황에서 ANOVA의 $F$ 값이 크고 통계적으로 유의할 가능성이 높을까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p23> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p24> a dds:Component ;
+    dds:hasContent """**상황 1**이다.
+그룹 간 평균 차이는 똑같지만, 상황 1은 그룹 내 변동(분모)이 아주 작아 `5만 vs 6만 vs 7만`의 차이가 선명하게 구분된다. 반면 상황 2는 팀 내부의 변동이 ±4만 원이나 되어 평균 1만 원 차이가 노이즈에 묻힌다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p25> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p28> a dds:Component ;
+    dds:hasContent """실무 결제금액·체류시간은 90%가 소액이고 1%가 초고가인 경우가 많다.
+- 표본이 아주 크면(수천 명 이상) 중심극한정리 덕분에 Welch's t-검정도 비교적 잘 작동하지만, 소표본에서 이상치 몇 개가 평균을 흔들 때는 값의 크기 대신 **순위(Rank)**를 비교하는 **맨-휘트니 U 검정(Mann-Whitney U)**이나 **로그 변환 후 t-검정**, **부트스트랩(Bootstrap)**을 고려한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p29> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 3. 빈도주의 기초통계 검정 · **소요 시간:** 약 20분 · **이전:** [02-가설검정과 p-value](02-가설검정과_p-value.md) · **다음:** [04-범주와 비율 비교: 카이제곱 검정](04-범주와_비율_비교_카이제곱_검정.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p6> a dds:Component ;
+    dds:hasContent "두 그룹의 **연속형 지표 평균**(객단가, 체류시간, 결제금액 등)을 비교할 때 쓰는 대표 검정이 **t-검정(t-test)**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p7> a dds:Component ;
+    dds:hasContent """$$
+t_{\\text{Welch}} = \\frac{\\bar{X}_B - \\bar{X}_A}{\\sqrt{\\dfrac{s_A^2}{n_A} + \\dfrac{s_B^2}{n_B}}}, \\qquad t_{\\text{Paired}} = \\frac{\\bar{d}}{s_d / \\sqrt{n}}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/p9> a dds:Component ;
+    dds:hasContent "**$|t|$ 값이 클수록**(보통 표본이 충분할 때 $|t| > 2$ 수준) 노이즈 대비 신호가 뚜렷하므로 p-value가 작아진다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-03/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/p14>,
+        <https://example.org/data/component/da-t03-03/s12-h>,
+        <https://example.org/data/component/da-t03-03/t13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s12-h> a dds:Component ;
+    dds:hasContent "3.2 t-검정 3가지 변형 한눈에 구분하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l19>,
+        <https://example.org/data/component/da-t03-03/l20>,
+        <https://example.org/data/component/da-t03-03/p16>,
+        <https://example.org/data/component/da-t03-03/p17>,
+        <https://example.org/data/component/da-t03-03/p18>,
+        <https://example.org/data/component/da-t03-03/s15-h>,
+        <https://example.org/data/component/da-t03-03/s21> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s15-h> a dds:Component ;
+    dds:hasContent "3.3 세 그룹 이상 비교: ANOVA (분산분석)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/p3>,
+        <https://example.org/data/component/da-t03-03/p4>,
+        <https://example.org/data/component/da-t03-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s2-h> a dds:Component ;
+    dds:hasContent "03. 평균 비교 — t-검정과 ANOVA"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/p22>,
+        <https://example.org/data/component/da-t03-03/p23>,
+        <https://example.org/data/component/da-t03-03/p24>,
+        <https://example.org/data/component/da-t03-03/p25>,
+        <https://example.org/data/component/da-t03-03/p26>,
+        <https://example.org/data/component/da-t03-03/s21-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s21-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/p28>,
+        <https://example.org/data/component/da-t03-03/p29>,
+        <https://example.org/data/component/da-t03-03/s27-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s27-h> a dds:Component ;
+    dds:hasContent "3.4 치우침이 심한 매출 데이터: 비모수 대안 (Mann-Whitney U)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/l31>,
+        <https://example.org/data/component/da-t03-03/s30-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s30-h> a dds:Component ;
+    dds:hasContent "3.5 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/code10>,
+        <https://example.org/data/component/da-t03-03/l8>,
+        <https://example.org/data/component/da-t03-03/p11>,
+        <https://example.org/data/component/da-t03-03/p6>,
+        <https://example.org/data/component/da-t03-03/p7>,
+        <https://example.org/data/component/da-t03-03/p9>,
+        <https://example.org/data/component/da-t03-03/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-03/s5-h> a dds:Component ;
+    dds:hasContent "3.1 핵심 직관: “신호(평균 차이) ÷ 노이즈(퍼짐)”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-03/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/t13-r1>,
+        <https://example.org/data/component/da-t03-03/t13-r2>,
+        <https://example.org/data/component/da-t03-03/t13-r3>,
+        <https://example.org/data/component/da-t03-03/t13-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t03-03/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/t13-r1-c1>,
+        <https://example.org/data/component/da-t03-03/t13-r1-c2>,
+        <https://example.org/data/component/da-t03-03/t13-r1-c3>,
+        <https://example.org/data/component/da-t03-03/t13-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-03/t13-r1-c1> a dds:Component ;
+    dds:hasContent "종류"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r1-c2> a dds:Component ;
+    dds:hasContent "상황"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r1-c3> a dds:Component ;
+    dds:hasContent "실무 예시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r1-c4> a dds:Component ;
+    dds:hasContent "메모"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/t13-r2-c1>,
+        <https://example.org/data/component/da-t03-03/t13-r2-c2>,
+        <https://example.org/data/component/da-t03-03/t13-r2-c3>,
+        <https://example.org/data/component/da-t03-03/t13-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-03/t13-r2-c1> a dds:Component ;
+    dds:hasContent "**Welch's t-검정** *(독립표본)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r2-c2> a dds:Component ;
+    dds:hasContent "서로 다른 두 집단 비교"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r2-c3> a dds:Component ;
+    dds:hasContent "A안 vs B안 1인당 평균 결제금액"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r2-c4> a dds:Component ;
+    dds:hasContent "두 집단 분산이 같다는 가정(등분산)이 필요 없어 **실무 기본값으로 권장**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/t13-r3-c1>,
+        <https://example.org/data/component/da-t03-03/t13-r3-c2>,
+        <https://example.org/data/component/da-t03-03/t13-r3-c3>,
+        <https://example.org/data/component/da-t03-03/t13-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-03/t13-r3-c1> a dds:Component ;
+    dds:hasContent "**Student's t-검정** *(독립표본)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r3-c2> a dds:Component ;
+    dds:hasContent "두 집단의 분산이 같다고 가정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r3-c3> a dds:Component ;
+    dds:hasContent "교과서 기본형"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r3-c4> a dds:Component ;
+    dds:hasContent "분산이 다르면 1종 오류가 커지므로 Welch를 쓰는 편이 안전"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-03/t13-r4-c1>,
+        <https://example.org/data/component/da-t03-03/t13-r4-c2>,
+        <https://example.org/data/component/da-t03-03/t13-r4-c3>,
+        <https://example.org/data/component/da-t03-03/t13-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-03/t13-r4-c1> a dds:Component ;
+    dds:hasContent "**대응표본 t-검정** *(Paired)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r4-c2> a dds:Component ;
+    dds:hasContent "**같은 사람**의 전/후 차이"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r4-c3> a dds:Component ;
+    dds:hasContent "기능 도입 전·후 동일 고객의 주간 사용시간"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-03/t13-r4-c4> a dds:Component ;
+    dds:hasContent "개인차 노이즈를 상쇄해 훨씬 민감하게 변화를 포착"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

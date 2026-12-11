@@ -1,0 +1,353 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t04-04 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t04-04/p1>,
+        <https://example.org/data/component/da-t04-04/s10>,
+        <https://example.org/data/component/da-t04-04/s17>,
+        <https://example.org/data/component/da-t04-04/s2>,
+        <https://example.org/data/component/da-t04-04/s22>,
+        <https://example.org/data/component/da-t04-04/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t04-04/code15> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef s fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef c fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef o fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    Init["임의 시작점 θ0"]:::s --> Prop["다음 후보 θ' 제안"]:::c
+    Prop --> Check{"확률 높이 비교<br>(사전×가능도)"}:::c
+    Check -->|"더 높음"| Acc["이동 (채택)"]:::o
+    Check -->|"더 낮음"| Prob["비율 확률로 채택<br>또는 제자리 유지"]:::s
+    Acc --> Burn["초반 흔적 버림 (Burn-in)<br>수만 개 샘플 수집"]:::o
+    Prob --> Burn
+    Burn --> Post["샘플 히스토그램 = 사후분포 근사"]:::o"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t04-04/l12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/l12-i1>,
+        <https://example.org/data/component/da-t04-04/l12-i2>,
+        <https://example.org/data/component/da-t04-04/l12-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t04-04/l12-i1> a dds:Component ;
+    dds:hasContent "현재 위치에서 임의의 다음 후보 위치를 제안한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/l12-i2> a dds:Component ;
+    dds:hasContent "**후보가 지금보다 더 높으면(사후확률 ↑):** 무조건 이동한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/l12-i3> a dds:Component ;
+    dds:hasContent "**후보가 지금보다 낮으면(사후확률 ↓):** 높이 비율에 비례하는 확률로 **가끔은 내려가기도 한다** *(낮은 지대도 비율에 맞게 탐색하기 위해)*."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/l23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/l23-i1>,
+        <https://example.org/data/component/da-t04-04/l23-i2>,
+        <https://example.org/data/component/da-t04-04/l23-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t04-04/l23-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** MCMC는 적분이 불가능한 복잡한 사후분포를, 사후확률 밀도에 비례해 수많은 샘플을 걸어 다니며 뽑아 근사하는 알고리즘이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/l23-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 베이즈 모델 결과를 볼 때는 추정치보다 먼저 **수렴 진단($\\hat{R} \\approx 1.0$, Trace Plot, ESS)**이 통과했는지 확인한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/l23-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 수렴하지 않은 MCMC 샘플로 계산한 신용구간과 승리 확률은 의미가 없으며, 데이터가 매우 크고 단순한 문제에서는 MCMC보다 빈도주의나 켤레 모델이 훨씬 빠르다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t04-04/p1> a dds:Component ;
+    dds:hasContent """---
+title: 04. MCMC와 베이즈 모델링 직관
+track: Track 4 (베이즈 통계)
+order: 4
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[03-신용구간과 베이즈 A/B 테스트](03-신용구간과_베이즈_AB테스트.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 베이즈통계, MCMC, 샘플링, PyMC, 계층모델]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p11> a dds:Component ;
+    dds:hasContent """사후확률이 높은 곳은 **높은 산봉우리**, 낮은 곳은 **깊은 계곡**이라고 상상하자.
+안개가 껴서 산 전체 지도는 안 보이지만, **지금 서 있는 곳과 한 걸음 옆의 높이 비율**은 알 수 있다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p13> a dds:Component ;
+    dds:hasContent """$$
+\\alpha_{\\text{accept}} = \\min\\left(1, \\frac{P(D \\mid \\theta') P(\\theta')}{P(D \\mid \\theta) P(\\theta)}\\right)
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p14> a dds:Component ;
+    dds:hasContent """*(핵심 마법: 분자·분모에서 계산 불가능한 적분 항 $P(D)$가 약분되어 사라진다! 그래서 적분 없이도 사후분포 비율만으로 샘플링이 가능하다.)*
+4. 이렇게 수만 걸음을 걸어 발자국을 남기면, **발자국이 빽빽하게 찍힌 모양이 곧 사후분포**가 된다!"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p18> a dds:Component ;
+    dds:hasContent "PyMC·Stan 등으로 돌린 베이즈 모델 결과를 받았을 때, 수식을 몰라도 아래 3가지만 확인하면 **샘플링이 제대로 수렴했는지** 걸러낼 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p20> a dds:Component ;
+    dds:hasContent """> [!tip] 베이즈 모델링의 실무 꽃: 계층 모델 (Hierarchical Model)
+> 전국 100개 매장 중 방문객이 10명뿐인 신규 매장의 전환율을 추정할 때, **전체 매장 평균(상위 분포)에서 정보를 빌려와(Partial Pooling)** 소표본 매장의 과적합을 자동으로 막아준다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p21> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 4. 베이즈 통계 · **소요 시간:** 약 15분 · **이전:** [03-신용구간과 베이즈 A/B 테스트](03-신용구간과_베이즈_AB테스트.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p6> a dds:Component ;
+    dds:hasContent """Beta-Binomial처럼 깔끔한 켤레 사전분포는 교과서 속 특수한 경우다.
+현실 문제(예: 10개 변수가 섞인 베이즈 회귀, 지역·지점별 계층 모델)에서는 베이즈 정리의 분모(정규화 상수) 적분을 **손으로 풀 수 없다.**"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p7> a dds:Component ;
+    dds:hasContent """$$
+P(\\theta \\mid D) = \\frac{P(D \\mid \\theta) P(\\theta)}{\\displaystyle\\int P(D \\mid \\theta) P(\\theta) d\\theta}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p8> a dds:Component ;
+    dds:hasContent "이때 적분을 직접 푸는 대신, **사후분포의 모양을 닮은 점들을 컴퓨터로 수만 개 뽑아(샘플링해) 분포 전체를 근사**하는 방법이 **MCMC (Markov Chain Monte Carlo)**다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/p9> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t04-04/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/code15>,
+        <https://example.org/data/component/da-t04-04/l12>,
+        <https://example.org/data/component/da-t04-04/p11>,
+        <https://example.org/data/component/da-t04-04/p13>,
+        <https://example.org/data/component/da-t04-04/p14>,
+        <https://example.org/data/component/da-t04-04/p16>,
+        <https://example.org/data/component/da-t04-04/s10-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-04/s10-h> a dds:Component ;
+    dds:hasContent "4.2 MCMC의 직관: 안개 낀 산맥 탐험하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-04/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/p18>,
+        <https://example.org/data/component/da-t04-04/p20>,
+        <https://example.org/data/component/da-t04-04/p21>,
+        <https://example.org/data/component/da-t04-04/s17-h>,
+        <https://example.org/data/component/da-t04-04/t19> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-04/s17-h> a dds:Component ;
+    dds:hasContent "4.3 MCMC 결과를 리뷰할 때 확인하는 3가지 진단 지표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-04/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/p3>,
+        <https://example.org/data/component/da-t04-04/p4>,
+        <https://example.org/data/component/da-t04-04/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-04/s2-h> a dds:Component ;
+    dds:hasContent "04. MCMC와 베이즈 모델링 직관"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-04/s22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/l23>,
+        <https://example.org/data/component/da-t04-04/s22-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-04/s22-h> a dds:Component ;
+    dds:hasContent "4.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-04/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/p6>,
+        <https://example.org/data/component/da-t04-04/p7>,
+        <https://example.org/data/component/da-t04-04/p8>,
+        <https://example.org/data/component/da-t04-04/p9>,
+        <https://example.org/data/component/da-t04-04/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t04-04/s5-h> a dds:Component ;
+    dds:hasContent "4.1 왜 MCMC가 필요한가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t04-04/t19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/t19-r1>,
+        <https://example.org/data/component/da-t04-04/t19-r2>,
+        <https://example.org/data/component/da-t04-04/t19-r3>,
+        <https://example.org/data/component/da-t04-04/t19-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t04-04/t19-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/t19-r1-c1>,
+        <https://example.org/data/component/da-t04-04/t19-r1-c2>,
+        <https://example.org/data/component/da-t04-04/t19-r1-c3>,
+        <https://example.org/data/component/da-t04-04/t19-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-04/t19-r1-c1> a dds:Component ;
+    dds:hasContent "진단 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r1-c2> a dds:Component ;
+    dds:hasContent "뜻"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r1-c3> a dds:Component ;
+    dds:hasContent "건강한 기준"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r1-c4> a dds:Component ;
+    dds:hasContent "문제 신호"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/t19-r2-c1>,
+        <https://example.org/data/component/da-t04-04/t19-r2-c2>,
+        <https://example.org/data/component/da-t04-04/t19-r2-c3>,
+        <https://example.org/data/component/da-t04-04/t19-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-04/t19-r2-c1> a dds:Component ;
+    dds:hasContent "**Trace Plot (추적 그림)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r2-c2> a dds:Component ;
+    dds:hasContent "샘플이 이동한 궤적 그래프"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r2-c3> a dds:Component ;
+    dds:hasContent "**털이 복슬복슬한 애벌레(Fuzzy Caterpillar)** 모양으로 일정 구간을 고르게 진동"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r2-c4> a dds:Component ;
+    dds:hasContent "한쪽으로 계속 올라가거나, 특정 값에 오래 멈춰 있음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/t19-r3-c1>,
+        <https://example.org/data/component/da-t04-04/t19-r3-c2>,
+        <https://example.org/data/component/da-t04-04/t19-r3-c3>,
+        <https://example.org/data/component/da-t04-04/t19-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-04/t19-r3-c1> a dds:Component ;
+    dds:hasContent "**$\\hat{R}$ (R-hat)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r3-c2> a dds:Component ;
+    dds:hasContent "독립적인 체인 여러 개(보통 4개)가 같은 분포로 모였는지"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r3-c3> a dds:Component ;
+    dds:hasContent "**`1.00 ~ 1.01`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r3-c4> a dds:Component ;
+    dds:hasContent "`1.05` 이상 → 아직 수렴 안 됨, 결과 신뢰 불가"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t04-04/t19-r4-c1>,
+        <https://example.org/data/component/da-t04-04/t19-r4-c2>,
+        <https://example.org/data/component/da-t04-04/t19-r4-c3>,
+        <https://example.org/data/component/da-t04-04/t19-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t04-04/t19-r4-c1> a dds:Component ;
+    dds:hasContent "**ESS (유효 표본 크기)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r4-c2> a dds:Component ;
+    dds:hasContent "자기상관을 빼고 남은 실질 독립 샘플 수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r4-c3> a dds:Component ;
+    dds:hasContent "최소 수백~1,000 이상"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t04-04/t19-r4-c4> a dds:Component ;
+    dds:hasContent "너무 작으면 추정 구간이 불안정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

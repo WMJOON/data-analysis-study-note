@@ -82,7 +82,8 @@ data-analysis-study-note/
 ├── docs/
 │   ├── 01-학습-로드맵.md
 │   ├── 02-분석기법-용어사전.md
-│   └── 03-알고리즘-특성별-비교표.md
+│   ├── 03-알고리즘-특성별-비교표.md
+│   └── dds/                  # DDS Turtle ABox (52편) + SHACL 검증 결과 (52/52 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
     ├── 02-examples/          # Python 미니 실습 스크립트 (6종)

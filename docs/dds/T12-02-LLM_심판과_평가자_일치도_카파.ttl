@@ -1,0 +1,530 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t12-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t12-02/p1>,
+        <https://example.org/data/component/da-t12-02/s10>,
+        <https://example.org/data/component/da-t12-02/s19>,
+        <https://example.org/data/component/da-t12-02/s2>,
+        <https://example.org/data/component/da-t12-02/s24>,
+        <https://example.org/data/component/da-t12-02/s28>,
+        <https://example.org/data/component/da-t12-02/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t12-02/code26> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef h fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef j fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef g fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    Gold["사람 골든셋 채점<br>(50~100문항)"]:::h --> Judge["LLM 심판 채점<br>(순서 스왑 + 루브릭)"]:::j
+    Judge --> Kappa{"Cohen's κ ≥ 0.7?"}:::j
+    Kappa -->|"미달"| Fix["루브릭·예시 수정<br>편향 원인 분석"]:::h
+    Fix --> Judge
+    Kappa -->|"통과"| Auto["대규모 자동 Eval 배포"]:::g"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t12-02/l12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l12-i1>,
+        <https://example.org/data/component/da-t12-02/l12-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-02/l12-i1> a dds:Component ;
+    dds:hasContent "**$p_o$ (관측 일치율):** 사람과 LLM이 실제로 같은 판정을 내린 비율."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l12-i2> a dds:Component ;
+    dds:hasContent "**$p_e$ (우연 기대 일치율):** 두 평가자가 서로 무관하게 각자의 Pass/Fail 비율대로 찍었을 때 우연히 겹칠 확률."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l17-i1>,
+        <https://example.org/data/component/da-t12-02/l17-i2>,
+        <https://example.org/data/component/da-t12-02/l17-i3>,
+        <https://example.org/data/component/da-t12-02/l17-i4>,
+        <https://example.org/data/component/da-t12-02/l17-i5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-02/l17-i1> a dds:Component ;
+    dds:hasContent "`≤ 0.20`: 미미함 (사용 불가)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l17-i2> a dds:Component ;
+    dds:hasContent "`0.21 ~ 0.40`: 보통 (루브릭 재설계 필요)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l17-i3> a dds:Component ;
+    dds:hasContent "`0.41 ~ 0.60`: 중등도 (보조 참고용)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l17-i4> a dds:Component ;
+    dds:hasContent "**`0.61 ~ 0.80`: 실질적 일치 (실무 LLM 심판 통과 기준선, 보통 $\\kappa \\ge 0.7$ 권장)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l17-i5> a dds:Component ;
+    dds:hasContent "`0.81 ~ 1.00`: 거의 완벽한 일치"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l22-i1>,
+        <https://example.org/data/component/da-t12-02/l22-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-02/l22-i1> a dds:Component ;
+    dds:hasContent "**$D_o$:** 평가자들 사이의 실제 불일치 정도 (점수 차이 제곱 등 척도에 맞는 거리 함수 적용)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l22-i2> a dds:Component ;
+    dds:hasContent "**$D_e$:** 우연히 기대되는 불일치 정도 *(실무 권장 기준: $\\alpha \\ge 0.67$ 잠정 허용, $\\alpha \\ge 0.80$ 신뢰 가능)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l29-i1>,
+        <https://example.org/data/component/da-t12-02/l29-i2>,
+        <https://example.org/data/component/da-t12-02/l29-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-02/l29-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** Cohen's $\\kappa$와 Krippendorff's $\\alpha$는 단순 일치율에서 **우연히 겹칠 확률을 제거**해 평가자(사람 vs LLM 심판) 간 진짜 일치도를 잰다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l29-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 자동 LLM 심판을 대규모로 돌리기 전에 반드시 사람 골든셋 50~100문항과 대조해 **$\\kappa \\ge 0.7$**을 통과시킨다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l29-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 심판 자체의 신뢰도($\\kappa$)를 검증하지 않은 채 자동 Eval 점수만 최적화하면, 실제 품질이 아니라 **LLM 심판의 길이·문체 편향에 과적합**하게 된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l7-i1>,
+        <https://example.org/data/component/da-t12-02/l7-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-02/l7-i1> a dds:Component ;
+    dds:hasContent "**단순 일치율(Raw Agreement):** `90%`! 겉보기엔 훌륭한 심판 같다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/l7-i2> a dds:Component ;
+    dds:hasContent "하지만 실제 Fail 10개를 **단 1개도 못 잡은 깡통 심판**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. LLM 심판과 평가자 일치도 — Cohen's Kappa · Krippendorff's Alpha
+track: Track 12 (LLM · 에이전트 평가의 통계학)
+order: 2
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[01-모델 비교와 맥니마 검정 · 부트스트랩](01-모델_비교와_맥니마_검정_부트스트랩.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, LLM평가, Evals, CohensKappa, KrippendorffAlpha, LLMJudge]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p11> a dds:Component ;
+    dds:hasContent """$$
+\\kappa = \\frac{p_o - p_e}{1 - p_e}
+$$"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p13> a dds:Component ;
+    dds:hasContent """$$
+p_e = P(\\text{사람 Pass})\\cdot P(\\text{LLM Pass}) + P(\\text{사람 Fail})\\cdot P(\\text{LLM Fail})
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p20> a dds:Component ;
+    dds:hasContent """코헨의 카파는 **평가자 2명 × 명목 범주**가 기본이다.
+평가자가 3명 이상이거나, 1~5점 리커트 척도(4점 vs 5점은 1점 vs 5점보다 덜 틀림)이거나, 일부 문항에 결측이 있을 때는 **크리펜도르프의 알파(Krippendorff's $\\alpha$)**를 쓴다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p21> a dds:Component ;
+    dds:hasContent """$$
+\\alpha = 1 - \\frac{D_o}{D_e}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p23> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p27> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **이전:** [01-모델 비교와 맥니마 검정 · 부트스트랩](01-모델_비교와_맥니마_검정_부트스트랩.md) · **실습 코드:** [06_eval_mcnemar_and_kappa.py](../../02-examples/06_eval_mcnemar_and_kappa.py) · **비교표:** [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p6> a dds:Component ;
+    dds:hasContent """사람이 100개 응답을 채점했더니 **90개 Pass, 10개 Fail**이었다.
+LLM-as-a-Judge에게 채점을 맡겼더니 아무 고민 없이 **100개 전부 Pass**라고 찍었다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p8> a dds:Component ;
+    dds:hasContent "이처럼 불균형한 채점에서는 **“우연히 찍어도 맞을 확률($p_e$)”**을 빼고 순수한 일치도를 재야 한다. 그 표준 지표가 **코헨의 카파(Cohen's Kappa, $\\kappa$)**다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/p9> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-02/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l12>,
+        <https://example.org/data/component/da-t12-02/p11>,
+        <https://example.org/data/component/da-t12-02/p13>,
+        <https://example.org/data/component/da-t12-02/s10-h>,
+        <https://example.org/data/component/da-t12-02/s14>,
+        <https://example.org/data/component/da-t12-02/s16> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s10-h> a dds:Component ;
+    dds:hasContent "2.2 코헨의 카파 (Cohen's Kappa, $\\kappa$) 수식과 손계산"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/s14-h>,
+        <https://example.org/data/component/da-t12-02/t15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s14-h> a dds:Component ;
+    dds:hasContent "[대조 보기] 깡통 심판 vs 진짜 심판 (사람 기준 Pass 90%, Fail 10%)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l17>,
+        <https://example.org/data/component/da-t12-02/p18>,
+        <https://example.org/data/component/da-t12-02/s16-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s16-h> a dds:Component ;
+    dds:hasContent "$\\kappa$ 해석 기준 (Landis & Koch)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l22>,
+        <https://example.org/data/component/da-t12-02/p20>,
+        <https://example.org/data/component/da-t12-02/p21>,
+        <https://example.org/data/component/da-t12-02/p23>,
+        <https://example.org/data/component/da-t12-02/s19-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s19-h> a dds:Component ;
+    dds:hasContent "2.3 다수 평가자·등급 척도(1~5점)일 때: Krippendorff's Alpha ($\\alpha$)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/p3>,
+        <https://example.org/data/component/da-t12-02/p4>,
+        <https://example.org/data/component/da-t12-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s2-h> a dds:Component ;
+    dds:hasContent "02. LLM 심판과 평가자 일치도 — Cohen's Kappa · Krippendorff's Alpha"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/code26>,
+        <https://example.org/data/component/da-t12-02/p27>,
+        <https://example.org/data/component/da-t12-02/s24-h>,
+        <https://example.org/data/component/da-t12-02/t25> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s24-h> a dds:Component ;
+    dds:hasContent "2.4 LLM-as-a-Judge 3대 편향과 검증 루프"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l29>,
+        <https://example.org/data/component/da-t12-02/s28-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s28-h> a dds:Component ;
+    dds:hasContent "2.5 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/l7>,
+        <https://example.org/data/component/da-t12-02/p6>,
+        <https://example.org/data/component/da-t12-02/p8>,
+        <https://example.org/data/component/da-t12-02/p9>,
+        <https://example.org/data/component/da-t12-02/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-02/s5-h> a dds:Component ;
+    dds:hasContent "2.1 문제에서 출발하기: “LLM 심판이 사람과 85% 일치한다”는 착시"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-02/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t15-r1>,
+        <https://example.org/data/component/da-t12-02/t15-r2>,
+        <https://example.org/data/component/da-t12-02/t15-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t12-02/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t15-r1-c1>,
+        <https://example.org/data/component/da-t12-02/t15-r1-c2>,
+        <https://example.org/data/component/da-t12-02/t15-r1-c3>,
+        <https://example.org/data/component/da-t12-02/t15-r1-c4>,
+        <https://example.org/data/component/da-t12-02/t15-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t15-r1-c1> a dds:Component ;
+    dds:hasContent "심판 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r1-c2> a dds:Component ;
+    dds:hasContent "관측 일치율 ($p_o$)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r1-c3> a dds:Component ;
+    dds:hasContent "우연 일치율 ($p_e$)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r1-c4> a dds:Component ;
+    dds:hasContent "**Cohen's $\\kappa$**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r1-c5> a dds:Component ;
+    dds:hasContent "해석"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t15-r2-c1>,
+        <https://example.org/data/component/da-t12-02/t15-r2-c2>,
+        <https://example.org/data/component/da-t12-02/t15-r2-c3>,
+        <https://example.org/data/component/da-t12-02/t15-r2-c4>,
+        <https://example.org/data/component/da-t12-02/t15-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**깡통 심판** *(100% Pass)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r2-c2> a dds:Component ;
+    dds:hasContent "`0.90`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r2-c3> a dds:Component ;
+    dds:hasContent "`0.90×1.00 + 0.10×0.00 = 0.90`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r2-c4> a dds:Component ;
+    dds:hasContent "**`0.00`**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r2-c5> a dds:Component ;
+    dds:hasContent "우연과 똑같음 (쓸모없음!)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t15-r3-c1>,
+        <https://example.org/data/component/da-t12-02/t15-r3-c2>,
+        <https://example.org/data/component/da-t12-02/t15-r3-c3>,
+        <https://example.org/data/component/da-t12-02/t15-r3-c4>,
+        <https://example.org/data/component/da-t12-02/t15-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**괜찮은 심판** *(TP 88, TN 7, FP 3, FN 2)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r3-c2> a dds:Component ;
+    dds:hasContent "`0.95`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`0.90×0.91 + 0.10×0.09 = 0.828`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r3-c4> a dds:Component ;
+    dds:hasContent "**`0.71`**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t15-r3-c5> a dds:Component ;
+    dds:hasContent "**실질적 일치 (Substantial)**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t25-r1>,
+        <https://example.org/data/component/da-t12-02/t25-r2>,
+        <https://example.org/data/component/da-t12-02/t25-r3>,
+        <https://example.org/data/component/da-t12-02/t25-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t12-02/t25-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t25-r1-c1>,
+        <https://example.org/data/component/da-t12-02/t25-r1-c2>,
+        <https://example.org/data/component/da-t12-02/t25-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t25-r1-c1> a dds:Component ;
+    dds:hasContent "편향"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r1-c2> a dds:Component ;
+    dds:hasContent "증상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r1-c3> a dds:Component ;
+    dds:hasContent "실전 예방법"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t25-r2-c1>,
+        <https://example.org/data/component/da-t12-02/t25-r2-c2>,
+        <https://example.org/data/component/da-t12-02/t25-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t25-r2-c1> a dds:Component ;
+    dds:hasContent "**① 위치 편향 (Position Bias)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r2-c2> a dds:Component ;
+    dds:hasContent "A/B 비교 시 항상 첫 번째(또는 두 번째) 응답을 더 좋게 평가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r2-c3> a dds:Component ;
+    dds:hasContent "**순서 스왑(A→B, B→A 두 번 채점)** 후 일관된 결과만 인정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t25-r3-c1>,
+        <https://example.org/data/component/da-t12-02/t25-r3-c2>,
+        <https://example.org/data/component/da-t12-02/t25-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t25-r3-c1> a dds:Component ;
+    dds:hasContent "**② 길이 편향 (Verbosity Bias)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r3-c2> a dds:Component ;
+    dds:hasContent "내용보다 길고 장황한 답변에 높은 점수 부여"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r3-c3> a dds:Component ;
+    dds:hasContent "루브릭에 “불필요한 장황함 감점” 명시, 정답 근거 체크리스트화"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-02/t25-r4-c1>,
+        <https://example.org/data/component/da-t12-02/t25-r4-c2>,
+        <https://example.org/data/component/da-t12-02/t25-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-02/t25-r4-c1> a dds:Component ;
+    dds:hasContent "**③ 자기 선호 (Self-Preference)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r4-c2> a dds:Component ;
+    dds:hasContent "같은 계열 모델이 쓴 문체를 더 높게 평가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-02/t25-r4-c3> a dds:Component ;
+    dds:hasContent "**생성 모델과 다른 계열의 심판 모델** 사용 + 사람 골든셋 대조"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

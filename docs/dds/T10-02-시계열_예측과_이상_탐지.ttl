@@ -1,0 +1,391 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t10-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t10-02/p1>,
+        <https://example.org/data/component/da-t10-02/s13>,
+        <https://example.org/data/component/da-t10-02/s17>,
+        <https://example.org/data/component/da-t10-02/s2>,
+        <https://example.org/data/component/da-t10-02/s22>,
+        <https://example.org/data/component/da-t10-02/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t10-02/code20> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "일일 트래픽 잔차: 5일차 단발 스파이크(이상치) vs 8일차 이후 구조적 하락(변화점)"
+    x-axis ["1일", "2일", "3일", "4일", "5일(이상치)", "6일", "7일", "8일(변화점)", "9일", "10일"]
+    y-axis "트래픽 지수" 0 --> 180
+    line [102, 98, 101, 99, 168, 100, 97, 68, 65, 67]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t10-02/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l11-i1>,
+        <https://example.org/data/component/da-t10-02/l11-i2>,
+        <https://example.org/data/component/da-t10-02/l11-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-02/l11-i1> a dds:Component ;
+    dds:hasContent "**Lag 피처:** `어제 매출(t-1)`, `지난주 같은 요일(t-7)`, `작년 같은 날(t-365)`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l11-i2> a dds:Component ;
+    dds:hasContent "**Rolling 통계:** `최근 7일 이동평균`, `최근 28일 표준편차` *(반드시 `shift(1)`로 오늘 값 제외해 시간 누수 차단!)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l11-i3> a dds:Component ;
+    dds:hasContent "**달력 피처:** 요일, 월급날 여부, 공휴일 전/당일/후"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l19-i1>,
+        <https://example.org/data/component/da-t10-02/l19-i2>,
+        <https://example.org/data/component/da-t10-02/l19-i3>,
+        <https://example.org/data/component/da-t10-02/l19-i4>,
+        <https://example.org/data/component/da-t10-02/l19-i5>,
+        <https://example.org/data/component/da-t10-02/l19-i6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t10-02/l19-i1> a dds:Component ;
+    dds:hasContent "**단변량 통계 기준 (Z-score · IQR):**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19-i2> a dds:Component ;
+    dds:hasContent "계절성을 뺀 잔차 $R_t$가 $|z_t| > 3$이거나 $[Q_1 - 1.5 \\text{IQR}, Q_3 + 1.5 \\text{IQR}]$ 밖이면 경보."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19-i3> a dds:Component ;
+    dds:hasContent "**다변량 비지도 ML — Isolation Forest (격리 포레스트):**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19-i4> a dds:Component ;
+    dds:hasContent "무작위 분할 트리를 여러 개 만들었을 때, **정상 점은 깊숙이 들어가야 분리되지만 이상치(동떨어진 점)는 아주 얕은 분기(짧은 경로 길이) 만에 혼자 격리**되는 원리를 이용한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19-i5> a dds:Component ;
+    dds:hasContent "**변화점 탐지 (Change Point Detection):**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l19-i6> a dds:Component ;
+    dds:hasContent "하루 튄 스파이크가 아니라, **평균 수준 자체가 영구적으로 한 단계 주저앉은 시점**(예: 정책 변경·장애 누적)을 포착한다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l23-i1>,
+        <https://example.org/data/component/da-t10-02/l23-i2>,
+        <https://example.org/data/component/da-t10-02/l23-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-02/l23-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 시계열 예측은 추세·계절성·외부 변수를 분리해 미래를 추정하고, 이상 탐지는 정상 패턴(잔차·밀도)에서 크게 벗어난 스파이크나 구조적 변화점을 잡아낸다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l23-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 예측 평가는 반드시 **TimeSeriesSplit(과거→미래)** + 단순 기준선(어제/지난주 값) 대비 개선도로 검증하고, 0이 있는 수요 데이터엔 MAPE 대신 **WAPE·RMSE**를 쓴다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l23-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 계절성을 제거하지 않고 원시값에 바로 Z-score 이상 탐지를 걸면 매주 월요일·블랙프라이데이마다 가짜 경보가 울린다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/l8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l8-i1> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-02/l8-i1> a dds:Component ;
+    dds:hasContent "**$T_t$ (Trend):** 장기 추세 · **$S_t$ (Seasonality):** 반복 계절성 · **$R_t$ (Residual):** 남는 잔차(노이즈·이상치)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. 시계열 예측과 이상 탐지 (Forecasting & Anomaly Detection)
+track: Track 10 (실전 심화 주제)
+order: 2
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[01-검색 · 추천 · RAG 랭킹 평가지표](01-검색_추천_랭킹_평가지표.md)"
+next: "[03-확률 보정 · 업리프트 모델링 · 밴딧](03-확률보정_업리프트_밴딧.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 시계열예측, STL, ARIMA, Prophet, 이상탐지, IsolationForest]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p14> a dds:Component ;
+    dds:hasContent """$$
+\\text{MAPE} = \\frac{100\\%}{n}\\sum_{t=1}^{n}\\left|\\frac{y_t - \\hat{y}_t}{y_t}\\right|, \\qquad \\text{SMAPE} = \\frac{100\\%}{n}\\sum_{t=1}^{n}\\frac{|y_t - \\hat{y}_t|}{(|y_t| + |\\hat{y}_t|)/2}
+$$"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p15> a dds:Component ;
+    dds:hasContent """> [!warning] 실제값 $y_t = 0$ (판매량 0건)이 있으면 **MAPE는 분모가 0이 되어 폭발(무한대)**한다!
+> 0이 자주 나오는 수요 예측에서는 **WAPE**($\\frac{\\sum |y_t - \\hat{y}_t|}{\\sum |y_t|}$), **SMAPE**, 또는 단순 기준선(“어제 값 그대로 예측”) 대비 개선도를 재는 **MASE**를 쓴다."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p18> a dds:Component ;
+    dds:hasContent "“트래픽이 갑자기 튀었다 / 사기 거래가 들어왔다”를 자동으로 잡는 대표 기법이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p21> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 10. 실전 심화 주제 · **소요 시간:** 약 20분 · **이전:** [01-검색 · 추천 · RAG 랭킹 평가지표](01-검색_추천_랭킹_평가지표.md) · **다음:** [03-확률 보정 · 업리프트 모델링 · 밴딧](03-확률보정_업리프트_밴딧.md) · **비교표:** [6. 시계열 예측 · 이상 탐지 · 생존 분석](../../../docs/03-알고리즘-특성별-비교표.md#6-시계열-예측--이상-탐지--생존-분석) / [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p6> a dds:Component ;
+    dds:hasContent "Track 1-04에서 배운 시계열 성분을 수식으로 쓰면 다음과 같다(가법 분해):"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/p7> a dds:Component ;
+    dds:hasContent """$$
+y_t = T_t + S_t + R_t
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-02/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l11>,
+        <https://example.org/data/component/da-t10-02/p12>,
+        <https://example.org/data/component/da-t10-02/s10-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s10-h> a dds:Component ;
+    dds:hasContent "시계열 ML에서 쓰는 핵심 피처 3종"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/p14>,
+        <https://example.org/data/component/da-t10-02/p15>,
+        <https://example.org/data/component/da-t10-02/p16>,
+        <https://example.org/data/component/da-t10-02/s13-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s13-h> a dds:Component ;
+    dds:hasContent "2.2 시계열 예측 오차 지표: MAPE의 함정과 SMAPE · MASE"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/code20>,
+        <https://example.org/data/component/da-t10-02/l19>,
+        <https://example.org/data/component/da-t10-02/p18>,
+        <https://example.org/data/component/da-t10-02/p21>,
+        <https://example.org/data/component/da-t10-02/s17-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s17-h> a dds:Component ;
+    dds:hasContent "2.3 이상 탐지 (Anomaly Detection) 3단계 무기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/p3>,
+        <https://example.org/data/component/da-t10-02/p4>,
+        <https://example.org/data/component/da-t10-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s2-h> a dds:Component ;
+    dds:hasContent "02. 시계열 예측과 이상 탐지 (Forecasting & Anomaly Detection)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/s22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l23>,
+        <https://example.org/data/component/da-t10-02/s22-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s22-h> a dds:Component ;
+    dds:hasContent "2.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/l8>,
+        <https://example.org/data/component/da-t10-02/p6>,
+        <https://example.org/data/component/da-t10-02/p7>,
+        <https://example.org/data/component/da-t10-02/s10>,
+        <https://example.org/data/component/da-t10-02/s5-h>,
+        <https://example.org/data/component/da-t10-02/t9> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-02/s5-h> a dds:Component ;
+    dds:hasContent "2.1 시계열 분해 (STL)와 3가지 예측 모델 접근"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-02/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/t9-r1>,
+        <https://example.org/data/component/da-t10-02/t9-r2>,
+        <https://example.org/data/component/da-t10-02/t9-r3>,
+        <https://example.org/data/component/da-t10-02/t9-r4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t10-02/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/t9-r1-c1>,
+        <https://example.org/data/component/da-t10-02/t9-r1-c2>,
+        <https://example.org/data/component/da-t10-02/t9-r1-c3>,
+        <https://example.org/data/component/da-t10-02/t9-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-02/t9-r1-c1> a dds:Component ;
+    dds:hasContent "모델 계열"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r1-c2> a dds:Component ;
+    dds:hasContent "대표 기법"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r1-c3> a dds:Component ;
+    dds:hasContent "강점"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r1-c4> a dds:Component ;
+    dds:hasContent "한계"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/t9-r2-c1>,
+        <https://example.org/data/component/da-t10-02/t9-r2-c2>,
+        <https://example.org/data/component/da-t10-02/t9-r2-c3>,
+        <https://example.org/data/component/da-t10-02/t9-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-02/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**전통 통계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r2-c2> a dds:Component ;
+    dds:hasContent "**ARIMA / SARIMA / ETS**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r2-c3> a dds:Component ;
+    dds:hasContent "이론이 탄탄하고 짧은 단일 시계열에서 안정적"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r2-c4> a dds:Component ;
+    dds:hasContent "외부 변수(프로모션·날씨) 여러 개 넣기 번거로움"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/t9-r3-c1>,
+        <https://example.org/data/component/da-t10-02/t9-r3-c2>,
+        <https://example.org/data/component/da-t10-02/t9-r3-c3>,
+        <https://example.org/data/component/da-t10-02/t9-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-02/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**가법 분해 모델**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r3-c2> a dds:Component ;
+    dds:hasContent "**Prophet**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r3-c3> a dds:Component ;
+    dds:hasContent "추세 변화점 + 주간/연간 계절성 + 공휴일 효과를 직관적으로 모델링"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r3-c4> a dds:Component ;
+    dds:hasContent "복잡한 비선형 상호작용에는 약함"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-02/t9-r4-c1>,
+        <https://example.org/data/component/da-t10-02/t9-r4-c2>,
+        <https://example.org/data/component/da-t10-02/t9-r4-c3>,
+        <https://example.org/data/component/da-t10-02/t9-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-02/t9-r4-c1> a dds:Component ;
+    dds:hasContent "**ML 회귀 (GBDT)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r4-c2> a dds:Component ;
+    dds:hasContent "**LightGBM + Lag/Rolling 피처**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r4-c3> a dds:Component ;
+    dds:hasContent "수천 개 상품·매장 동시 예측, 가격·광고비 등 외부 피처 결합에 최강"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-02/t9-r4-c4> a dds:Component ;
+    dds:hasContent "추세 **외삽 불가** *(차분 $\\Delta y_t$ 예측이나 선형 추세 분리 필요)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

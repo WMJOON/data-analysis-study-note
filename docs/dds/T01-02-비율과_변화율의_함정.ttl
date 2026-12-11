@@ -1,0 +1,1092 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-02 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-02/p1>,
+        <https://example.org/data/component/da-t01-02/s12>,
+        <https://example.org/data/component/da-t01-02/s18>,
+        <https://example.org/data/component/da-t01-02/s2>,
+        <https://example.org/data/component/da-t01-02/s32>,
+        <https://example.org/data/component/da-t01-02/s39>,
+        <https://example.org/data/component/da-t01-02/s46>,
+        <https://example.org/data/component/da-t01-02/s5>,
+        <https://example.org/data/component/da-t01-02/s58>,
+        <https://example.org/data/component/da-t01-02/s61>,
+        <https://example.org/data/component/da-t01-02/s64> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-02/l16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l16-i1>,
+        <https://example.org/data/component/da-t01-02/l16-i2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l16-i1> a dds:Component ;
+    dds:hasContent "**주의:** “전환율이 2%에서 3%로 **1% 올랐다**”는 틀린 표현이다. 정확히는 **“1%p 올랐다(상대적으로 50% 올랐다)”**라고 써야 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l16-i2> a dds:Component ;
+    dds:hasContent "**읽는 습관:** 보고서에 “전환율 +40%”처럼 상대 변화율만 적혀 있으면 반드시 **원래 값(Before)과 바뀐 값(After)**을 확인한다. `0.5% → 0.7%`도 `+40%`이고, `20% → 28%`도 `+40%`지만 사업적 의미는 전혀 다르다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l34-i1>,
+        <https://example.org/data/component/da-t01-02/l34-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l34-i1> a dds:Component ;
+    dds:hasContent "**좋은 시나리오:** 분모는 유지(또는 증가)했는데 **분자가 늘어서** 비율이 올랐다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l34-i2> a dds:Component ;
+    dds:hasContent "**착시 시나리오:** 분자는 줄거나 그대로인데 **분모가 더 크게 줄어서** 비율이 올랐다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l41-i1>,
+        <https://example.org/data/component/da-t01-02/l41-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l41-i1> a dds:Component ;
+    dds:hasContent "**A 채널:** 방문 `900명`, 구매 `90명` → 전환율 **10%**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l41-i2> a dds:Component ;
+    dds:hasContent "**B 채널:** 방문 `100명`, 구매 `50명` → 전환율 **50%**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l44-i1> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l44-i1> a dds:Component ;
+    dds:hasContent "**원칙:** 비율의 평균은 **비율을 더해서 나누지 말고, 반드시 원래의 분자 합 ÷ 분모 합(가중평균)**으로 계산한다. 엑셀·BI 대시보드에서 일별 전환율 열에 `AVERAGE()`를 걸어 월간 전환율을 구하는 실수가 대표적인 예다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l56> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l56-i1> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l56-i1> a dds:Component ;
+    dds:hasContent "**읽는 습관:** 전체 비율 지표가 예상과 다르게 움직이면 **“구성비(Mix)가 바뀌지 않았는가?”**를 의심하고 핵심 세그먼트(기기·유입 채널·신규/기존·국가)로 쪼개 본다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l62> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l62-i1>,
+        <https://example.org/data/component/da-t01-02/l62-i2>,
+        <https://example.org/data/component/da-t01-02/l62-i3>,
+        <https://example.org/data/component/da-t01-02/l62-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t01-02/l62-i1> a dds:Component ;
+    dds:hasContent "**`%` vs `%p`:** 상대 변화율 뒤에 숨은 **Before/After 원값**이 얼마인가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l62-i2> a dds:Component ;
+    dds:hasContent "**분자·분모 분해:** 분자가 늘어서 올랐는가, **분모가 줄어서** 올랐는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l62-i3> a dds:Component ;
+    dds:hasContent "**가중치:** 여러 기간·그룹을 합칠 때 **비율의 단순평균**을 쓴 것은 아닌가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l62-i4> a dds:Component ;
+    dds:hasContent "**구성비(Mix):** 전체 지표의 변화가 **세그먼트 비중 변화** 때문은 아닌가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l65> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l65-i1>,
+        <https://example.org/data/component/da-t01-02/l65-i2>,
+        <https://example.org/data/component/da-t01-02/l65-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l65-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 비율은 규모가 다른 대상을 비교하기 위해 분모로 나눈 값이지만, 그 과정에서 **절대 크기(기저)와 내부 구성비(믹스)** 정보가 사라진다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l65-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 비율 변화에는 항상 **원값(`%`와 `%p` 병기)**, **분자·분모 각각의 절대 변화**, **핵심 세그먼트별 분해(Mix 확인)**를 함께 본다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l65-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 모수가 작거나 구성비가 급변하는 구간(신규 캠페인, 프로모션, 초기 기능)에서는 전체 비율 지표 하나만으로 성패를 판단하면 오판 위험이 매우 높다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l9-i1>,
+        <https://example.org/data/component/da-t01-02/l9-i2>,
+        <https://example.org/data/component/da-t01-02/l9-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-02/l9-i1> a dds:Component ;
+    dds:hasContent "구매 전환율: **2.0% → 3.0%** *(+1.0%p 상승 = 상대 변화율 +50%)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l9-i2> a dds:Component ;
+    dds:hasContent "신규 채널 매출: **10만 원 → 40만 원** *(+30만 원 증가 = 상대 변화율 +300%)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/l9-i3> a dds:Component ;
+    dds:hasContent "한편, 같은 기간 전체 방문자는 광고 중단으로 절반이 줄어 **실제 총 주문 건수는 오히려 감소**했다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-02/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. 비율과 변화율의 함정
+track: Track 1 (지표를 보는 법)
+order: 2
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[01-지표란 무엇인가](01-지표란_무엇인가.md)"
+next: "[03-평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 지표, 비율, 변화율, 심슨의역설]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p10> a dds:Component ;
+    dds:hasContent "비율(`%`)과 변화율은 서로 다른 규모를 한눈에 비교하게 해주는 강력한 도구지만, **원래 크기(모수)와 구성비(믹스)를 지워버리는 성질**이 있다. 비율을 읽을 때 반드시 걸러내야 할 **5가지 함정**을 차례대로 본다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p13> a dds:Component ;
+    dds:hasContent "비율 지표가 변했을 때 차이를 말하는 방식은 두 가지다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p15> a dds:Component ;
+    dds:hasContent """$$
+\\text{절대 차이 (\\%p)} = p_{\\text{후}} - p_{\\text{전}}, \\qquad \\text{상대 변화율 (\\%)} = \\frac{p_{\\text{후}} - p_{\\text{전}}}{p_{\\text{전}}} \\times 100
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p17> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p20> a dds:Component ;
+    dds:hasContent """출발점(기준값)이 아주 작으면 아주 작은 절대 변화도 엄청난 성장률로 보인다.
+- `1건 → 4건` = **+300%**
+- `1,000건 → 1,100건` = **+10%**
+- **읽는 습관:** 성장률이 유독 크면 “기준 시점의 절대량이 얼마였는가?”를 먼저 묻는다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p22> a dds:Component ;
+    dds:hasContent "비율 변화는 **올라갈 때와 내려갈 때의 기준값이 다르다.**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p24> a dds:Component ;
+    dds:hasContent """> 지난달 매출이 **50% 하락**했다가, 이번 달에 **50% 반등**했다.
+> 매출은 원래 수준(100%)으로 회복되었을까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p25> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p26> a dds:Component ;
+    dds:hasContent """**회복되지 않았다. 원래의 75% 수준이다.**
+- 시작: `100`
+- 50% 하락: `100 × 0.5 = 50`
+- 50% 반등: `50 × 1.5 = 75`"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p27> a dds:Component ;
+    dds:hasContent """50% 떨어진 숫자가 원래대로 돌아오려면 **+100%(2배)**가 올라야 한다.
+일반화하면, 하락률 $r$만큼 떨어진 뒤 원점을 회복하는 데 필요한 상승률은 다음과 같다:"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p28> a dds:Component ;
+    dds:hasContent """$$
+\\text{회복에 필요한 상승률} = \\frac{r}{1 - r}
+$$"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p29> a dds:Component ;
+    dds:hasContent "*(예: $r = 0.2$ (-20%) → $\\frac{0.2}{0.8} = +25\\%$ 필요 / $r = 0.5$ (-50%) → $\\frac{0.5}{0.5} = +100\\%$ 필요)*"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 지표를 보는 법 · **소요 시간:** 약 15분 · **이전:** [01-지표란 무엇인가](01-지표란_무엇인가.md) · **다음:** [03-평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md) · **연결 사례:** [사례 01. 전환율 착시와 A/B 의사결정](../../03-cases/01-ab-decision/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p30> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p31> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p33> a dds:Component ;
+    dds:hasContent "비율은 $\\frac{\\text{분자}}{\\text{분모}}$다. 비율이 올랐다는 말에는 **두 가지 전혀 다른 시나리오**가 숨어 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p37> a dds:Component ;
+    dds:hasContent """> [!warning] 비율 지표의 제1규칙
+> **비율이 변하면 무조건 분자와 분모의 절대 변화를 따로 확인한다.** 분모가 변해 생긴 비율 상승을 성과로 착각하는 경우가 매우 많다."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p38> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p40> a dds:Component ;
+    dds:hasContent "두 채널의 전환율이 아래와 같을 때, **전체 전환율**은 얼마일까?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p42> a dds:Component ;
+    dds:hasContent """흔한 실수는 두 전환율을 그대로 평균내는 것이다: `(10% + 50%) ÷ 2 = 30%` ❌
+실제 전체 전환율은 **분자의 합 ÷ 분모의 합**으로 구해야 한다:"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p43> a dds:Component ;
+    dds:hasContent """$$
+\\frac{90 + 50}{900 + 100} = \\frac{140}{1,000} = \\mathbf{14\\%}
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p45> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p47> a dds:Component ;
+    dds:hasContent """가장 헷갈리지만 실무에서 놀라울 만큼 자주 마주치는 현상이다.
+**모든 하위 그룹에서 지표가 개선되었는데, 합쳐 놓은 전체 지표는 오히려 하락**할 수 있다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p49> a dds:Component ;
+    dds:hasContent """> 앱(Mobile)과 웹(PC) 두 채널에서 개편을 진행했다.
+> - **모바일 전환율:** `10% → 12%` (**+2%p 상승**)
+> - **웹 전환율:** `30% → 32%` (**+2%p 상승**)
+>
+> 두 채널 모두 정확히 +2%p씩 올랐다. 그렇다면 **전체(모바일+웹 합산) 전환율**도 반드시 올랐을까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p50> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p51> a dds:Component ;
+    dds:hasContent "**아니다. 오히려 전체 전환율은 떨어질 수 있다.** 아래 숫자를 직접 보자."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p53> a dds:Component ;
+    dds:hasContent """**왜 이런 일이 벌어졌나?**
+개편 효과 자체는 모바일(+2%p)과 웹(+2%p) 모두 긍정적이었다.
+하지만 같은 기간 **원래 전환율이 낮은 모바일 트래픽 비중이 20% → 80%로 급증(Mix Shift)**하면서 전체 가중평균을 아래로 끌어내렸다."""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p54> a dds:Component ;
+    dds:hasContent "전체 숫자(`26% → 16%`)만 보고 “개편이 대실패했다”고 롤백하면, 실제로는 두 채널 모두 좋아진 개편을 버리는 오판을 하게 된다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p55> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p57> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p59> a dds:Component ;
+    dds:hasContent """1. **“전환율이 올랐으니 매출도 늘었겠지.”**
+   → 분모(방문자)가 더 크게 줄었거나, 객단가(AOV)가 떨어졌으면 매출은 오히려 줄어든다.
+2. **“일별 전환율 30일치를 평균내면 월간 전환율이 된다.”**
+   → 매일 방문자 수가 다르므로 단순평균은 틀린다. 월간 총 구매자 ÷ 월간 총 방문자로 다시 계산해야 한다.
+3. **“전체 지표가 떨어졌으니 내부 모든 구간이 나빠졌을 것이다.”**
+   → 심슨의 역설처럼 내부 구간은 다 좋아졌는데 트래픽 구성비(Mix)만 바뀌었을 수 있다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p6> a dds:Component ;
+    dds:hasContent "보고서에 이런 문장이 적혀 있다고 하자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p60> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p63> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p7> a dds:Component ;
+    dds:hasContent "> “개편 이후 구매 전환율이 **50% 상승**했고, 신규 채널 매출은 **전월 대비 300% 성장**했습니다.”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/p8> a dds:Component ;
+    dds:hasContent "겉으로 보면 대성공 같다. 하지만 숫자를 뜯어보니 실제 내용은 이랬다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-02/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l16>,
+        <https://example.org/data/component/da-t01-02/p13>,
+        <https://example.org/data/component/da-t01-02/p15>,
+        <https://example.org/data/component/da-t01-02/p17>,
+        <https://example.org/data/component/da-t01-02/s12-h>,
+        <https://example.org/data/component/da-t01-02/t14> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s12-h> a dds:Component ;
+    dds:hasContent "2.2 함정 1: `%` (상대 변화율) vs `%p` (퍼센트포인트)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/s18-h>,
+        <https://example.org/data/component/da-t01-02/s19>,
+        <https://example.org/data/component/da-t01-02/s21>,
+        <https://example.org/data/component/da-t01-02/s23> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s18-h> a dds:Component ;
+    dds:hasContent "2.3 함정 2: 기저효과(Base Effect)와 상승·하락의 비대칭"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p20>,
+        <https://example.org/data/component/da-t01-02/s19-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s19-h> a dds:Component ;
+    dds:hasContent "① 작은 출발점이 만드는 과장 (기저효과)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p3>,
+        <https://example.org/data/component/da-t01-02/p4>,
+        <https://example.org/data/component/da-t01-02/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s2-h> a dds:Component ;
+    dds:hasContent "02. 비율과 변화율의 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p22>,
+        <https://example.org/data/component/da-t01-02/s21-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s21-h> a dds:Component ;
+    dds:hasContent "② 하락과 회복의 비대칭"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p24>,
+        <https://example.org/data/component/da-t01-02/p25>,
+        <https://example.org/data/component/da-t01-02/p26>,
+        <https://example.org/data/component/da-t01-02/p27>,
+        <https://example.org/data/component/da-t01-02/p28>,
+        <https://example.org/data/component/da-t01-02/p29>,
+        <https://example.org/data/component/da-t01-02/p30>,
+        <https://example.org/data/component/da-t01-02/p31>,
+        <https://example.org/data/component/da-t01-02/s23-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s23-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l34>,
+        <https://example.org/data/component/da-t01-02/p33>,
+        <https://example.org/data/component/da-t01-02/s32-h>,
+        <https://example.org/data/component/da-t01-02/s35> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s32-h> a dds:Component ;
+    dds:hasContent "2.4 함정 3: 분모가 줄어 비율이 좋아 보이는 착시 (Denominator Shift)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p37>,
+        <https://example.org/data/component/da-t01-02/p38>,
+        <https://example.org/data/component/da-t01-02/s35-h>,
+        <https://example.org/data/component/da-t01-02/t36> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s35-h> a dds:Component ;
+    dds:hasContent "[대조 보기] 전환율이 10% → 15%로 오른 두 주간"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l41>,
+        <https://example.org/data/component/da-t01-02/l44>,
+        <https://example.org/data/component/da-t01-02/p40>,
+        <https://example.org/data/component/da-t01-02/p42>,
+        <https://example.org/data/component/da-t01-02/p43>,
+        <https://example.org/data/component/da-t01-02/p45>,
+        <https://example.org/data/component/da-t01-02/s39-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s39-h> a dds:Component ;
+    dds:hasContent "2.5 함정 4: 비율을 단순 평균내는 실수 (단순평균 vs 가중평균)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s46> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p47>,
+        <https://example.org/data/component/da-t01-02/s46-h>,
+        <https://example.org/data/component/da-t01-02/s48> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s46-h> a dds:Component ;
+    dds:hasContent "2.6 함정 5: 구성비 변화가 만드는 반전 — 심슨의 역설 (Simpson's Paradox)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s48> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l56>,
+        <https://example.org/data/component/da-t01-02/p49>,
+        <https://example.org/data/component/da-t01-02/p50>,
+        <https://example.org/data/component/da-t01-02/p51>,
+        <https://example.org/data/component/da-t01-02/p53>,
+        <https://example.org/data/component/da-t01-02/p54>,
+        <https://example.org/data/component/da-t01-02/p55>,
+        <https://example.org/data/component/da-t01-02/p57>,
+        <https://example.org/data/component/da-t01-02/s48-h>,
+        <https://example.org/data/component/da-t01-02/t52> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s48-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l9>,
+        <https://example.org/data/component/da-t01-02/p10>,
+        <https://example.org/data/component/da-t01-02/p11>,
+        <https://example.org/data/component/da-t01-02/p6>,
+        <https://example.org/data/component/da-t01-02/p7>,
+        <https://example.org/data/component/da-t01-02/p8>,
+        <https://example.org/data/component/da-t01-02/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s5-h> a dds:Component ;
+    dds:hasContent "2.1 문제에서 출발하기: “전환율이 50% 뛰었습니다”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s58> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/p59>,
+        <https://example.org/data/component/da-t01-02/p60>,
+        <https://example.org/data/component/da-t01-02/s58-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s58-h> a dds:Component ;
+    dds:hasContent "2.7 [오해 점검] 비율과 변화율에 대한 3가지 착각"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s61> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l62>,
+        <https://example.org/data/component/da-t01-02/p63>,
+        <https://example.org/data/component/da-t01-02/s61-h> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s61-h> a dds:Component ;
+    dds:hasContent "2.8 실전 도구: 비율·변화율을 볼 때 4가지 즉시 점검"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/s64> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/l65>,
+        <https://example.org/data/component/da-t01-02/s64-h> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-02/s64-h> a dds:Component ;
+    dds:hasContent "2.9 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-02/t14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t14-r1>,
+        <https://example.org/data/component/da-t01-02/t14-r2>,
+        <https://example.org/data/component/da-t01-02/t14-r3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-02/t14-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t14-r1-c1>,
+        <https://example.org/data/component/da-t01-02/t14-r1-c2>,
+        <https://example.org/data/component/da-t01-02/t14-r1-c3>,
+        <https://example.org/data/component/da-t01-02/t14-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t14-r1-c1> a dds:Component ;
+    dds:hasContent "표현"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r1-c2> a dds:Component ;
+    dds:hasContent "계산 방식"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r1-c3> a dds:Component ;
+    dds:hasContent "예시 (`2% → 3%`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r1-c4> a dds:Component ;
+    dds:hasContent "언제 쓰나"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t14-r2-c1>,
+        <https://example.org/data/component/da-t01-02/t14-r2-c2>,
+        <https://example.org/data/component/da-t01-02/t14-r2-c3>,
+        <https://example.org/data/component/da-t01-02/t14-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t14-r2-c1> a dds:Component ;
+    dds:hasContent "**퍼센트포인트 (`%p`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r2-c2> a dds:Component ;
+    dds:hasContent "나중 비율 − 처음 비율 *(절대 차이)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r2-c3> a dds:Component ;
+    dds:hasContent "`3% − 2% = +1%p`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r2-c4> a dds:Component ;
+    dds:hasContent "실제 전환 규모가 얼마나 늘었는지 감을 잡을 때"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t14-r3-c1>,
+        <https://example.org/data/component/da-t01-02/t14-r3-c2>,
+        <https://example.org/data/component/da-t01-02/t14-r3-c3>,
+        <https://example.org/data/component/da-t01-02/t14-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t14-r3-c1> a dds:Component ;
+    dds:hasContent "**상대 변화율 (`%`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r3-c2> a dds:Component ;
+    dds:hasContent "`(나중 − 처음) ÷ 처음 × 100`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r3-c3> a dds:Component ;
+    dds:hasContent "`(3 − 2) ÷ 2 = +50%`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t14-r3-c4> a dds:Component ;
+    dds:hasContent "기존 수준 대비 배수/성장 속도를 볼 때"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t36-r1>,
+        <https://example.org/data/component/da-t01-02/t36-r2>,
+        <https://example.org/data/component/da-t01-02/t36-r3>,
+        <https://example.org/data/component/da-t01-02/t36-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-02/t36-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t36-r1-c1>,
+        <https://example.org/data/component/da-t01-02/t36-r1-c2>,
+        <https://example.org/data/component/da-t01-02/t36-r1-c3>,
+        <https://example.org/data/component/da-t01-02/t36-r1-c4>,
+        <https://example.org/data/component/da-t01-02/t36-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t36-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r1-c2> a dds:Component ;
+    dds:hasContent "방문자 (분모)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r1-c3> a dds:Component ;
+    dds:hasContent "구매자 (분자)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r1-c4> a dds:Component ;
+    dds:hasContent "전환율"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r1-c5> a dds:Component ;
+    dds:hasContent "실제 상황"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t36-r2-c1>,
+        <https://example.org/data/component/da-t01-02/t36-r2-c2>,
+        <https://example.org/data/component/da-t01-02/t36-r2-c3>,
+        <https://example.org/data/component/da-t01-02/t36-r2-c4>,
+        <https://example.org/data/component/da-t01-02/t36-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t36-r2-c1> a dds:Component ;
+    dds:hasContent "**지난주**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r2-c2> a dds:Component ;
+    dds:hasContent "10,000명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r2-c3> a dds:Component ;
+    dds:hasContent "1,000명"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r2-c4> a dds:Component ;
+    dds:hasContent "**10.0%**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r2-c5> a dds:Component ;
+    dds:hasContent "정상 운영"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t36-r3-c1>,
+        <https://example.org/data/component/da-t01-02/t36-r3-c2>,
+        <https://example.org/data/component/da-t01-02/t36-r3-c3>,
+        <https://example.org/data/component/da-t01-02/t36-r3-c4>,
+        <https://example.org/data/component/da-t01-02/t36-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t36-r3-c1> a dds:Component ;
+    dds:hasContent "**이번주 (사례 A)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r3-c2> a dds:Component ;
+    dds:hasContent "10,000명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r3-c3> a dds:Component ;
+    dds:hasContent "1,500명"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r3-c4> a dds:Component ;
+    dds:hasContent "**15.0%**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r3-c5> a dds:Component ;
+    dds:hasContent "구매 경험 개선 → 진짜 성장"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t36-r4-c1>,
+        <https://example.org/data/component/da-t01-02/t36-r4-c2>,
+        <https://example.org/data/component/da-t01-02/t36-r4-c3>,
+        <https://example.org/data/component/da-t01-02/t36-r4-c4>,
+        <https://example.org/data/component/da-t01-02/t36-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t36-r4-c1> a dds:Component ;
+    dds:hasContent "**이번주 (사례 B)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r4-c2> a dds:Component ;
+    dds:hasContent "4,000명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r4-c3> a dds:Component ;
+    dds:hasContent "600명"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r4-c4> a dds:Component ;
+    dds:hasContent "**15.0%**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t36-r4-c5> a dds:Component ;
+    dds:hasContent "신규 광고 중단 → 충성 고객만 남아 전환율 상승, **실제 매출은 -40%**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r1>,
+        <https://example.org/data/component/da-t01-02/t52-r2>,
+        <https://example.org/data/component/da-t01-02/t52-r3>,
+        <https://example.org/data/component/da-t01-02/t52-r4>,
+        <https://example.org/data/component/da-t01-02/t52-r5>,
+        <https://example.org/data/component/da-t01-02/t52-r6>,
+        <https://example.org/data/component/da-t01-02/t52-r7> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-02/t52-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r1-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r1-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r1-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r1-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r1-c1> a dds:Component ;
+    dds:hasContent "시점"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r1-c2> a dds:Component ;
+    dds:hasContent "채널"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r1-c3> a dds:Component ;
+    dds:hasContent "방문자 (비중)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r1-c4> a dds:Component ;
+    dds:hasContent "구매자"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r1-c5> a dds:Component ;
+    dds:hasContent "전환율"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r2-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r2-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r2-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r2-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r2-c1> a dds:Component ;
+    dds:hasContent "**개편 전**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r2-c2> a dds:Component ;
+    dds:hasContent "모바일"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r2-c3> a dds:Component ;
+    dds:hasContent "200명 (20%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r2-c4> a dds:Component ;
+    dds:hasContent "20명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r2-c5> a dds:Component ;
+    dds:hasContent "10.0%"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r3-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r3-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r3-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r3-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r3-c1> a dds:Component ;
+    dds:hasContent "**개편 전**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r3-c2> a dds:Component ;
+    dds:hasContent "웹"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r3-c3> a dds:Component ;
+    dds:hasContent "800명 (80%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r3-c4> a dds:Component ;
+    dds:hasContent "240명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r3-c5> a dds:Component ;
+    dds:hasContent "30.0%"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r4-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r4-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r4-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r4-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r4-c1> a dds:Component ;
+    dds:hasContent "**개편 전 합계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r4-c2> a dds:Component ;
+    dds:hasContent "**전체**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r4-c3> a dds:Component ;
+    dds:hasContent "**1,000명**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r4-c4> a dds:Component ;
+    dds:hasContent "**260명**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r4-c5> a dds:Component ;
+    dds:hasContent "**26.0%**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r5-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r5-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r5-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r5-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r5-c1> a dds:Component ;
+    dds:hasContent "**개편 후**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r5-c2> a dds:Component ;
+    dds:hasContent "모바일"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r5-c3> a dds:Component ;
+    dds:hasContent "800명 (80%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r5-c4> a dds:Component ;
+    dds:hasContent "96명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r5-c5> a dds:Component ;
+    dds:hasContent "**12.0%** *(↑)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r6-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r6-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r6-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r6-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r6-c5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r6-c1> a dds:Component ;
+    dds:hasContent "**개편 후**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r6-c2> a dds:Component ;
+    dds:hasContent "웹"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r6-c3> a dds:Component ;
+    dds:hasContent "200명 (20%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r6-c4> a dds:Component ;
+    dds:hasContent "64명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r6-c5> a dds:Component ;
+    dds:hasContent "**32.0%** *(↑)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-02/t52-r7-c1>,
+        <https://example.org/data/component/da-t01-02/t52-r7-c2>,
+        <https://example.org/data/component/da-t01-02/t52-r7-c3>,
+        <https://example.org/data/component/da-t01-02/t52-r7-c4>,
+        <https://example.org/data/component/da-t01-02/t52-r7-c5> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-02/t52-r7-c1> a dds:Component ;
+    dds:hasContent "**개편 후 합계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r7-c2> a dds:Component ;
+    dds:hasContent "**전체**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r7-c3> a dds:Component ;
+    dds:hasContent "**1,000명**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r7-c4> a dds:Component ;
+    dds:hasContent "**160명**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-02/t52-r7-c5> a dds:Component ;
+    dds:hasContent "**16.0%** *(↓ -10%p!)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

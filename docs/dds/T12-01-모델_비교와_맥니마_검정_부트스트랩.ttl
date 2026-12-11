@@ -1,0 +1,394 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t12-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t12-01/p1>,
+        <https://example.org/data/component/da-t12-01/s18>,
+        <https://example.org/data/component/da-t12-01/s2>,
+        <https://example.org/data/component/da-t12-01/s26>,
+        <https://example.org/data/component/da-t12-01/s5>,
+        <https://example.org/data/component/da-t12-01/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t12-01/code15> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "같은 100문항(78% vs 86%)에서 검정 방식에 따른 p-value 비교 (낮을수록 유의)"
+    x-axis ["일반 카이제곱(오용)", "맥니마 정확이항(정석)", "맥니마 카이제곱"]
+    y-axis "p-value" 0 --> 0.18
+    bar [0.141, 0.039, 0.021]
+    line [0.05, 0.05, 0.05]"""@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t12-01/l14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l14-i1>,
+        <https://example.org/data/component/da-t12-01/l14-i2> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-01/l14-i1> a dds:Component ;
+    dds:hasContent "위 사례 계산: $\\chi^2 = \\frac{(2 - 10)^2}{2 + 10} = \\frac{64}{12} = \\mathbf{5.33}$ → **`p = 0.021`** *(통계적으로 유의!)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l14-i2> a dds:Component ;
+    dds:hasContent "**소표본 규칙 ($b + c < 25$):** 카이제곱 근사 대신 **정확 이항검정(Exact Binomial Test, 동전 12번 던져 앞면이 10번 이상 또는 2번 이하 나올 확률)**을 쓰는 것이 정석이다 (`p = 0.0386`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l22-i1>,
+        <https://example.org/data/component/da-t12-01/l22-i2>,
+        <https://example.org/data/component/da-t12-01/l22-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t12-01/l22-i1> a dds:Component ;
+    dds:hasContent "$N$개 평가 문항에서 **중복을 허용해(복원추출) $N$개 문항을 무작위로 다시 뽑는다.**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l22-i2> a dds:Component ;
+    dds:hasContent "뽑힌 문항들에서 **점수 차이 $\\Delta^{(m)} = \\text{Score}_B^{(m)} - \\text{Score}_A^{(m)}$**를 계산한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l22-i3> a dds:Component ;
+    dds:hasContent "이를 $M = 10,000$번 반복해 얻은 10,000개 차이 분포에서 **하위 2.5%와 상위 97.5% 백분위수**를 취하면 **95% 신뢰구간**이 된다!"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l24-i1> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-01/l24-i1> a dds:Component ;
+    dds:hasContent "이 구간이 **`0`을 포함하지 않으면**(예: `[+1.8%p, +14.2%p]`), B가 A보다 통계적으로 유의하게 낫다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l27-i1>,
+        <https://example.org/data/component/da-t12-01/l27-i2>,
+        <https://example.org/data/component/da-t12-01/l27-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t12-01/l27-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 같은 평가셋에서 두 모델/프롬프트를 비교할 때는 **대응표본 검정(McNemar's Test / Paired Bootstrap)**을 써야 문항 난이도 노이즈를 상쇄해 검정력을 높일 수 있다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l27-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 0/1 정오답은 **맥니마 검정($b+c<25$면 정확 이항검정)**, 연속 점수·NDCG·1~5점 척도는 **페어드 부트스트랩 95% CI**로 판정한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/l27-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 50문항짜리 평가셋에서 정답률 `+4%p`(2문항 차이)만으로 “성능 향상”이라 보고하면 대부분 노이즈다. 항상 부트스트랩 구간 폭을 함께 표기한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t12-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 01. 모델 비교와 맥니마 검정(McNemar's Test) · 부트스트랩
+track: Track 12 (LLM · 에이전트 평가의 통계학)
+order: 1
+parent: "../../../docs/01-학습-로드맵.md"
+next: "[02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, LLM평가, Evals, 맥니마검정, McNemar, 부트스트랩, Bootstrap]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p10> a dds:Component ;
+    dds:hasContent "100문항의 결과를 **문항 단위로 짝지어** 2×2 표로 정리하면 핵심이 드러난다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p12> a dds:Component ;
+    dds:hasContent """둘 다 맞춘 76문항($a$)과 둘 다 틀린 12문항($d$)은 두 모델의 우열을 가리지 못한다.
+진짜 승부는 **결과가 갈린 12문항($b = 2$ vs $c = 10$)**에서 난다!"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p13> a dds:Component ;
+    dds:hasContent """$$
+\\chi^2_{\\text{McNemar}} = \\frac{(b - c)^2}{b + c}, \\qquad \\chi^2_{\\text{보정}} = \\frac{(|b - c| - 1)^2}{b + c} \\quad (df = 1)
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p16> a dds:Component ;
+    dds:hasContent "*(선: 유의수준 0.05 — 문항별 짝짓기 정보를 버리는 일반 카이제곱은 진짜 개선을 놓친다.)*"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p17> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p19> a dds:Component ;
+    dds:hasContent "LLM 평가는 비용 때문에 50~200문항뿐이거나, 점수가 0/1이 아니라 **NDCG · ROUGE · 1~5점 루브릭 점수**처럼 공식 표준오차(SE)를 구하기 까다로운 경우가 많다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p20> a dds:Component ;
+    dds:hasContent "이때 분포 가정 없이 컴퓨터 재표집으로 신뢰구간을 구하는 방법이 **부트스트랩(Bootstrap)**이다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p23> a dds:Component ;
+    dds:hasContent """$$
+\\text{95\\% Bootstrap CI} = \\left[\\Delta_{(0.025)}, \\Delta_{(0.975)}\\right]
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **다음:** [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md) · **실습 코드:** [06_eval_mcnemar_and_kappa.py](../../02-examples/06_eval_mcnemar_and_kappa.py) · **연결 사례:** [사례 03. RAG · 에이전트 Eval 검증 사례](../../03-cases/03-rag-eval/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p6> a dds:Component ;
+    dds:hasContent """LLM 프롬프트나 에이전트를 고친 뒤 **똑같은 100문항 평가셋**에 돌려보니 정답률이 `78% → 86%`로 올랐다.
+이때 **Track 3의 일반 카이제곱 검정(2×2 독립성 검정)**을 쓰면 `p = 0.14`가 나와 “유의하지 않다”고 오판할 수 있다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p7> a dds:Component ;
+    dds:hasContent """**왜 일반 카이제곱을 쓰면 안 되나?**
+일반 카이제곱은 A와 B가 **서로 다른 100명**을 테스트했다고 가정(독립표본)한다.
+하지만 Eval 벤치마크는 **똑같은 100문항**을 A와 B에 둘 다 풀린 **대응표본(Paired Sample)**이다!"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t12-01/s18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/p19>,
+        <https://example.org/data/component/da-t12-01/p20>,
+        <https://example.org/data/component/da-t12-01/s18-h>,
+        <https://example.org/data/component/da-t12-01/s21> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s18-h> a dds:Component ;
+    dds:hasContent "1.3 소표본 Eval의 만능 무기: 부트스트랩(Bootstrap) 신뢰구간"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/p3>,
+        <https://example.org/data/component/da-t12-01/p4>,
+        <https://example.org/data/component/da-t12-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s2-h> a dds:Component ;
+    dds:hasContent "01. 모델 비교와 맥니마 검정(McNemar's Test) · 부트스트랩"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l22>,
+        <https://example.org/data/component/da-t12-01/l24>,
+        <https://example.org/data/component/da-t12-01/p23>,
+        <https://example.org/data/component/da-t12-01/p25>,
+        <https://example.org/data/component/da-t12-01/s21-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s21-h> a dds:Component ;
+    dds:hasContent "페어드 부트스트랩 (Paired Bootstrap) 3단계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/l27>,
+        <https://example.org/data/component/da-t12-01/s26-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s26-h> a dds:Component ;
+    dds:hasContent "1.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/p6>,
+        <https://example.org/data/component/da-t12-01/p7>,
+        <https://example.org/data/component/da-t12-01/p8>,
+        <https://example.org/data/component/da-t12-01/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s5-h> a dds:Component ;
+    dds:hasContent "1.1 문제에서 출발하기: 같은 100문항에서 프롬프트 A(78%) vs B(86%)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/code15>,
+        <https://example.org/data/component/da-t12-01/l14>,
+        <https://example.org/data/component/da-t12-01/p10>,
+        <https://example.org/data/component/da-t12-01/p12>,
+        <https://example.org/data/component/da-t12-01/p13>,
+        <https://example.org/data/component/da-t12-01/p16>,
+        <https://example.org/data/component/da-t12-01/p17>,
+        <https://example.org/data/component/da-t12-01/s9-h>,
+        <https://example.org/data/component/da-t12-01/t11> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t12-01/s9-h> a dds:Component ;
+    dds:hasContent "1.2 맥니마 검정 (McNemar's Test): “답이 갈린 문항”만 본다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t12-01/t11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/t11-r1>,
+        <https://example.org/data/component/da-t12-01/t11-r2>,
+        <https://example.org/data/component/da-t12-01/t11-r3>,
+        <https://example.org/data/component/da-t12-01/t11-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t12-01/t11-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/t11-r1-c1>,
+        <https://example.org/data/component/da-t12-01/t11-r1-c2>,
+        <https://example.org/data/component/da-t12-01/t11-r1-c3>,
+        <https://example.org/data/component/da-t12-01/t11-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-01/t11-r1-c1> a dds:Component ;
+    dds:hasContent "A \\ B"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r1-c2> a dds:Component ;
+    dds:hasContent "B 정답"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r1-c3> a dds:Component ;
+    dds:hasContent "B 오답"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r1-c4> a dds:Component ;
+    dds:hasContent "합계"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/t11-r2-c1>,
+        <https://example.org/data/component/da-t12-01/t11-r2-c2>,
+        <https://example.org/data/component/da-t12-01/t11-r2-c3>,
+        <https://example.org/data/component/da-t12-01/t11-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-01/t11-r2-c1> a dds:Component ;
+    dds:hasContent "**A 정답**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r2-c2> a dds:Component ;
+    dds:hasContent "**$a = 76$** *(둘 다 맞춤)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r2-c3> a dds:Component ;
+    dds:hasContent "**$b = 2$** *(A만 맞춤)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r2-c4> a dds:Component ;
+    dds:hasContent "78"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/t11-r3-c1>,
+        <https://example.org/data/component/da-t12-01/t11-r3-c2>,
+        <https://example.org/data/component/da-t12-01/t11-r3-c3>,
+        <https://example.org/data/component/da-t12-01/t11-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-01/t11-r3-c1> a dds:Component ;
+    dds:hasContent "**A 오답**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r3-c2> a dds:Component ;
+    dds:hasContent "**$c = 10$** *(B만 맞춤)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r3-c3> a dds:Component ;
+    dds:hasContent "**$d = 12$** *(둘 다 틀림)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r3-c4> a dds:Component ;
+    dds:hasContent "22"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t12-01/t11-r4-c1>,
+        <https://example.org/data/component/da-t12-01/t11-r4-c2>,
+        <https://example.org/data/component/da-t12-01/t11-r4-c3>,
+        <https://example.org/data/component/da-t12-01/t11-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t12-01/t11-r4-c1> a dds:Component ;
+    dds:hasContent "**합계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r4-c2> a dds:Component ;
+    dds:hasContent "86"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r4-c3> a dds:Component ;
+    dds:hasContent "14"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t12-01/t11-r4-c4> a dds:Component ;
+    dds:hasContent "**100**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

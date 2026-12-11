@@ -1,0 +1,419 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t07-04 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t07-04/p1>,
+        <https://example.org/data/component/da-t07-04/s14>,
+        <https://example.org/data/component/da-t07-04/s19>,
+        <https://example.org/data/component/da-t07-04/s2>,
+        <https://example.org/data/component/da-t07-04/s23>,
+        <https://example.org/data/component/da-t07-04/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t07-04/code12> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef tr fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef va fill:#fef3c7,stroke:#d97706,color:#92400e
+
+    subgraph TS["시계열 검증 (TimeSeriesSplit): 항상 과거 → 미래 방향"]
+        direction TB
+        F1["Fold 1: 1~3월(학습)"]:::tr --> V1["4월(검증)"]:::va
+        F2["Fold 2: 1~4월(학습)"]:::tr --> V2["5월(검증)"]:::va
+        F3["Fold 3: 1~5월(학습)"]:::tr --> V3["6월(검증)"]:::va
+    end"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t07-04/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l17-i1>,
+        <https://example.org/data/component/da-t07-04/l17-i2>,
+        <https://example.org/data/component/da-t07-04/l17-i3>,
+        <https://example.org/data/component/da-t07-04/l17-i4>,
+        <https://example.org/data/component/da-t07-04/l17-i5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t07-04/l17-i1> a dds:Component ;
+    dds:hasContent "**전처리 누수:** Train/Test를 나누기 **전에** 전체 데이터로 `StandardScaler`, 결측치 평균 대치, PCA, Target Encoding을 수행. *(반드시 `Train`으로만 `fit`하고 `Test`에는 `transform`만 적용!)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l17-i2> a dds:Component ;
+    dds:hasContent "**타깃 누수 (Target Leakage):** 이탈 예측 모델에 “해지 사유 코드”나 “마지막 환불 일자”처럼 이탈이 일어난 **뒤에야 생성되는 컬럼**이 피처로 들어감."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l17-i3> a dds:Component ;
+    dds:hasContent "**시간 누수 (Temporal Leakage):** 시계열 데이터에 랜덤 K-Fold를 써서 12월 데이터로 10월을 예측."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l17-i4> a dds:Component ;
+    dds:hasContent "**그룹 누수 (Group Leakage):** 동일 사용자의 여러 거래 기록이 Train과 Test 양쪽에 흩어져 모델이 사용자 특성을 암기."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l17-i5> a dds:Component ;
+    dds:hasContent "**오버샘플링(SMOTE) 누수:** CV 분할 **전에** SMOTE로 소수 클래스를 복제한 뒤 분할 → 복제된 쌍둥이 데이터가 Train과 Val 양쪽에 들어가 점수 뻥튀기."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l20-i1>,
+        <https://example.org/data/component/da-t07-04/l20-i2>,
+        <https://example.org/data/component/da-t07-04/l20-i3>,
+        <https://example.org/data/component/da-t07-04/l20-i4>,
+        <https://example.org/data/component/da-t07-04/l20-i5>,
+        <https://example.org/data/component/da-t07-04/l20-i6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t07-04/l20-i1> a dds:Component ;
+    dds:hasContent "**파라미터 (Parameter):** 모델이 데이터에서 자동으로 배우는 값 (예: 회귀 계수 $b$, 트리 분기 기준)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20-i2> a dds:Component ;
+    dds:hasContent "**하이퍼파라미터 (Hyperparameter):** 사람이 학습 전에 정해주는 설정 (예: 학습률 $\\eta$, 트리 깊이 `max_depth`, 정규화 강도 $\\lambda$, 트리 개수)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20-i3> a dds:Component ;
+    dds:hasContent "**탐색 전략:**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20-i4> a dds:Component ;
+    dds:hasContent "**Grid Search:** 격자 전수 탐색 (변수가 2~3개일 때만)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20-i5> a dds:Component ;
+    dds:hasContent "**Random Search:** 무작위 조합 탐색 (Grid보다 훨씬 효율적)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l20-i6> a dds:Component ;
+    dds:hasContent "**베이지안 최적화 (Optuna):** 이전 시도 결과를 바탕으로 다음 유망 구간을 지능적으로 탐색 *(실무 표준)*"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l24-i1>,
+        <https://example.org/data/component/da-t07-04/l24-i2>,
+        <https://example.org/data/component/da-t07-04/l24-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t07-04/l24-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 교차검증은 일반화 성능을 안정적으로 추정하는 절차이며, 데이터 누수는 “시험 문제를 미리 보고 푼 것”처럼 오프라인 점수를 가짜로 부풀린다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l24-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 검증 점수가 비정상적으로 높으면(예: AUC > 0.95) 기뻐하기 전에 **① 분할 방식(시계열/그룹), ② 전처리 `fit` 범위, ③ 피처 생성 시점**을 의심한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/l24-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 모든 전처리와 스케일링·인코딩·오버샘플링은 반드시 **교차검증 폴드 안쪽(`Pipeline`)**에서 수행해야 누수를 원천 차단할 수 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-04/p1> a dds:Component ;
+    dds:hasContent """---
+title: 04. 교차검증 · 하이퍼파라미터 · 데이터 누수 (Data Leakage)
+track: Track 7 (머신러닝 핵심)
+order: 4
+parent: "../../../docs/01-학습-로드맵.md"
+prev: "[03-트리 모델과 앙상블: 랜덤포레스트·부스팅](03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"
+next: "[05-피처 엔지니어링과 전처리](05-피처_엔지니어링과_전처리.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 머신러닝, 교차검증, KFold, 시계열분할, 데이터누수, 하이퍼파라미터]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p13> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p15> a dds:Component ;
+    dds:hasContent """> **“오프라인 검증 AUC가 `0.99` 나왔는데, 실서비스에 올리니 `0.55`로 폭망했다.”**
+> 거의 100% **데이터 누수(예측 시점에는 알 수 없는 미래·정답 정보가 학습 피처에 섞여 들어간 오류)** 때문이다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p21> a dds:Component ;
+    dds:hasContent """> [!tip] 실무 우선순위
+> 하이퍼파라미터 튜닝으로 얻는 성능 향상은 보통 `+0.5 ~ 2%` 수준이다. 그보다 **① 데이터 누수 제거 → ② 문제 정의·피처 엔지니어링 → ③ 모델 선택 → ④ 마지막에 튜닝** 순서가 훨씬 큰 효과를 낸다."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p22> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 7. 머신러닝 핵심 · **소요 시간:** 약 20분 · **이전:** [03-트리 모델과 앙상블: 랜덤포레스트·부스팅](03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) · **다음:** [05-피처 엔지니어링과 전처리](05-피처_엔지니어링과_전처리.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p6> a dds:Component ;
+    dds:hasContent """모델을 평가하고 튜닝할 때 데이터를 **3조각**으로 나눈다.
+- **Train (학습):** 모델 파라미터를 학습하는 교과서.
+- **Validation (검증):** 하이퍼파라미터·피처·모델 종류를 고르는 모의고사.
+- **Test (최종 평가):** 모든 선택이 끝난 뒤 **딱 한 번** 열어보는 진짜 수능. *(Test 점수를 보고 모델을 자꾸 고치면 Test에도 과적합된다!)*"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p8> a dds:Component ;
+    dds:hasContent "데이터를 $K$조각(보통 $K = 5$)으로 나눈 뒤, 매번 1조각을 검증용, 나머지 $K-1$조각을 학습용으로 써서 $K$번 평균을 낸다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/p9> a dds:Component ;
+    dds:hasContent """$$
+\\text{CV Score} = \\frac{1}{K}\\sum_{k=1}^{K} \\text{Score}_k
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t07-04/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/code12>,
+        <https://example.org/data/component/da-t07-04/p13>,
+        <https://example.org/data/component/da-t07-04/s10-h>,
+        <https://example.org/data/component/da-t07-04/t11> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s10-h> a dds:Component ;
+    dds:hasContent "데이터 성격에 맞는 분할 전략 4가지 (매우 중요!)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/p15>,
+        <https://example.org/data/component/da-t07-04/s14-h>,
+        <https://example.org/data/component/da-t07-04/s16> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s14-h> a dds:Component ;
+    dds:hasContent "4.2 실무 ML 프로젝트 최악의 적: 데이터 누수 (Data Leakage)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l17>,
+        <https://example.org/data/component/da-t07-04/p18>,
+        <https://example.org/data/component/da-t07-04/s16-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s16-h> a dds:Component ;
+    dds:hasContent "데이터 누수 5대 패턴 체크리스트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l20>,
+        <https://example.org/data/component/da-t07-04/p21>,
+        <https://example.org/data/component/da-t07-04/p22>,
+        <https://example.org/data/component/da-t07-04/s19-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s19-h> a dds:Component ;
+    dds:hasContent "4.3 하이퍼파라미터 튜닝: 무엇을 어떻게 찾나?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/p3>,
+        <https://example.org/data/component/da-t07-04/p4>,
+        <https://example.org/data/component/da-t07-04/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s2-h> a dds:Component ;
+    dds:hasContent "04. 교차검증 · 하이퍼파라미터 · 데이터 누수 (Data Leakage)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/l24>,
+        <https://example.org/data/component/da-t07-04/s23-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s23-h> a dds:Component ;
+    dds:hasContent "4.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/p6>,
+        <https://example.org/data/component/da-t07-04/s10>,
+        <https://example.org/data/component/da-t07-04/s5-h>,
+        <https://example.org/data/component/da-t07-04/s7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s5-h> a dds:Component ;
+    dds:hasContent "4.1 Train · Validation · Test 분할과 K-Fold 교차검증"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/s7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/p8>,
+        <https://example.org/data/component/da-t07-04/p9>,
+        <https://example.org/data/component/da-t07-04/s7-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t07-04/s7-h> a dds:Component ;
+    dds:hasContent "K-Fold 교차검증 (Cross-Validation)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t07-04/t11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r1>,
+        <https://example.org/data/component/da-t07-04/t11-r2>,
+        <https://example.org/data/component/da-t07-04/t11-r3>,
+        <https://example.org/data/component/da-t07-04/t11-r4>,
+        <https://example.org/data/component/da-t07-04/t11-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t07-04/t11-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r1-c1>,
+        <https://example.org/data/component/da-t07-04/t11-r1-c2>,
+        <https://example.org/data/component/da-t07-04/t11-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t07-04/t11-r1-c1> a dds:Component ;
+    dds:hasContent "데이터 성격"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r1-c2> a dds:Component ;
+    dds:hasContent "써야 하는 분할 전략"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r1-c3> a dds:Component ;
+    dds:hasContent "일반 랜덤 분할을 쓰면 생기는 참사"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r2-c1>,
+        <https://example.org/data/component/da-t07-04/t11-r2-c2>,
+        <https://example.org/data/component/da-t07-04/t11-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t07-04/t11-r2-c1> a dds:Component ;
+    dds:hasContent "일반 정형 회귀"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r2-c2> a dds:Component ;
+    dds:hasContent "**K-Fold**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r2-c3> a dds:Component ;
+    dds:hasContent "—"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r3-c1>,
+        <https://example.org/data/component/da-t07-04/t11-r3-c2>,
+        <https://example.org/data/component/da-t07-04/t11-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t07-04/t11-r3-c1> a dds:Component ;
+    dds:hasContent "불균형 분류 (사기 1%, 이탈 5%)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r3-c2> a dds:Component ;
+    dds:hasContent "**Stratified K-Fold** *(각 폴드 양성 비율 동일 유지)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r3-c3> a dds:Component ;
+    dds:hasContent "어떤 폴드에는 양성이 거의 안 들어가 평가가 흔들림"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r4-c1>,
+        <https://example.org/data/component/da-t07-04/t11-r4-c2>,
+        <https://example.org/data/component/da-t07-04/t11-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t07-04/t11-r4-c1> a dds:Component ;
+    dds:hasContent "한 고객/병원이 여러 행을 차지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r4-c2> a dds:Component ;
+    dds:hasContent "**Group K-Fold** *(같은 고객은 Train·Val에 동시 등장 금지)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r4-c3> a dds:Component ;
+    dds:hasContent "같은 고객의 어제 행을 외워 오늘 행을 맞추는 **누수** 발생"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t07-04/t11-r5-c1>,
+        <https://example.org/data/component/da-t07-04/t11-r5-c2>,
+        <https://example.org/data/component/da-t07-04/t11-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t07-04/t11-r5-c1> a dds:Component ;
+    dds:hasContent "**시간 순서가 있는 데이터**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r5-c2> a dds:Component ;
+    dds:hasContent "**TimeSeriesSplit (과거 학습 → 미래 검증)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t07-04/t11-r5-c3> a dds:Component ;
+    dds:hasContent "**미래 데이터로 과거를 예측**하는 치명적 시간 누수 발생"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

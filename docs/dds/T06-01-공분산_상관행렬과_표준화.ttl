@@ -1,0 +1,324 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t06-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t06-01/p1>,
+        <https://example.org/data/component/da-t06-01/s11>,
+        <https://example.org/data/component/da-t06-01/s19>,
+        <https://example.org/data/component/da-t06-01/s2>,
+        <https://example.org/data/component/da-t06-01/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t06-01/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/l20-i1>,
+        <https://example.org/data/component/da-t06-01/l20-i2>,
+        <https://example.org/data/component/da-t06-01/l20-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-01/l20-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 공분산·상관행렬은 다변량 데이터의 퍼짐과 동행 구조를 요약하며, 표준화는 서로 다른 단위(원·회·초)를 같은 눈금(평균 0, 표준편차 1)으로 맞춘다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/l20-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** **거리 기반(K-Means·KNN)**이나 **분산 기반(PCA·Ridge/Lasso)** 기법 앞에는 표준화가 들어가 있는지 가장 먼저 확인한다. *(트리 기반 모델인 랜덤포레스트·XGBoost는 스케일링에 둔감하다.)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/l20-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 단위가 제각각인 원본 숫자로 PCA를 돌리면 “가장 중요한 축”이 아니라 “숫자 단위가 제일 큰 변수”가 제1주성분으로 튀어나온다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/l7-i1>,
+        <https://example.org/data/component/da-t06-01/l7-i2>,
+        <https://example.org/data/component/da-t06-01/l7-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-01/l7-i1> a dds:Component ;
+    dds:hasContent "**대각선(자기 자신):** 각 변수의 분산 $\\text{Var}(X_i)$"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/l7-i2> a dds:Component ;
+    dds:hasContent "**대각선 밖(서로 다른 두 변수):** 공분산 $\\text{Cov}(X_i, X_j)$ *(양수면 같이 증가, 음수면 반대 방향, 0이면 무관)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/l7-i3> a dds:Component ;
+    dds:hasContent "공분산 행렬의 단위를 없애 `-1 ~ +1`로 정규화한 표가 **상관행렬(Correlation Matrix)**이다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 01. 공분산·상관행렬과 표준화 (Scaling)
+track: Track 6 (다변량 분석과 차원 축소)
+order: 1
+parent: "../../../docs/01-학습-로드맵.md"
+next: "[02-주성분 분석 (PCA)](02-주성분_분석_PCA.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 다변량분석, 공분산, 상관행렬, 표준화, 스케일링]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p12> a dds:Component ;
+    dds:hasContent """고객 데이터에 두 변수가 있다고 하자.
+- **변수 A (연 매출):** `10,000,000원 ~ 100,000,000원` *(분산이 어마어마하게 큼)*
+- **변수 B (월 방문 횟수):** `1회 ~ 30회` *(분산이 아주 작음)*"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p13> a dds:Component ;
+    dds:hasContent """표준화 없이 그대로 **PCA**나 **K-Means 군집화**를 돌리면 어떤 일이 벌어질까?
+- PCA는 “분산이 가장 큰 방향”을 찾는데, 숫자 단위가 큰 **연 매출 혼자 전체 분산의 99.99%를 독식**해 버린다.
+- K-Means는 두 점 사이 거리($\\sqrt{\\Delta A^2 + \\Delta B^2}$)를 재는데, **연 매출 차이만 거리를 지배**해 방문 횟수 정보는 사실상 버려진다."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p16> a dds:Component ;
+    dds:hasContent """$$
+z = \\frac{x - \\mu}{\\sigma}, \\qquad x_{\\text{minmax}} = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}, \\qquad x_{\\text{robust}} = \\frac{x - \\text{Median}}{\\text{IQR}}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p17> a dds:Component ;
+    dds:hasContent """> [!warning] 데이터 누수(Data Leakage) 주의
+> 예측 모델(학습/테스트 분할)에서 스케일링할 때는 반드시 **학습 데이터(Train)의 평균·표준편차만** 구해 테스트 데이터에 적용한다. 전체 데이터로 먼저 표준화하면 미래 정보가 새어 들어간다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 6. 다변량 분석과 차원 축소 · **소요 시간:** 약 15분 · **다음:** [02-주성분 분석 (PCA)](02-주성분_분석_PCA.md) · **비교표:** [10. 시계열 비교 기준 & 전처리(스케일링 · 인코딩) 비교](../../../docs/03-알고리즘-특성별-비교표.md#10-시계열-비교-기준--전처리스케일링--인코딩-비교)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p6> a dds:Component ;
+    dds:hasContent "변수가 2개 이상(예: `연봉`, `방문횟수`, `체류시간`, `구매금액`)일 때, 각 변수가 **얼마나 퍼져 있는지(분산)**와 **서로 얼마나 같이 움직이는지(공분산)**를 한 표에 모아둔 것이 **공분산 행렬(Covariance Matrix)**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p8> a dds:Component ;
+    dds:hasContent """$$
+\\text{Cov}(X, Y) = \\frac{1}{n - 1}\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y}), \\qquad \\Sigma = \\frac{1}{n - 1} X_c^{\\top} X_c
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/p9> a dds:Component ;
+    dds:hasContent "*(여기서 $X_c$는 각 열에서 평균을 뺀 중심화 데이터 행렬이다. 대각 원소가 각 변수의 분산, 비대각 원소가 변수 쌍의 공분산이다.)*"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-01/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/p12>,
+        <https://example.org/data/component/da-t06-01/p13>,
+        <https://example.org/data/component/da-t06-01/s11-h>,
+        <https://example.org/data/component/da-t06-01/s14> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-01/s11-h> a dds:Component ;
+    dds:hasContent "1.2 왜 PCA·군집화 전에 반드시 표준화(Standardization)를 해야 하는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-01/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/p16>,
+        <https://example.org/data/component/da-t06-01/p17>,
+        <https://example.org/data/component/da-t06-01/p18>,
+        <https://example.org/data/component/da-t06-01/s14-h>,
+        <https://example.org/data/component/da-t06-01/t15> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-01/s14-h> a dds:Component ;
+    dds:hasContent "대표 스케일링 2가지 비교"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-01/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/l20>,
+        <https://example.org/data/component/da-t06-01/s19-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-01/s19-h> a dds:Component ;
+    dds:hasContent "1.3 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/p3>,
+        <https://example.org/data/component/da-t06-01/p4>,
+        <https://example.org/data/component/da-t06-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-01/s2-h> a dds:Component ;
+    dds:hasContent "01. 공분산·상관행렬과 표준화 (Scaling)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/l7>,
+        <https://example.org/data/component/da-t06-01/p10>,
+        <https://example.org/data/component/da-t06-01/p6>,
+        <https://example.org/data/component/da-t06-01/p8>,
+        <https://example.org/data/component/da-t06-01/p9>,
+        <https://example.org/data/component/da-t06-01/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-01/s5-h> a dds:Component ;
+    dds:hasContent "1.1 변수가 여러 개일 때 구조를 담는 그릇: 공분산 · 상관행렬"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-01/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/t15-r1>,
+        <https://example.org/data/component/da-t06-01/t15-r2>,
+        <https://example.org/data/component/da-t06-01/t15-r3>,
+        <https://example.org/data/component/da-t06-01/t15-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-01/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/t15-r1-c1>,
+        <https://example.org/data/component/da-t06-01/t15-r1-c2>,
+        <https://example.org/data/component/da-t06-01/t15-r1-c3>,
+        <https://example.org/data/component/da-t06-01/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-01/t15-r1-c1> a dds:Component ;
+    dds:hasContent "방식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r1-c2> a dds:Component ;
+    dds:hasContent "공식"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r1-c3> a dds:Component ;
+    dds:hasContent "결과 범위"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r1-c4> a dds:Component ;
+    dds:hasContent "언제 쓰나"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/t15-r2-c1>,
+        <https://example.org/data/component/da-t06-01/t15-r2-c2>,
+        <https://example.org/data/component/da-t06-01/t15-r2-c3>,
+        <https://example.org/data/component/da-t06-01/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-01/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**Z-score 표준화 (StandardScaler)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r2-c2> a dds:Component ;
+    dds:hasContent "$z = \\frac{x - \\mu}{\\sigma}$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r2-c3> a dds:Component ;
+    dds:hasContent "평균 `0`, 표준편차 `1`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r2-c4> a dds:Component ;
+    dds:hasContent "**PCA, 회귀 정규화(Ridge/Lasso), K-Means** 기본값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/t15-r3-c1>,
+        <https://example.org/data/component/da-t06-01/t15-r3-c2>,
+        <https://example.org/data/component/da-t06-01/t15-r3-c3>,
+        <https://example.org/data/component/da-t06-01/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-01/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**Min-Max 정규화**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r3-c2> a dds:Component ;
+    dds:hasContent "$\\frac{x - \\min}{\\max - \\min}$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`0 ~ 1` 고정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r3-c4> a dds:Component ;
+    dds:hasContent "이미지 픽셀·신경망 입력 등 경계가 뚜렷할 때 *(이상치에 민감)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-01/t15-r4-c1>,
+        <https://example.org/data/component/da-t06-01/t15-r4-c2>,
+        <https://example.org/data/component/da-t06-01/t15-r4-c3>,
+        <https://example.org/data/component/da-t06-01/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-01/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**RobustScaler**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r4-c2> a dds:Component ;
+    dds:hasContent "$\\frac{x - \\text{중앙값}}{\\text{IQR}}$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r4-c3> a dds:Component ;
+    dds:hasContent "중앙값 `0`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-01/t15-r4-c4> a dds:Component ;
+    dds:hasContent "극단 이상치가 많은 매출·결제금액 데이터"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

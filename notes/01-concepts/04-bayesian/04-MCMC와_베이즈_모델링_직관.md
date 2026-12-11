@@ -21,7 +21,9 @@ tags: [학습자료, 데이터분석, 베이즈통계, MCMC, 샘플링, PyMC, �
 Beta-Binomial처럼 깔끔한 켤레 사전분포는 교과서 속 특수한 경우다.
 현실 문제(예: 10개 변수가 섞인 베이즈 회귀, 지역·지점별 계층 모델)에서는 베이즈 정리의 분모(정규화 상수) 적분을 **손으로 풀 수 없다.**
 
-$$P(\theta \mid D) = \frac{P(D \mid \theta)\,P(\theta)}{\displaystyle\int P(D \mid \theta)\,P(\theta)\, d\theta}$$
+$$
+P(\theta \mid D) = \frac{P(D \mid \theta)\,P(\theta)}{\displaystyle\int P(D \mid \theta)\,P(\theta)\, d\theta}
+$$
 
 이때 적분을 직접 푸는 대신, **사후분포의 모양을 닮은 점들을 컴퓨터로 수만 개 뽑아(샘플링해) 분포 전체를 근사**하는 방법이 **MCMC (Markov Chain Monte Carlo)**다.
 
@@ -36,7 +38,9 @@ $$P(\theta \mid D) = \frac{P(D \mid \theta)\,P(\theta)}{\displaystyle\int P(D \m
 2. **후보가 지금보다 더 높으면(사후확률 ↑):** 무조건 이동한다.
 3. **후보가 지금보다 낮으면(사후확률 ↓):** 높이 비율에 비례하는 확률로 **가끔은 내려가기도 한다** *(낮은 지대도 비율에 맞게 탐색하기 위해)*.
 
-$$\alpha_{\text{accept}} = \min\!\left(1,\; \frac{P(D \mid \theta')\,P(\theta')}{P(D \mid \theta)\,P(\theta)}\right)$$
+$$
+\alpha_{\text{accept}} = \min\!\left(1,\; \frac{P(D \mid \theta')\,P(\theta')}{P(D \mid \theta)\,P(\theta)}\right)
+$$
 
 *(핵심 마법: 분자·분모에서 계산 불가능한 적분 항 $P(D)$가 약분되어 사라진다! 그래서 적분 없이도 사후분포 비율만으로 샘플링이 가능하다.)*
 4. 이렇게 수만 걸음을 걸어 발자국을 남기면, **발자국이 빽빽하게 찍힌 모양이 곧 사후분포**가 된다!

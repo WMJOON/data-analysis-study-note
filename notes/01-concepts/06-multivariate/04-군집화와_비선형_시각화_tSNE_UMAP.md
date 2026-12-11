@@ -29,7 +29,9 @@ tags: [학습자료, 데이터분석, 다변량분석, 군집화, KMeans, tSNE, 
 - **엘보우 방법 (Elbow Method):** $K$를 늘릴수록 군집 내 오차 제곱합(Inertia/WCSS)이 줄어드는데, **감소 폭이 급격히 꺾이는 팔꿈치 지점**을 선택한다.
 - **실루엣 점수 (Silhouette Score, `-1 ~ +1`):** 자기 군집과는 얼마나 가깝고 이웃 군집과는 얼마나 떨어져 있는지 측정 (`0.5` 이상이면 꽤 뚜렷한 분리).
 
-$$\text{WCSS} = \sum_{k=1}^{K} \sum_{x \in C_k} \|x - \mu_k\|^2, \qquad s(i) = \frac{b(i) - a(i)}{\max\!\left(a(i),\; b(i)\right)}$$
+$$
+\text{WCSS} = \sum_{k=1}^{K} \sum_{x \in C_k} \|x - \mu_k\|^2, \qquad s(i) = \frac{b(i) - a(i)}{\max\!\left(a(i),\; b(i)\right)}
+$$
 
 - **$\text{WCSS}$ (K-Means 목적함수):** 각 군집 $C_k$ 안의 점 $x$와 군집 중심 $\mu_k$ 사이의 거리 제곱합을 최소화한다.
 - **$s(i)$ (실루엣 계수):** $a(i)$는 같은 군집 내 평균 거리(작을수록 좋음), $b(i)$는 가장 가까운 이웃 군집까지의 평균 거리(클수록 좋음). $s(i)$가 `+1`에 가까울수록 잘 분리된 군집이다.
@@ -71,9 +73,13 @@ xychart-beta
 ### ① UMAP의 핵심 수식 직관 (인력과 척력)
 UMAP은 고차원 임베딩 공간에서 가까운 이웃끼리의 연결 강도 $p_{ij}$를 구한 뒤, 저차원 공간의 연결 강도 $q_{ij}$가 이를 최대한 닮도록 **교차 엔트로피 손실**을 최소화한다.
 
-$$d_{\cos}(u, v) = 1 - \frac{u \cdot v}{\|u\|\,\|v\|}$$
+$$
+d_{\cos}(u, v) = 1 - \frac{u \cdot v}{\|u\|\,\|v\|}
+$$
 
-$$\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j}\left[p_{ij}\ln\!\left(\frac{p_{ij}}{q_{ij}}\right) + (1 - p_{ij})\ln\!\left(\frac{1 - p_{ij}}{1 - q_{ij}}\right)\right]$$
+$$
+\mathcal{L}_{\text{UMAP}} = \sum_{i \ne j}\left[p_{ij}\ln\!\left(\frac{p_{ij}}{q_{ij}}\right) + (1 - p_{ij})\ln\!\left(\frac{1 - p_{ij}}{1 - q_{ij}}\right)\right]
+$$
 
 - **앞 항($p_{ij} \ln \dots$, 인력):** 고차원에서 의미가 비슷한 문서들을 저차원에서도 가까이 끌어당긴다.
 - **뒤 항($(1 - p_{ij}) \ln \dots$, 척력):** 관련 없는 문서들은 서로 밀어내어 군집 경계를 또렷하게 만든다.

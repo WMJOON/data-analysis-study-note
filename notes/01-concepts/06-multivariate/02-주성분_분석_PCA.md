@@ -47,9 +47,13 @@ flowchart LR
 
 ### PCA의 핵심 수식 3줄
 
-$$\Sigma v_k = \lambda_k v_k \qquad (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p \ge 0)$$
+$$
+\Sigma v_k = \lambda_k v_k \qquad (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p \ge 0)
+$$
 
-$$\text{설명 분산 비율 (EVR)}_k = \frac{\lambda_k}{\sum_{j=1}^{p}\lambda_j}, \qquad Z = X_{\text{std}} W_k$$
+$$
+\text{설명 분산 비율 (EVR)}_k = \frac{\lambda_k}{\sum_{j=1}^{p}\lambda_j}, \qquad Z = X_{\text{std}} W_k
+$$
 
 - **$\Sigma v_k = \lambda_k v_k$ (고유값 방정식):** 공분산 행렬 $\Sigma$에 고유벡터 $v_k$를 곱하면 방향은 안 바뀌고 크기만 $\lambda_k$(분산)배 늘어난다. 이 $v_k$가 분산이 최대가 되는 $k$번째 주성분 축이다.
 - **설명 분산 비율:** 전체 분산 합($\sum \lambda_j$) 중 $k$번째 축이 차지하는 비중.

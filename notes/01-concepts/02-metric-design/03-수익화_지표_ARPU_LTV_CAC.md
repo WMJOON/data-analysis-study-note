@@ -28,9 +28,13 @@ tags: [학습자료, 데이터분석, 수익화, ARPU, LTV, CAC, 단위경제성
 | **LTV** | 고객 1명이 이탈 전까지 주는 누적 **공헌이익** | `월 ARPU × 매출총이익률(GM%) ÷ 월 이탈률(Churn)` | 매출이 아니라 **이익(마진)** 기준으로 계산해야 정확 |
 | **Payback Period** | CAC를 회수하는 데 걸리는 개월 수 | `CAC ÷ (월 ARPU × GM%)` | 현금 흐름 안정성 지표 (보통 SaaS 12개월 이내 목표) |
 
-$$\text{ARPU} = \text{ARPPU} \times \text{유료 전환율}, \qquad \text{CAC} = \frac{\text{마케팅비} + \text{영업비}}{\text{신규 유료 고객 수}}$$
+$$
+\text{ARPU} = \text{ARPPU} \times \text{유료 전환율}, \qquad \text{CAC} = \frac{\text{마케팅비} + \text{영업비}}{\text{신규 유료 고객 수}}
+$$
 
-$$\text{LTV} = \frac{\text{월 ARPU} \times \text{매출총이익률(GM)}}{\text{월 이탈률(Churn)}}, \qquad \text{Payback Period} = \frac{\text{CAC}}{\text{월 ARPU} \times \text{매출총이익률(GM)}}$$
+$$
+\text{LTV} = \frac{\text{월 ARPU} \times \text{매출총이익률(GM)}}{\text{월 이탈률(Churn)}}, \qquad \text{Payback Period} = \frac{\text{CAC}}{\text{월 ARPU} \times \text{매출총이익률(GM)}}
+$$
 
 *(왜 이탈률 $c$로 나누는가? 매달 $1-c$ 비율만 살아남으면 기대 수명은 무한 등비급수 $\sum_{t=0}^{\infty}(1-c)^t = \frac{1}{c}$개월이 되기 때문이다.)*
 

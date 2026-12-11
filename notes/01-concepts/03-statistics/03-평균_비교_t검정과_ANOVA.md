@@ -21,7 +21,9 @@ tags: [학습자료, 데이터분석, 기초통계, t검정, Welch, ANOVA, 비�
 
 두 그룹의 **연속형 지표 평균**(객단가, 체류시간, 결제금액 등)을 비교할 때 쓰는 대표 검정이 **t-검정(t-test)**이다.
 
-$$t_{\text{Welch}} = \frac{\bar{X}_B - \bar{X}_A}{\sqrt{\dfrac{s_A^2}{n_A} + \dfrac{s_B^2}{n_B}}}, \qquad t_{\text{Paired}} = \frac{\bar{d}}{s_d / \sqrt{n}}$$
+$$
+t_{\text{Welch}} = \frac{\bar{X}_B - \bar{X}_A}{\sqrt{\dfrac{s_A^2}{n_A} + \dfrac{s_B^2}{n_B}}}, \qquad t_{\text{Paired}} = \frac{\bar{d}}{s_d / \sqrt{n}}
+$$
 
 - **분자($\bar{X}_B - \bar{X}_A$, 신호):** 두 그룹 평균이 얼마나 벌어졌는가?
 - **분모($\sqrt{s_A^2/n_A + s_B^2/n_B}$, 노이즈):** 각 그룹 내부 분산($s^2$)을 표본 크기($n$)로 나눈 평균 차이의 표준오차.
@@ -61,7 +63,9 @@ flowchart TB
 
 이때 한 번에 “4개 그룹 중 적어도 하나는 평균이 다른가?”를 검사하는 것이 **ANOVA(Analysis of Variance)**다.
 
-$$F = \frac{MSB}{MSW} = \frac{\dfrac{1}{k-1}\sum_{j=1}^{k} n_j (\bar{X}_j - \bar{X})^2}{\dfrac{1}{N-k}\sum_{j=1}^{k}\sum_{i=1}^{n_j} (X_{ij} - \bar{X}_j)^2}$$
+$$
+F = \frac{MSB}{MSW} = \frac{\dfrac{1}{k-1}\sum_{j=1}^{k} n_j (\bar{X}_j - \bar{X})^2}{\dfrac{1}{N-k}\sum_{j=1}^{k}\sum_{i=1}^{n_j} (X_{ij} - \bar{X}_j)^2}
+$$
 
 - **$MSB$ (그룹 간 평균제곱):** 각 그룹 평균($\bar{X}_j$)이 전체 평균($\bar{X}$)에서 떨어진 정도 *(자유도 $k-1$, $k$는 그룹 수)*.
 - **$MSW$ (그룹 내 평균제곱):** 개별 관측치($X_{ij}$)가 자기 그룹 평균($\bar{X}_j$)에서 떨어진 정도 *(자유도 $N-k$, $N$은 전체 표본 수)*.

@@ -62,7 +62,9 @@ flowchart LR
 
 ### 관측 확률 vs 개입 확률 (`do`-연산자)과 백도어 조정 공식
 
-$$P(Y \mid do(X = x)) = \sum_{z} P(Y \mid X = x,\; Z = z)\,P(Z = z)$$
+$$
+P(Y \mid do(X = x)) = \sum_{z} P(Y \mid X = x,\; Z = z)\,P(Z = z)
+$$
 
 - **$P(Y \mid X = x)$ (단순 관측):** 우연히 $X=x$인 사람들을 모아 본 결과 (교란변수 $Z$가 섞여 있음).
 - **$P(Y \mid do(X = x))$ (인과 개입):** 강제로 $X$를 $x$로 설정했을 때의 결과.

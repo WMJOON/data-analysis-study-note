@@ -36,16 +36,22 @@ tags: [학습자료, 데이터분석, 베이즈통계, 켤레사전분포, 베�
   - $\beta$: 미리 관찰해 둔 **가상의 실패(미클릭) 횟수**
   - **$\alpha + \beta$가 클수록:** 사전 믿음이 강하고 분포가 뾰족(좁음)하다.
 
-$$f(\theta;\; \alpha, \beta) \propto \theta^{\alpha - 1}(1 - \theta)^{\beta - 1} \quad (0 \le \theta \le 1)$$
+$$
+f(\theta;\; \alpha, \beta) \propto \theta^{\alpha - 1}(1 - \theta)^{\beta - 1} \quad (0 \le \theta \le 1)
+$$
 
-$$\mathbb{E}[\theta] = \frac{\alpha}{\alpha + \beta}, \qquad \text{Var}(\theta) = \frac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)}$$
+$$
+\mathbb{E}[\theta] = \frac{\alpha}{\alpha + \beta}, \qquad \text{Var}(\theta) = \frac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)}
+$$
 
 *(분모에 $(\alpha + \beta)^2$가 있으므로, 데이터가 쌓여 $\alpha + \beta$가 커질수록 분산이 빠르게 줄어들며 분포가 뾰족해진다.)*
 
 ### 켤레(Conjugate) 업데이트 공식 — 덧셈 한 줄!
 사전분포가 $\text{Beta}(\alpha, \beta)$일 때, 실제 데이터에서 **$s$번 성공, $f$번 실패**를 관측하면 사후분포는 **그대로 베타 분포**가 된다:
 
-$$\text{Prior: } \text{Beta}(\alpha, \beta) \quad + \quad \text{Data: } (s\text{ 성공}, f\text{ 실패}) \quad \Longrightarrow \quad \text{Posterior: } \mathbf{\text{Beta}(\alpha + s,\; \beta + f)}$$
+$$
+\text{Prior: } \text{Beta}(\alpha, \beta) \quad + \quad \text{Data: } (s\text{ 성공}, f\text{ 실패}) \quad \Longrightarrow \quad \text{Posterior: } \mathbf{\text{Beta}(\alpha + s,\; \beta + f)}
+$$
 
 적분 없이 **성공은 $\alpha$에 더하고, 실패는 $\beta$에 더하기만 하면 끝**이다! 이것이 **켤레 사전분포(Conjugate Prior)**의 편리함이다.
 

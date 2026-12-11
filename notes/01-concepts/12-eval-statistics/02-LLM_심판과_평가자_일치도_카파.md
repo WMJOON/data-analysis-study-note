@@ -30,12 +30,16 @@ LLM-as-a-Judge에게 채점을 맡겼더니 아무 고민 없이 **100개 전부
 
 ## 2.2 코헨의 카파 (Cohen's Kappa, $\kappa$) 수식과 손계산
 
-$$\kappa = \frac{p_o - p_e}{1 - p_e}$$
+$$
+\kappa = \frac{p_o - p_e}{1 - p_e}
+$$
 
 - **$p_o$ (관측 일치율):** 사람과 LLM이 실제로 같은 판정을 내린 비율.
 - **$p_e$ (우연 기대 일치율):** 두 평가자가 서로 무관하게 각자의 Pass/Fail 비율대로 찍었을 때 우연히 겹칠 확률.
 
-$$p_e = P(\text{사람 Pass})\cdot P(\text{LLM Pass}) + P(\text{사람 Fail})\cdot P(\text{LLM Fail})$$
+$$
+p_e = P(\text{사람 Pass})\cdot P(\text{LLM Pass}) + P(\text{사람 Fail})\cdot P(\text{LLM Fail})
+$$
 
 ### [대조 보기] 깡통 심판 vs 진짜 심판 (사람 기준 Pass 90%, Fail 10%)
 
@@ -58,7 +62,9 @@ $$p_e = P(\text{사람 Pass})\cdot P(\text{LLM Pass}) + P(\text{사람 Fail})\cd
 코헨의 카파는 **평가자 2명 × 명목 범주**가 기본이다.
 평가자가 3명 이상이거나, 1~5점 리커트 척도(4점 vs 5점은 1점 vs 5점보다 덜 틀림)이거나, 일부 문항에 결측이 있을 때는 **크리펜도르프의 알파(Krippendorff's $\alpha$)**를 쓴다.
 
-$$\alpha = 1 - \frac{D_o}{D_e}$$
+$$
+\alpha = 1 - \frac{D_o}{D_e}
+$$
 
 - **$D_o$:** 평가자들 사이의 실제 불일치 정도 (점수 차이 제곱 등 척도에 맞는 거리 함수 적용)
 - **$D_e$:** 우연히 기대되는 불일치 정도 *(실무 권장 기준: $\alpha \ge 0.67$ 잠정 허용, $\alpha \ge 0.80$ 신뢰 가능)*

@@ -35,11 +35,15 @@ XGBoost·LightGBM은 예측 성능은 뛰어나지만 내부가 수백 그루의
 
 어떤 고객 1명의 예측값 $f(x)$는 **전체 평균 예측값(기준선, $\phi_0$)**에 **각 피처의 기여도($\phi_j$)**를 정확히 더한 합으로 분해된다:
 
-$$f(x) = \phi_0 + \sum_{j=1}^{p} \phi_j$$
+$$
+f(x) = \phi_0 + \sum_{j=1}^{p} \phi_j
+$$
 
 각 피처 $j$의 기여도 $\phi_j$(섀플리 값)는 **가능한 모든 피처 부분집합 $S$에 피처 $j$를 새로 넣었을 때 예측이 얼마나 변하는지**를 가중 평균한 값이다:
 
-$$\phi_j = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|!\,(|F| - |S| - 1)!}{|F|!}\left[f(S \cup \{j\}) - f(S)\right]$$
+$$
+\phi_j = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|!\,(|F| - |S| - 1)!}{|F|!}\left[f(S \cup \{j\}) - f(S)\right]
+$$
 
 ### 개별 고객 1명의 SHAP 분해 예시 (이탈 확률 예측)
 - 전체 고객 평균 이탈률(기준선 $\phi_0$): **20%**

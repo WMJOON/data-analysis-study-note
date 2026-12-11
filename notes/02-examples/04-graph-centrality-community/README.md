@@ -1,7 +1,7 @@
 ---
 title: 04. 그래프 중심성 4종과 Louvain 커뮤니티 탐지 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 그래프분석, 중심성, PageRank, Louvain, 커뮤니티탐지]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, 그래프분석, 중심성, PageRank, Louv
 
 # 04. 그래프 중심성 4종과 Louvain 커뮤니티 탐지 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`04_graph_centrality_and_community.py`](04_graph_centrality_and_community.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`04_graph_centrality_and_community.py`](04_graph_centrality_and_community.py)
 >
-> **대응 노트:** [그래프 기초와 중심성 지표](../01-concepts/08-graph-analysis/01-그래프_기초와_중심성_지표.md) · [커뮤니티 탐지와 경로 분석](../01-concepts/08-graph-analysis/02-커뮤니티_탐지와_경로_분석.md)
+> **대응 노트:** [그래프 기초와 중심성 지표](../../01-concepts/08-graph-analysis/01-그래프_기초와_중심성_지표.md) · [커뮤니티 탐지와 경로 분석](../../01-concepts/08-graph-analysis/02-커뮤니티_탐지와_경로_분석.md)
 
 ---
 
@@ -73,5 +73,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/04_graph_centrality_and_community.py
+python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
 ```

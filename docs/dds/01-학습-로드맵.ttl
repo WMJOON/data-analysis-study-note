@@ -18,7 +18,7 @@ doc:da-doc-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-doc-01/l30-i1> a dds:Component ;
-    dds:hasContent "[02-examples/README.md](../notes/02-examples/README.md) — 카이제곱·베이즈·톰슨 샘플링, PCA·K-Means, ML Pipeline, NetworkX 중심성·Louvain, **TTL→ML 하이브리드 파이프라인**, **McNemar·Bootstrap·Cohen's Kappa** 실행 스크립트"@ko ;
+    dds:hasContent "[02-examples/README.md](../notes/02-examples/README.md) — 카이제곱·베이즈·톰슨 샘플링, PCA·K-Means, ML Pipeline, NetworkX 중심성·Louvain, **TTL→ML 하이브리드 파이프라인**, **McNemar·Bootstrap·Cohen's Kappa**, **파라미터 변화 체감 예제** (각 폴더에 결과 해설·차트 `README.md` + `.py` 코드 수록)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -205,7 +205,7 @@ tags: [학습자료, 데이터분석, 로드맵, 지표, 기초통계, 베이즈
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s29-h> a dds:Component ;
-    dds:hasContent "Python 미니 실습 모음 (`notes/02-examples/`) — *완료 (6종)*"@ko ;
+    dds:hasContent "실습 예제 모음 (`notes/02-examples/`) — *완료 (7종 · 폴더별 해설 MD + Python 코드)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 

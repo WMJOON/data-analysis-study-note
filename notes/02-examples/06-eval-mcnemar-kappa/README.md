@@ -1,7 +1,7 @@
 ---
 title: 06. LLM·에이전트 평가 통계 (McNemar · Paired Bootstrap · Cohen's Kappa) 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, LLM평가, McNemar, PairedBootstrap, CohensKappa]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, LLM평가, McNemar, PairedBootstrap, Cohen
 
 # 06. LLM·에이전트 평가 통계 (McNemar · Paired Bootstrap · Cohen's Kappa) 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`06_eval_mcnemar_and_kappa.py`](06_eval_mcnemar_and_kappa.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`06_eval_mcnemar_and_kappa.py`](06_eval_mcnemar_and_kappa.py)
 >
-> **대응 노트:** [모델 비교와 맥니마 검정·부트스트랩](../01-concepts/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [LLM 심판과 평가자 일치도 카파](../01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md) · **관련 사례:** [사례 03 — RAG 평가](../03-cases/03-rag-eval/README.md)
+> **대응 노트:** [모델 비교와 맥니마 검정·부트스트랩](../../01-concepts/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [LLM 심판과 평가자 일치도 카파](../../01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md) · **관련 사례:** [사례 03 — RAG 평가](../../03-cases/03-rag-eval/README.md)
 
 ---
 
@@ -71,5 +71,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/06_eval_mcnemar_and_kappa.py
+python3 notes/02-examples/06-eval-mcnemar-kappa/06_eval_mcnemar_and_kappa.py
 ```

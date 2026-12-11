@@ -1,7 +1,7 @@
 ---
 title: 05. 온톨로지(전이추론·OWA) → ML 확률 예측 → 정책 가드레일 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 온톨로지, 전이추론, OWA, 하이브리드ML, 정책가드레일]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, 온톨로지, 전이추론, OWA, 하이브
 
 # 05. 온톨로지(전이추론·OWA) → ML 확률 예측 → 정책 가드레일 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`05_ttl_to_ml_pipeline.py`](05_ttl_to_ml_pipeline.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`05_ttl_to_ml_pipeline.py`](05_ttl_to_ml_pipeline.py)
 >
-> **대응 노트:** [온톨로지 × ML 하이브리드 파이프라인](../01-concepts/11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md) · **관련 사례:** [사례 02 — 온톨로지+트리 리스크 심사](../03-cases/02-ontology-risk-ml/README.md)
+> **대응 노트:** [온톨로지 × ML 하이브리드 파이프라인](../../01-concepts/11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md) · **관련 사례:** [사례 02 — 온톨로지+트리 리스크 심사](../../03-cases/02-ontology-risk-ml/README.md)
 
 ---
 
@@ -51,5 +51,5 @@ flowchart LR
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/05_ttl_to_ml_pipeline.py
+python3 notes/02-examples/05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py
 ```

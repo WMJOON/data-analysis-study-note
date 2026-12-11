@@ -15,21 +15,21 @@ doc:da-examples-readme a dds:Document ;
 <https://example.org/data/component/da-examples-readme/code4> a dds:Component ;
     dds:codeLanguage "bash" ;
     dds:hasContent """# 표준 라이브러리만 쓰는 1, 5, 6, 7번은 패키지 설치 없이 바로 실행 가능
-python3 notes/02-examples/01_chi_square_and_bayesian.py
-python3 notes/02-examples/05_ttl_to_ml_pipeline.py
-python3 notes/02-examples/06_eval_mcnemar_and_kappa.py
-python3 notes/02-examples/07_parameter_effects_demo.py
+python3 notes/02-examples/01-chi-square-bayesian/01_chi_square_and_bayesian.py
+python3 notes/02-examples/05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py
+python3 notes/02-examples/06-eval-mcnemar-kappa/06_eval_mcnemar_and_kappa.py
+python3 notes/02-examples/07-parameter-effects/07_parameter_effects_demo.py
 
 # 나머지 실습에 필요한 패키지 설치 (가상환경 권장)
 pip install numpy scikit-learn networkx shap
-python3 notes/02-examples/02_pca_and_clustering.py
-python3 notes/02-examples/03_ml_pipeline_and_shap.py
-python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
+python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
+python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
+python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-examples-readme/p1> a dds:Component ;
-    dds:hasContent "노트에서 다룬 수식과 개념을 **작은 가상 데이터로 실행한 결과·비교표·차트**로 바로 읽고, 원하면 Python 스크립트로 숫자를 바꿔 직접 돌려볼 수 있는 미니 실습 모음입니다."@ko ;
+    dds:hasContent "노트에서 다룬 수식과 개념을 **작은 가상 데이터로 실행한 결과·비교표·차트(`README.md`)**와 **실행 스크립트(`.py`)**를 예제별 폴더로 묶어 둔 미니 실습 모음입니다. 폴더에 들어가면 결과 해설과 차트를 바로 읽을 수 있습니다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -65,7 +65,7 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r1-c1> a dds:Component ;
-    dds:hasContent "예제 문서 (바로 읽기)"@ko ;
+    dds:hasContent "예제 폴더 (바로 읽기)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
@@ -93,12 +93,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r2-c1> a dds:Component ;
-    dds:hasContent "[01. 카이제곱·베이즈 A/B·톰슨 샘플링](01-카이제곱과_베이즈_AB_예제.md)"@ko ;
+    dds:hasContent "[01. 카이제곱·베이즈 A/B·톰슨 샘플링](01-chi-square-bayesian/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r2-c2> a dds:Component ;
-    dds:hasContent "[`01_chi_square_and_bayesian.py`](01_chi_square_and_bayesian.py)"@ko ;
+    dds:hasContent "[`01_chi_square_and_bayesian.py`](01-chi-square-bayesian/01_chi_square_and_bayesian.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -121,12 +121,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r3-c1> a dds:Component ;
-    dds:hasContent "[02. PCA 분산 왜곡과 K-Means 실루엣](02-PCA와_군집화_예제.md)"@ko ;
+    dds:hasContent "[02. PCA 분산 왜곡과 K-Means 실루엣](02-pca-clustering/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r3-c2> a dds:Component ;
-    dds:hasContent "[`02_pca_and_clustering.py`](02_pca_and_clustering.py)"@ko ;
+    dds:hasContent "[`02_pca_and_clustering.py`](02-pca-clustering/02_pca_and_clustering.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -149,12 +149,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r4-c1> a dds:Component ;
-    dds:hasContent "[03. ML 파이프라인과 변수 중요도](03-ML_파이프라인과_변수중요도_예제.md)"@ko ;
+    dds:hasContent "[03. ML 파이프라인과 변수 중요도](03-ml-pipeline-shap/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r4-c2> a dds:Component ;
-    dds:hasContent "[`03_ml_pipeline_and_shap.py`](03_ml_pipeline_and_shap.py)"@ko ;
+    dds:hasContent "[`03_ml_pipeline_and_shap.py`](03-ml-pipeline-shap/03_ml_pipeline_and_shap.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -177,12 +177,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r5-c1> a dds:Component ;
-    dds:hasContent "[04. 그래프 중심성과 커뮤니티 탐지](04-그래프_중심성과_커뮤니티_예제.md)"@ko ;
+    dds:hasContent "[04. 그래프 중심성과 커뮤니티 탐지](04-graph-centrality-community/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r5-c2> a dds:Component ;
-    dds:hasContent "[`04_graph_centrality_and_community.py`](04_graph_centrality_and_community.py)"@ko ;
+    dds:hasContent "[`04_graph_centrality_and_community.py`](04-graph-centrality-community/04_graph_centrality_and_community.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -205,12 +205,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r6-c1> a dds:Component ;
-    dds:hasContent "[05. 온톨로지→ML 하이브리드 파이프라인](05-온톨로지_ML_하이브리드_예제.md)"@ko ;
+    dds:hasContent "[05. 온톨로지→ML 하이브리드 파이프라인](05-ttl-to-ml-pipeline/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r6-c2> a dds:Component ;
-    dds:hasContent "[`05_ttl_to_ml_pipeline.py`](05_ttl_to_ml_pipeline.py)"@ko ;
+    dds:hasContent "[`05_ttl_to_ml_pipeline.py`](05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -233,12 +233,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r7-c1> a dds:Component ;
-    dds:hasContent "[06. 평가 통계 (McNemar·Bootstrap·Kappa)](06-평가통계_맥니마와_카파_예제.md)"@ko ;
+    dds:hasContent "[06. 평가 통계 (McNemar·Bootstrap·Kappa)](06-eval-mcnemar-kappa/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r7-c2> a dds:Component ;
-    dds:hasContent "[`06_eval_mcnemar_and_kappa.py`](06_eval_mcnemar_and_kappa.py)"@ko ;
+    dds:hasContent "[`06_eval_mcnemar_and_kappa.py`](06-eval-mcnemar-kappa/06_eval_mcnemar_and_kappa.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -261,12 +261,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c1> a dds:Component ;
-    dds:hasContent "[07. 파라미터 변화 체감 예제](07-파라미터_변화_체감_예제.md)"@ko ;
+    dds:hasContent "[07. 파라미터 변화 체감 예제](07-parameter-effects/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c2> a dds:Component ;
-    dds:hasContent "[`07_parameter_effects_demo.py`](07_parameter_effects_demo.py)"@ko ;
+    dds:hasContent "[`07_parameter_effects_demo.py`](07-parameter-effects/07_parameter_effects_demo.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

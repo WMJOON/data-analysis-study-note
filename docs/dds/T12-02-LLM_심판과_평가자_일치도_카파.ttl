@@ -196,7 +196,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t12-02/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **이전:** [01-모델 비교와 맥니마 검정 · 부트스트랩](01-모델_비교와_맥니마_검정_부트스트랩.md) · **실습 코드:** [06_eval_mcnemar_and_kappa.py](../../02-examples/06_eval_mcnemar_and_kappa.py) · **비교표:** [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
+    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **이전:** [01-모델 비교와 맥니마 검정 · 부트스트랩](01-모델_비교와_맥니마_검정_부트스트랩.md) · **실습 예제:** [06-평가통계 예제](../../02-examples/06-eval-mcnemar-kappa/README.md) · **비교표:** [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

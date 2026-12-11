@@ -1,7 +1,7 @@
 ---
 title: 07. 파라미터 변화 체감 예제 (Ridge · 베이즈 · PageRank · 트리 깊이)
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 파라미터, 하이퍼파라미터, Ridge, 베이즈, PageRank, 과적합]
@@ -9,7 +9,7 @@ tags: [학습자료, 데이터분석, 파라미터, 하이퍼파라미터, Ridge
 
 # 07. 파라미터 변화 체감 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · [04-알고리즘-파라미터-가이드.md](../../docs/04-알고리즘-파라미터-가이드.md) · **실행 스크립트:** [`07_parameter_effects_demo.py`](07_parameter_effects_demo.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · [04-알고리즘-파라미터-가이드.md](../../../docs/04-알고리즘-파라미터-가이드.md) · **실행 스크립트:** [`07_parameter_effects_demo.py`](07_parameter_effects_demo.py)
 >
 > 파라미터를 올리고 내릴 때 **모델의 추정값·오차·과적합이 실제로 어떻게 움직이는지** 4가지 실험 결과와 차트로 바로 확인합니다.
 
@@ -100,5 +100,5 @@ xychart-beta
 
 ### 직접 숫자를 바꿔 돌려보기
 ```bash
-python3 notes/02-examples/07_parameter_effects_demo.py
+python3 notes/02-examples/07-parameter-effects/07_parameter_effects_demo.py
 ```

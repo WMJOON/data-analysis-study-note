@@ -1,7 +1,7 @@
 ---
 title: 03. 누수 없는 ML 파이프라인 · PR-AUC · Permutation Importance 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 머신러닝, Pipeline, PR-AUC, PermutationImportance, 불균형데이터]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, 머신러닝, Pipeline, PR-AUC, Permutatio
 
 # 03. 누수 없는 ML 파이프라인 · PR-AUC · Permutation Importance 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`03_ml_pipeline_and_shap.py`](03_ml_pipeline_and_shap.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`03_ml_pipeline_and_shap.py`](03_ml_pipeline_and_shap.py)
 >
-> **대응 노트:** [로지스틱 회귀와 분류 평가지표](../01-concepts/07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md) · [교차검증과 데이터 누수](../01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP과 실전 ML 워크플로우](../01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)
+> **대응 노트:** [로지스틱 회귀와 분류 평가지표](../../01-concepts/07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md) · [교차검증과 데이터 누수](../../01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP과 실전 ML 워크플로우](../../01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)
 
 ---
 
@@ -66,5 +66,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/03_ml_pipeline_and_shap.py
+python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
 ```

@@ -1,7 +1,7 @@
 ---
 title: 01. 카이제곱 검정 · 베이즈 A/B · 톰슨 샘플링 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 카이제곱, SRM, 베이즈, Beta-Binomial, 톰슨샘플링]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, 카이제곱, SRM, 베이즈, Beta-Binomia
 
 # 01. 카이제곱 검정 · 베이즈 A/B · 톰슨 샘플링 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`01_chi_square_and_bayesian.py`](01_chi_square_and_bayesian.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`01_chi_square_and_bayesian.py`](01_chi_square_and_bayesian.py)
 >
-> **대응 노트:** [카이제곱 검정](../01-concepts/03-statistics/04-범주와_비율_비교_카이제곱_검정.md) · [신용구간과 베이즈 A/B](../01-concepts/04-bayesian/03-신용구간과_베이즈_AB테스트.md) · [확률 보정·업리프트·밴딧](../01-concepts/10-advanced/03-확률보정_업리프트_밴딧.md)
+> **대응 노트:** [카이제곱 검정](../../01-concepts/03-statistics/04-범주와_비율_비교_카이제곱_검정.md) · [신용구간과 베이즈 A/B](../../01-concepts/04-bayesian/03-신용구간과_베이즈_AB테스트.md) · [확률 보정·업리프트·밴딧](../../01-concepts/10-advanced/03-확률보정_업리프트_밴딧.md)
 
 ---
 
@@ -79,5 +79,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/01_chi_square_and_bayesian.py
+python3 notes/02-examples/01-chi-square-bayesian/01_chi_square_and_bayesian.py
 ```

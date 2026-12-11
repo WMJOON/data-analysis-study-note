@@ -164,7 +164,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t12-01/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **다음:** [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md) · **실습 코드:** [06_eval_mcnemar_and_kappa.py](../../02-examples/06_eval_mcnemar_and_kappa.py) · **연결 사례:** [사례 03. RAG · 에이전트 Eval 검증 사례](../../03-cases/03-rag-eval/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **다음:** [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md) · **실습 예제:** [06-평가통계 예제](../../02-examples/06-eval-mcnemar-kappa/README.md) · **연결 사례:** [사례 03. RAG · 에이전트 Eval 검증 사례](../../03-cases/03-rag-eval/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

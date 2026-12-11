@@ -1,7 +1,7 @@
 ---
 title: 02. 표준화 전/후 PCA 분산 왜곡과 K-Means 실루엣 예제
 category: 실행 결과 해설 예제
-parent: "README.md"
+parent: "../README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, PCA, 표준화, K-Means, 실루엣점수]
@@ -9,9 +9,9 @@ tags: [학습자료, 데이터분석, PCA, 표준화, K-Means, 실루엣점수]
 
 # 02. 표준화 전/후 PCA 분산 왜곡과 K-Means 실루엣 예제
 
-> **상위 목차:** [02-examples/README.md](README.md) · **실행 스크립트:** [`02_pca_and_clustering.py`](02_pca_and_clustering.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`02_pca_and_clustering.py`](02_pca_and_clustering.py)
 >
-> **대응 노트:** [공분산·표준화](../01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md) · [PCA 주성분 분석](../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [군집화와 비선형 시각화](../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)
+> **대응 노트:** [공분산·표준화](../../01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md) · [PCA 주성분 분석](../../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [군집화와 비선형 시각화](../../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)
 
 ---
 
@@ -73,5 +73,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/02_pca_and_clustering.py
+python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 ```

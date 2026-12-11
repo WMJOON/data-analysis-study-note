@@ -8,12 +8,16 @@
 | [02_pca_and_clustering.py](02_pca_and_clustering.py) | 표준화 전/후 PCA 분산 왜곡 대조, 스크리 플롯, K-Means 실루엣 | Track 6-01, 02, 04 | `numpy`, `scikit-learn` |
 | [03_ml_pipeline_and_shap.py](03_ml_pipeline_and_shap.py) | 누수 없는 `Pipeline`, Stratified K-Fold, PR-AUC, Permutation Importance (+SHAP) | Track 7-02, 04, 05, 06 | `numpy`, `scikit-learn` *(선택: `shap`)* |
 | [04_graph_centrality_and_community.py](04_graph_centrality_and_community.py) | 허브(H1) vs 브리지(M) 중심성 4종 비교, Louvain 커뮤니티 탐지 | Track 8-01, 02 | `networkx` |
+| [05_ttl_to_ml_pipeline.py](05_ttl_to_ml_pipeline.py) | 온톨로지 전이 추론·OWA(`None`) 피처화 → 확률 예측 → 정책 가드레일 | Track 11-03 | **표준 라이브러리만** |
+| [06_eval_mcnemar_and_kappa.py](06_eval_mcnemar_and_kappa.py) | McNemar 검정, Paired Bootstrap 95% CI, Cohen's Kappa | Track 12-01, 02 | **표준 라이브러리만** |
 
 ## 실행 예시
 
 ```bash
-# 표준 라이브러리만 쓰는 1번은 바로 실행 가능
+# 표준 라이브러리만 쓰는 1, 5, 6번은 바로 실행 가능
 python3 notes/00-examples/01_chi_square_and_bayesian.py
+python3 notes/00-examples/05_ttl_to_ml_pipeline.py
+python3 notes/00-examples/06_eval_mcnemar_and_kappa.py
 
 # 나머지 실습에 필요한 패키지 설치 (가상환경 권장)
 pip install numpy scikit-learn networkx shap

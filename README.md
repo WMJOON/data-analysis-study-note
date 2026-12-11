@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.1` · **구성:** `Track 1 ~ Track 10` (37편) + Python 미니 실습 4종 · **공개 범위:** 공개 (`Public`) · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.2` · **구성:** `Track 1 ~ Track 12` (42편) + Python 미니 실습 6종 · **공개 범위:** 공개 (`Public`) · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 
 **“온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자”**는 취지로 정리하는 학습 필기노트입니다.
 
@@ -57,7 +57,16 @@
   2. [02-시계열 예측과 이상 탐지](notes/10-advanced/02-시계열_예측과_이상_탐지.md)
   3. [03-확률 보정 · 업리프트 모델링 · 밴딧](notes/10-advanced/03-확률보정_업리프트_밴딧.md)
   4. [04-생존 분석: 카플란-마이어와 콕스 회귀](notes/10-advanced/04-생존_분석_카플란마이어_콕스회귀.md)
-- **Python 미니 실습 모음 (`notes/00-examples/`)** *(4종)*
+- **Track 11. 지식그래프 ML (`notes/11-kg-ml/`)** *(3편)*
+  1. [01-지식그래프 임베딩 (KGE): TransE · RotatE](notes/11-kg-ml/01-지식그래프_임베딩_TransE_RotatE.md)
+  2. [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](notes/11-kg-ml/02-그래프_신경망_GNN_직관.md)
+  3. [03-온톨로지 × ML 하이브리드 엔드투엔드 파이프라인](notes/11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md)
+- **Track 12. LLM · 에이전트 평가(Evals)의 통계학 (`notes/12-eval-statistics/`)** *(2편)*
+  1. [01-모델 비교와 맥니마 검정 · 부트스트랩](notes/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)
+  2. [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](notes/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md)
+- **Python 미니 실습 모음 (`notes/00-examples/`)** *(6종)*
   - [실습 안내 및 실행법 (README)](notes/00-examples/README.md)
 
-> **릴리스 이력:** `v0.1` (2026-12-11) — Track 1~10 전 트랙(37편), 수식(`$$...$$`) 73개, Mermaid 차트 45개, 분석기법 용어 사전, Python 미니 실습 4종 초판 공개.
+> **릴리스 이력:**
+> - `v0.2` (2026-12-11) — Track 11(지식그래프 ML: KGE·GNN·TTL→ML), Track 12(LLM·에이전트 평가 통계: McNemar·Bootstrap·Kappa) 5편 및 Python 실습 2종(`05`, `06`) 추가.
+> - `v0.1` (2026-12-11) — Track 1~10 전 트랙(37편), 수식(`$$...$$`) 73개, Mermaid 차트 45개, 분석기법 용어 사전, Python 미니 실습 4종 초판 공개.

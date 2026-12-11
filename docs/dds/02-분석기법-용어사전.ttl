@@ -751,6 +751,7 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
 
 <https://example.org/data/component/da-doc-02/t18> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-doc-02/t18-r1>,
+        <https://example.org/data/component/da-doc-02/t18-r10>,
         <https://example.org/data/component/da-doc-02/t18-r2>,
         <https://example.org/data/component/da-doc-02/t18-r3>,
         <https://example.org/data/component/da-doc-02/t18-r4>,
@@ -793,6 +794,40 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
 
 <https://example.org/data/component/da-doc-02/t18-r1-c5> a dds:Component ;
     dds:hasContent "관련 노트"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t18-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-02/t18-r10-c1>,
+        <https://example.org/data/component/da-doc-02/t18-r10-c2>,
+        <https://example.org/data/component/da-doc-02/t18-r10-c3>,
+        <https://example.org/data/component/da-doc-02/t18-r10-c4>,
+        <https://example.org/data/component/da-doc-02/t18-r10-c5> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-02/t18-r10-c1> a dds:Component ;
+    dds:hasContent "**PSI**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t18-r10-c2> a dds:Component ;
+    dds:hasContent "Population Stability Index"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t18-r10-c3> a dds:Component ;
+    dds:hasContent "모집단 안정성 지수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t18-r10-c4> a dds:Component ;
+    dds:hasContent "배포 후 입력 피처 분포가 학습 시점 대비 얼마나 이동(드리프트)했는지 측정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-02/t18-r10-c5> a dds:Component ;
+    dds:hasContent "[Track 7-06](../notes/01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -874,27 +909,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r4-c1> a dds:Component ;
-    dds:hasContent "**GBDT**"@ko ;
+    dds:hasContent "**Matrix Seriation (OLO / Spectral / RCM)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r4-c2> a dds:Component ;
-    dds:hasContent "Gradient Boosted Decision Trees"@ko ;
+    dds:hasContent "Matrix Seriation / Optimal Leaf Ordering / Spectral Seriation / Reverse Cuthill-McKee"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r4-c3> a dds:Component ;
-    dds:hasContent "그래디언트 부스팅 트리"@ko ;
+    dds:hasContent "행렬 직렬화 · 혼동행렬 대각 블록화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r4-c4> a dds:Component ;
-    dds:hasContent "이전 트리가 틀린 잔차를 다음 트리가 순차 보완하는 정형 데이터 최강 앙상블"@ko ;
+    dds:hasContent "다중 분류 혼동행렬에서 서로 자주 헷갈리는 클래스를 인접 행·열로 뭉쳐 오분류 블록을 드러내는 재배열 기법"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
+    dds:hasContent "[Track 7-02](../notes/01-concepts/07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -908,22 +943,22 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r5-c1> a dds:Component ;
-    dds:hasContent "**XGBoost / LightGBM / CatBoost**"@ko ;
+    dds:hasContent "**GBDT**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r5-c2> a dds:Component ;
-    dds:hasContent "eXtreme Gradient Boosting / Light GBM / Categorical Boosting"@ko ;
+    dds:hasContent "Gradient Boosted Decision Trees"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r5-c3> a dds:Component ;
-    dds:hasContent "대표 GBDT 라이브러리 3종"@ko ;
+    dds:hasContent "그래디언트 부스팅 트리"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r5-c4> a dds:Component ;
-    dds:hasContent "정규화(XGB)·초고속 리프 분할(LGBM)·범주형 자동 처리(CatBoost) 특화"@ko ;
+    dds:hasContent "이전 트리가 틀린 잔차를 다음 트리가 순차 보완하는 정형 데이터 최강 앙상블"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
@@ -942,27 +977,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r6-c1> a dds:Component ;
-    dds:hasContent "**CV (K-Fold)**"@ko ;
+    dds:hasContent "**XGBoost / LightGBM / CatBoost**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r6-c2> a dds:Component ;
-    dds:hasContent "Cross-Validation"@ko ;
+    dds:hasContent "eXtreme Gradient Boosting / Light GBM / Categorical Boosting"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r6-c3> a dds:Component ;
-    dds:hasContent "교차검증"@ko ;
+    dds:hasContent "대표 GBDT 라이브러리 3종"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r6-c4> a dds:Component ;
-    dds:hasContent "데이터를 $K$조각으로 돌려가며 학습·검증해 일반화 성능을 안정 추정"@ko ;
+    dds:hasContent "정규화(XGB)·초고속 리프 분할(LGBM)·범주형 자동 처리(CatBoost) 특화"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r6-c5> a dds:Component ;
-    dds:hasContent "[Track 7-04](../notes/01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md)"@ko ;
+    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -976,27 +1011,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r7-c1> a dds:Component ;
-    dds:hasContent "**SMOTE**"@ko ;
+    dds:hasContent "**CV (K-Fold)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r7-c2> a dds:Component ;
-    dds:hasContent "Synthetic Minority Over-sampling Technique"@ko ;
+    dds:hasContent "Cross-Validation"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r7-c3> a dds:Component ;
-    dds:hasContent "소수 클래스 합성 오버샘플링"@ko ;
+    dds:hasContent "교차검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r7-c4> a dds:Component ;
-    dds:hasContent "불균형 데이터에서 소수 클래스 이웃 사이에 가짜 샘플을 보간 생성"@ko ;
+    dds:hasContent "데이터를 $K$조각으로 돌려가며 학습·검증해 일반화 성능을 안정 추정"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r7-c5> a dds:Component ;
-    dds:hasContent "[Track 7-05](../notes/01-concepts/07-machine-learning/05-피처_엔지니어링과_전처리.md)"@ko ;
+    dds:hasContent "[Track 7-04](../notes/01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -1010,27 +1045,27 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r8-c1> a dds:Component ;
-    dds:hasContent "**SHAP**"@ko ;
+    dds:hasContent "**SMOTE**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r8-c2> a dds:Component ;
-    dds:hasContent "SHapley Additive exPlanations"@ko ;
+    dds:hasContent "Synthetic Minority Over-sampling Technique"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r8-c3> a dds:Component ;
-    dds:hasContent "섀플리 가법 설명"@ko ;
+    dds:hasContent "소수 클래스 합성 오버샘플링"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r8-c4> a dds:Component ;
-    dds:hasContent "게임이론 섀플리 값으로 개별 예측을 기준선 + 피처별 기여도 합으로 분해"@ko ;
+    dds:hasContent "불균형 데이터에서 소수 클래스 이웃 사이에 가짜 샘플을 보간 생성"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r8-c5> a dds:Component ;
-    dds:hasContent "[Track 7-06](../notes/01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
+    dds:hasContent "[Track 7-05](../notes/01-concepts/07-machine-learning/05-피처_엔지니어링과_전처리.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -1044,22 +1079,22 @@ tags: [학습자료, 데이터분석, 용어사전, 분석기법, 약어, 레퍼
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-doc-02/t18-r9-c1> a dds:Component ;
-    dds:hasContent "**PSI**"@ko ;
+    dds:hasContent "**SHAP**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r9-c2> a dds:Component ;
-    dds:hasContent "Population Stability Index"@ko ;
+    dds:hasContent "SHapley Additive exPlanations"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r9-c3> a dds:Component ;
-    dds:hasContent "모집단 안정성 지수"@ko ;
+    dds:hasContent "섀플리 가법 설명"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-02/t18-r9-c4> a dds:Component ;
-    dds:hasContent "배포 후 입력 피처 분포가 학습 시점 대비 얼마나 이동(드리프트)했는지 측정"@ko ;
+    dds:hasContent "게임이론 섀플리 값으로 개별 예측을 기준선 + 피처별 기여도 합으로 분해"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

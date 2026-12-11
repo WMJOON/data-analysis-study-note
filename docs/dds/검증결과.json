@@ -1,6 +1,6 @@
 {
-  "total": 77,
-  "passed": 77,
+  "total": 80,
+  "passed": 80,
   "failed": 0,
   "design_system": "PlanningSystem",
   "results": [
@@ -27,8 +27,7 @@
       "source": "docs/03-알고리즘-특성별-비교표.md",
       "ttl": "docs/dds/03-알고리즘-특성별-비교표.ttl",
       "doc_id": "da-doc-03",
-      "conforms": true,
-      "exit_code": 0
+      "conforms": true
     },
     {
       "source": "docs/04-알고리즘-파라미터-가이드.md",
@@ -494,21 +493,39 @@
       "conforms": true
     },
     {
-      "source": "notes/02-examples/08-nlp-intent-confusion/README.md",
-      "ttl": "docs/dds/example-08-nlp-intent-confusion.ttl",
-      "doc_id": "da-example-08",
+      "source": "notes/02-examples/08-natural_language_processing/README.md",
+      "ttl": "docs/dds/example-08-nlp-README.ttl",
+      "doc_id": "da-example-08-readme",
       "conforms": true
     },
     {
-      "source": "notes/02-examples/09-cv-hierarchy-logit-adjustment/README.md",
-      "ttl": "docs/dds/example-09-cv-hierarchy-logit-adjustment.ttl",
-      "doc_id": "da-example-09",
+      "source": "notes/02-examples/08-natural_language_processing/01-intent-confusion.md",
+      "ttl": "docs/dds/example-08-01-intent-confusion.ttl",
+      "doc_id": "da-example-08-01",
       "conforms": true
     },
     {
-      "source": "notes/02-examples/10-document-ai-ocr-slicing/README.md",
-      "ttl": "docs/dds/example-10-document-ai-ocr-slicing.ttl",
-      "doc_id": "da-example-10",
+      "source": "notes/02-examples/09-computer_vision/README.md",
+      "ttl": "docs/dds/example-09-cv-README.ttl",
+      "doc_id": "da-example-09-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/09-computer_vision/01-hierarchy-logit-adjustment.md",
+      "ttl": "docs/dds/example-09-01-hierarchy-logit-adjustment.ttl",
+      "doc_id": "da-example-09-01",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/10-document_ai/README.md",
+      "ttl": "docs/dds/example-10-docai-README.ttl",
+      "doc_id": "da-example-10-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/10-document_ai/01-ocr-slicing-confident-learning.md",
+      "ttl": "docs/dds/example-10-01-ocr-slicing-confident-learning.ttl",
+      "doc_id": "da-example-10-01",
       "conforms": true
     }
   ]

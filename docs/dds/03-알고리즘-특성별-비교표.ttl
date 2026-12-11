@@ -4558,7 +4558,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t64-r2-c5> a dds:Component ;
-    dds:hasContent "[실습 09](../notes/02-examples/09-cv-hierarchy-logit-adjustment/README.md)"@ko ;
+    dds:hasContent "[실습 09](../notes/02-examples/09-computer_vision/01-hierarchy-logit-adjustment.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -4773,7 +4773,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t66-r2-c5> a dds:Component ;
-    dds:hasContent "[실습 10](../notes/02-examples/10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasContent "[실습 10](../notes/02-examples/10-document_ai/01-ocr-slicing-confident-learning.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -5020,7 +5020,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t68-r2-c5> a dds:Component ;
-    dds:hasContent "[실습 08](../notes/02-examples/08-nlp-intent-confusion/README.md)"@ko ;
+    dds:hasContent "[실습 08](../notes/02-examples/08-natural_language_processing/01-intent-confusion.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 

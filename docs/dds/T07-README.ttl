@@ -34,17 +34,17 @@ doc:da-t07-readme a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i3> a dds:Component ;
-    dds:hasContent "[실습 08 — 자연어처리(NLP) 인텐트 혼동행렬 재배열·엔트로피](../../02-examples/08-nlp-intent-confusion/README.md)"@ko ;
+    dds:hasContent "[실습 08 — 자연어처리(NLP) 인텐트 혼동행렬 재배열·엔트로피](../../02-examples/08-natural_language_processing/01-intent-confusion.md)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i4> a dds:Component ;
-    dds:hasContent "[실습 09 — 컴퓨터비전(CV) 계층 오류 분해·사후 로짓 보정](../../02-examples/09-cv-hierarchy-logit-adjustment/README.md)"@ko ;
+    dds:hasContent "[실습 09 — 컴퓨터비전(CV) 계층 오류 분해·사후 로짓 보정](../../02-examples/09-computer_vision/01-hierarchy-logit-adjustment.md)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i5> a dds:Component ;
-    dds:hasContent "[실습 10 — 문서 분류(Document AI) OCR 슬라이싱·Confident Learning](../../02-examples/10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasContent "[실습 10 — 문서 분류(Document AI) OCR 슬라이싱·Confident Learning](../../02-examples/10-document_ai/01-ocr-slicing-confident-learning.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 

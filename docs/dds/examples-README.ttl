@@ -25,9 +25,9 @@ pip install numpy scikit-learn networkx shap
 python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
 python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
-python3 notes/02-examples/08-nlp-intent-confusion/run_nlp_confusion.py
-python3 notes/02-examples/09-cv-hierarchy-logit-adjustment/run_cv_confusion.py
-python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py"""@ko ;
+python3 notes/02-examples/08-natural_language_processing/01_intent_confusion.py
+python3 notes/02-examples/09-computer_vision/01_hierarchy_logit_adjustment.py
+python3 notes/02-examples/10-document_ai/01_ocr_slicing_confident_learning.py"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -99,12 +99,12 @@ python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py""
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r10-c1> a dds:Component ;
-    dds:hasContent "[09. 컴퓨터비전(CV) 계층 오류·로짓 보정](09-cv-hierarchy-logit-adjustment/README.md)"@ko ;
+    dds:hasContent "[09. 컴퓨터비전 (CV)](09-computer_vision/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r10-c2> a dds:Component ;
-    dds:hasContent "[`run_cv_confusion.py`](09-cv-hierarchy-logit-adjustment/run_cv_confusion.py)"@ko ;
+    dds:hasContent "[`01-hierarchy-logit-adjustment.md`](09-computer_vision/01-hierarchy-logit-adjustment.md) · [`.py`](09-computer_vision/01_hierarchy_logit_adjustment.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -127,12 +127,12 @@ python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py""
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r11-c1> a dds:Component ;
-    dds:hasContent "[10. 문서 분류(Document AI) OCR 슬라이싱·Cleanlab](10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasContent "[10. 문서 분류 (Document AI)](10-document_ai/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r11-c2> a dds:Component ;
-    dds:hasContent "[`run_document_confusion.py`](10-document-ai-ocr-slicing/run_document_confusion.py)"@ko ;
+    dds:hasContent "[`01-ocr-slicing-confident-learning.md`](10-document_ai/01-ocr-slicing-confident-learning.md) · [`.py`](10-document_ai/01_ocr_slicing_confident_learning.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -351,12 +351,12 @@ python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py""
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r9-c1> a dds:Component ;
-    dds:hasContent "[08. 자연어처리(NLP) 혼동행렬 재배열·엔트로피](08-nlp-intent-confusion/README.md)"@ko ;
+    dds:hasContent "[08. 자연어처리 (NLP)](08-natural_language_processing/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r9-c2> a dds:Component ;
-    dds:hasContent "[`run_nlp_confusion.py`](08-nlp-intent-confusion/run_nlp_confusion.py)"@ko ;
+    dds:hasContent "[`01-intent-confusion.md`](08-natural_language_processing/01-intent-confusion.md) · [`.py`](08-natural_language_processing/01_intent_confusion.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

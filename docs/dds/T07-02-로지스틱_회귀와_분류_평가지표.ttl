@@ -555,7 +555,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-02/p26> a dds:Component ;
-    dds:hasContent "> **도메인별 실습 예제:** [08. NLP 인텐트 재배열·엔트로피](../../02-examples/08-nlp-intent-confusion/README.md) · [09. 컴퓨터비전 계층 오류·로짓 보정](../../02-examples/09-cv-hierarchy-logit-adjustment/README.md) · [10. 문서 분류 OCR 슬라이싱·Cleanlab](../../02-examples/10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasContent "> **도메인별 실습 예제:** [08. NLP 인텐트 재배열·엔트로피](../../02-examples/08-natural_language_processing/01-intent-confusion.md) · [09. 컴퓨터비전 계층 오류·로짓 보정](../../02-examples/09-computer_vision/01-hierarchy-logit-adjustment.md) · [10. 문서 분류 OCR 슬라이싱·Cleanlab](../../02-examples/10-document_ai/01-ocr-slicing-confident-learning.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

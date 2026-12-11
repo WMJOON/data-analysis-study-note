@@ -11,9 +11,9 @@
 | [05. 온톨로지→ML 하이브리드 파이프라인](05-ttl-to-ml-pipeline/README.md) | [`05_ttl_to_ml_pipeline.py`](05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py) | 온톨로지 전이 추론·OWA(`None`) 피처화 → 확률 예측 → 정책 가드레일 | Track 11-03 |
 | [06. 평가 통계 (McNemar·Bootstrap·Kappa)](06-eval-mcnemar-kappa/README.md) | [`06_eval_mcnemar_and_kappa.py`](06-eval-mcnemar-kappa/06_eval_mcnemar_and_kappa.py) | McNemar 정확 이항검정, Paired Bootstrap 95% CI, Cohen's Kappa | Track 12-01, 02 |
 | [07. 파라미터 변화 체감 예제](07-parameter-effects/README.md) | [`07_parameter_effects_demo.py`](07-parameter-effects/07_parameter_effects_demo.py) | Ridge `alpha`, 베이즈 사전 강도, PageRank `d`, 트리 `max_depth` 변화 | [파라미터 가이드](../../docs/04-알고리즘-파라미터-가이드.md) |
-| [08. 자연어처리(NLP) 혼동행렬 재배열·엔트로피](08-nlp-intent-confusion/README.md) | [`run_nlp_confusion.py`](08-nlp-intent-confusion/run_nlp_confusion.py) | 고객상담 6개 인텐트 OLO·Fiedler 대각 블록화, 조건부 엔트로피 | Track 7-02 |
-| [09. 컴퓨터비전(CV) 계층 오류·로짓 보정](09-cv-hierarchy-logit-adjustment/README.md) | [`run_cv_confusion.py`](09-cv-hierarchy-logit-adjustment/run_cv_confusion.py) | 이미지 6클래스 Fine/Coarse 오류 분해, 사후 로짓 보정 | Track 7-02 |
-| [10. 문서 분류(Document AI) OCR 슬라이싱·Cleanlab](10-document-ai-ocr-slicing/README.md) | [`run_document_confusion.py`](10-document-ai-ocr-slicing/run_document_confusion.py) | 재무 문서 4종 OCR 품질 Error Slicing, Confident Learning 라벨 오류 탐지 | Track 7-02 |
+| [08. 자연어처리 (NLP)](08-natural_language_processing/README.md) | [`01-intent-confusion.md`](08-natural_language_processing/01-intent-confusion.md) · [`.py`](08-natural_language_processing/01_intent_confusion.py) | 고객상담 6개 인텐트 OLO·Fiedler 대각 블록화, 조건부 엔트로피 | Track 7-02 |
+| [09. 컴퓨터비전 (CV)](09-computer_vision/README.md) | [`01-hierarchy-logit-adjustment.md`](09-computer_vision/01-hierarchy-logit-adjustment.md) · [`.py`](09-computer_vision/01_hierarchy_logit_adjustment.py) | 이미지 6클래스 Fine/Coarse 오류 분해, 사후 로짓 보정 | Track 7-02 |
+| [10. 문서 분류 (Document AI)](10-document_ai/README.md) | [`01-ocr-slicing-confident-learning.md`](10-document_ai/01-ocr-slicing-confident-learning.md) · [`.py`](10-document_ai/01_ocr_slicing_confident_learning.py) | 재무 문서 4종 OCR 품질 Error Slicing, Confident Learning 라벨 오류 탐지 | Track 7-02 |
 
 ## 직접 실행 예시
 
@@ -29,7 +29,7 @@ pip install numpy scikit-learn networkx shap
 python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
 python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
-python3 notes/02-examples/08-nlp-intent-confusion/run_nlp_confusion.py
-python3 notes/02-examples/09-cv-hierarchy-logit-adjustment/run_cv_confusion.py
-python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py
+python3 notes/02-examples/08-natural_language_processing/01_intent_confusion.py
+python3 notes/02-examples/09-computer_vision/01_hierarchy_logit_adjustment.py
+python3 notes/02-examples/10-document_ai/01_ocr_slicing_confident_learning.py
 ```

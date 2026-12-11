@@ -1,7 +1,7 @@
 ---
 title: 10. 문서 분류(Document AI) — OCR Error Slicing과 Confident Learning 예제
 category: 실행 결과 해설 예제
-parent: "../README.md"
+parent: "README.md"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 문서분류, DocumentAI, OCR, ErrorSlicing, ConfidentLearning, Cleanlab]
@@ -9,7 +9,7 @@ tags: [학습자료, 데이터분석, 문서분류, DocumentAI, OCR, ErrorSlicin
 
 # 10. 문서 분류(Document AI) — OCR Error Slicing과 Confident Learning
 
-> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`run_document_confusion.py`](run_document_confusion.py)
+> **상위 목차:** [02-examples/README.md](../README.md) · [10-document_ai/README.md](README.md) · **실행 스크립트:** [`01_ocr_slicing_confident_learning.py`](01_ocr_slicing_confident_learning.py)
 >
 > **대응 노트:** [로지스틱 회귀와 분류 평가지표 (2.5)](../../01-concepts/07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md)
 
@@ -58,5 +58,5 @@ xychart-beta
 
 ### 직접 실행해보기
 ```bash
-python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py
+python3 notes/02-examples/10-document_ai/01_ocr_slicing_confident_learning.py
 ```

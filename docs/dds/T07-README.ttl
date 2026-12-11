@@ -16,7 +16,9 @@ doc:da-t07-readme a dds:Document ;
     dds:hasChild <https://example.org/data/component/da-t07-readme/l5-i1>,
         <https://example.org/data/component/da-t07-readme/l5-i2>,
         <https://example.org/data/component/da-t07-readme/l5-i3>,
-        <https://example.org/data/component/da-t07-readme/l5-i4> ;
+        <https://example.org/data/component/da-t07-readme/l5-i4>,
+        <https://example.org/data/component/da-t07-readme/l5-i5>,
+        <https://example.org/data/component/da-t07-readme/l5-i6> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
@@ -32,13 +34,23 @@ doc:da-t07-readme a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i3> a dds:Component ;
-    dds:hasContent "[실습 08 — 혼동행렬 재배열·에러 진단 (NLP·CV·문서 분류)](../../02-examples/08-confusion-matrix-seriation/README.md)"@ko ;
+    dds:hasContent "[실습 08 — 자연어처리(NLP) 인텐트 혼동행렬 재배열·엔트로피](../../02-examples/08-nlp-intent-confusion/README.md)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/l5-i4> a dds:Component ;
-    dds:hasContent "[특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)"@ko ;
+    dds:hasContent "[실습 09 — 컴퓨터비전(CV) 계층 오류 분해·사후 로짓 보정](../../02-examples/09-cv-hierarchy-logit-adjustment/README.md)"@ko ;
     dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-readme/l5-i5> a dds:Component ;
+    dds:hasContent "[실습 10 — 문서 분류(Document AI) OCR 슬라이싱·Confident Learning](../../02-examples/10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t07-readme/l5-i6> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)"@ko ;
+    dds:hasOrder 6 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-readme/p1> a dds:Component ;

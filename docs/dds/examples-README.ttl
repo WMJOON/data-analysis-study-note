@@ -25,7 +25,9 @@ pip install numpy scikit-learn networkx shap
 python3 notes/02-examples/02-pca-clustering/02_pca_and_clustering.py
 python3 notes/02-examples/03-ml-pipeline-shap/03_ml_pipeline_and_shap.py
 python3 notes/02-examples/04-graph-centrality-community/04_graph_centrality_and_community.py
-python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seriation.py"""@ko ;
+python3 notes/02-examples/08-nlp-intent-confusion/run_nlp_confusion.py
+python3 notes/02-examples/09-cv-hierarchy-logit-adjustment/run_cv_confusion.py
+python3 notes/02-examples/10-document-ai-ocr-slicing/run_document_confusion.py"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -47,6 +49,8 @@ python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seri
 
 <https://example.org/data/component/da-examples-readme/t2> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-examples-readme/t2-r1>,
+        <https://example.org/data/component/da-examples-readme/t2-r10>,
+        <https://example.org/data/component/da-examples-readme/t2-r11>,
         <https://example.org/data/component/da-examples-readme/t2-r2>,
         <https://example.org/data/component/da-examples-readme/t2-r3>,
         <https://example.org/data/component/da-examples-readme/t2-r4>,
@@ -83,6 +87,62 @@ python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seri
 
 <https://example.org/data/component/da-examples-readme/t2-r1-c4> a dds:Component ;
     dds:hasContent "대응 노트"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-examples-readme/t2-r10-c1>,
+        <https://example.org/data/component/da-examples-readme/t2-r10-c2>,
+        <https://example.org/data/component/da-examples-readme/t2-r10-c3>,
+        <https://example.org/data/component/da-examples-readme/t2-r10-c4> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-examples-readme/t2-r10-c1> a dds:Component ;
+    dds:hasContent "[09. 컴퓨터비전(CV) 계층 오류·로짓 보정](09-cv-hierarchy-logit-adjustment/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r10-c2> a dds:Component ;
+    dds:hasContent "[`run_cv_confusion.py`](09-cv-hierarchy-logit-adjustment/run_cv_confusion.py)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r10-c3> a dds:Component ;
+    dds:hasContent "이미지 6클래스 Fine/Coarse 오류 분해, 사후 로짓 보정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r10-c4> a dds:Component ;
+    dds:hasContent "Track 7-02"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-examples-readme/t2-r11-c1>,
+        <https://example.org/data/component/da-examples-readme/t2-r11-c2>,
+        <https://example.org/data/component/da-examples-readme/t2-r11-c3>,
+        <https://example.org/data/component/da-examples-readme/t2-r11-c4> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-examples-readme/t2-r11-c1> a dds:Component ;
+    dds:hasContent "[10. 문서 분류(Document AI) OCR 슬라이싱·Cleanlab](10-document-ai-ocr-slicing/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r11-c2> a dds:Component ;
+    dds:hasContent "[`run_document_confusion.py`](10-document-ai-ocr-slicing/run_document_confusion.py)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r11-c3> a dds:Component ;
+    dds:hasContent "재무 문서 4종 OCR 품질 Error Slicing, Confident Learning 라벨 오류 탐지"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t2-r11-c4> a dds:Component ;
+    dds:hasContent "Track 7-02"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
@@ -291,17 +351,17 @@ python3 notes/02-examples/08-confusion-matrix-seriation/08_confusion_matrix_seri
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r9-c1> a dds:Component ;
-    dds:hasContent "[08. 혼동행렬 재배열과 에러 진단 (NLP·CV·문서)](08-confusion-matrix-seriation/README.md)"@ko ;
+    dds:hasContent "[08. 자연어처리(NLP) 혼동행렬 재배열·엔트로피](08-nlp-intent-confusion/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r9-c2> a dds:Component ;
-    dds:hasContent "[`08_confusion_matrix_seriation.py`](08-confusion-matrix-seriation/08_confusion_matrix_seriation.py)"@ko ;
+    dds:hasContent "[`run_nlp_confusion.py`](08-nlp-intent-confusion/run_nlp_confusion.py)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r9-c3> a dds:Component ;
-    dds:hasContent "OLO·Fiedler 재배열, 조건부 엔트로피, 계층 오류·로짓 보정, OCR Slicing·Confident Learning"@ko ;
+    dds:hasContent "고객상담 6개 인텐트 OLO·Fiedler 대각 블록화, 조건부 엔트로피"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

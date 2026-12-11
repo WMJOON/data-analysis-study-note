@@ -19,5 +19,7 @@
 
 - [실습 03 — ML 파이프라인과 변수 중요도](../../02-examples/03-ml-pipeline-shap/README.md)
 - [실습 07 — 파라미터 변화 체감 (트리 max_depth)](../../02-examples/07-parameter-effects/README.md)
-- [실습 08 — 혼동행렬 재배열·에러 진단 (NLP·CV·문서 분류)](../../02-examples/08-confusion-matrix-seriation/README.md)
+- [실습 08 — 자연어처리(NLP) 인텐트 혼동행렬 재배열·엔트로피](../../02-examples/08-nlp-intent-confusion/README.md)
+- [실습 09 — 컴퓨터비전(CV) 계층 오류 분해·사후 로짓 보정](../../02-examples/09-cv-hierarchy-logit-adjustment/README.md)
+- [실습 10 — 문서 분류(Document AI) OCR 슬라이싱·Confident Learning](../../02-examples/10-document-ai-ocr-slicing/README.md)
 - [특성별 비교표 — 5. 지도학습 표형 ML](../../../docs/03-알고리즘-특성별-비교표.md#5-지도학습-표형-데이터-ml)

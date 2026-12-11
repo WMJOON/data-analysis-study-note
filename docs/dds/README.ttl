@@ -22,16 +22,16 @@ doc:da-readme a dds:Document ;
 │   ├── 02-분석기법-용어사전.md
 │   ├── 03-알고리즘-특성별-비교표.md
 │   ├── 04-알고리즘-파라미터-가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (75/75 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (77/77 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
-    ├── 02-examples/          # 실습 예제 번들 (8종 · 폴더별 README 해설 + Python 코드)
+    ├── 02-examples/          # 실습 예제 번들 (10종 · 폴더별 README 해설 + Python 코드)
     └── 03-cases/             # 실무 통합 사례집 (4종 · 글 + 원문 링크 + 실행 스크립트)"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-readme/p1> a dds:Component ;
-    dds:hasContent "> **버전:** `v0.2` · **구성:** 개념 노트 42편 · 실습 예제 8종 · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)"@ko ;
+    dds:hasContent "> **버전:** `v0.2` · **구성:** 개념 노트 42편 · 실습 예제 10종 · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -159,7 +159,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t8-r3-c3> a dds:Component ;
-    dds:hasContent "결과표·Mermaid 차트 해설(`README.md`) + 실행 코드(`.py`) 8개 폴더 묶음"@ko ;
+    dds:hasContent "결과표·Mermaid 차트 해설(`README.md`) + 실행 코드(`.py`) 10개 폴더 묶음"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -225,7 +225,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t8-r6-c3> a dds:Component ;
-    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`75/75 PASS`)"@ko ;
+    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`77/77 PASS`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

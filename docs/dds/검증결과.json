@@ -1,6 +1,6 @@
 {
-  "total": 75,
-  "passed": 75,
+  "total": 77,
+  "passed": 77,
   "failed": 0,
   "design_system": "PlanningSystem",
   "results": [
@@ -494,9 +494,21 @@
       "conforms": true
     },
     {
-      "source": "notes/02-examples/08-confusion-matrix-seriation/README.md",
-      "ttl": "docs/dds/example-08-confusion-matrix-seriation.ttl",
+      "source": "notes/02-examples/08-nlp-intent-confusion/README.md",
+      "ttl": "docs/dds/example-08-nlp-intent-confusion.ttl",
       "doc_id": "da-example-08",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/09-cv-hierarchy-logit-adjustment/README.md",
+      "ttl": "docs/dds/example-09-cv-hierarchy-logit-adjustment.ttl",
+      "doc_id": "da-example-09",
+      "conforms": true
+    },
+    {
+      "source": "notes/02-examples/10-document-ai-ocr-slicing/README.md",
+      "ttl": "docs/dds/example-10-document-ai-ocr-slicing.ttl",
+      "doc_id": "da-example-10",
       "conforms": true
     }
   ]

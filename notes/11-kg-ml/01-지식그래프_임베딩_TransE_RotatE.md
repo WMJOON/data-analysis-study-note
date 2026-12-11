@@ -33,31 +33,50 @@ tags: [학습자료, 데이터분석, 지식그래프, KGE, TransE, RotatE, 링�
 
 ---
 
-## 1.2 대표 KGE 모델 3종: 트리플 $(h, r, t)$를 점수로 바꾸는 법
+## 1.2 대표 KGE 모델 4종: 실수($\mathbb{R}^d$) vs 복소수($\mathbb{C}^d$)
 
 각 모델은 주어진 트리플 `(주어 h, 관계 r, 목적어 t)`가 얼마나 그럴듯한지 **스코어 함수 $f(h, r, t)$**로 정의한다.
+지식그래프 임베딩 전체가 복소임베딩인 것은 아니며, **기본 모델(TransE·DistMult)은 실수 벡터($\mathbb{R}^d$)**를 쓰고, **비대칭·역관계·합성까지 표현하려는 모델(ComplEx·RotatE)이 복소수 벡터($\mathbb{C}^d$)**를 도입한다.
 
-### ① TransE (Translation Embedding) — 가장 직관적인 출발점
+### ① TransE (실수 $\mathbb{R}^d$) — 가장 직관적인 평행이동
 관계 $\mathbf{r}$을 주어 $\mathbf{h}$에서 목적어 $\mathbf{t}$로 이동하는 **평행 이동 벡터**로 본다:
 
 $$\mathbf{h} + \mathbf{r} \approx \mathbf{t}, \qquad f_{\text{TransE}}(h, r, t) = -\,\|\mathbf{h} + \mathbf{r} - \mathbf{t}\|_p$$
 
 - **한계:** `1:N` 관계(예: 한 회사가 여러 제품을 가짐)나 **대칭 관계**(A와 B가 서로 경쟁 → $\mathbf{r} = \mathbf{0}$이 되어버림)를 표현하기 어렵다.
 
-### ② DistMult — 대칭 관계에 강함
-세 벡터의 원소별 곱 합(쌍선형 내적)을 쓴다:
+### ② DistMult (실수 $\mathbb{R}^d$) — 대칭 관계에 강함
+세 실수 벡터의 원소별 곱 합(쌍선형 내적)을 쓴다:
 
 $$f_{\text{DistMult}}(h, r, t) = \langle \mathbf{h}, \mathbf{r}, \mathbf{t} \rangle = \sum_{k=1}^{d} h_k\, r_k\, t_k$$
 
-- **한계:** $h$와 $t$를 바꿔도 점수가 똑같아 **비대칭(방향) 관계**(예: `모회사 → 자회사`)를 구분하지 못한다.
+- **한계:** $h$와 $t$를 바꿔도 곱셈 결과가 똑같아 **비대칭(방향) 관계**(예: `모회사 → 자회사`)를 구분하지 못한다.
 
-### ③ RotatE — 복소수 공간 회전으로 대칭·비대칭·역관계·합성 모두 표현
+### ③ ComplEx (복소수 $\mathbb{C}^d$) — 켤레 복소수로 DistMult의 비대칭 한계 해결
+DistMult를 **복소수 공간($\mathbb{C}^d$)**으로 확장하고, 목적어 벡터에 **켤레 복소수($\bar{\mathbf{t}}$)**를 취한 내적의 실수부($\text{Re}$)를 점수로 쓴다:
+
+$$f_{\text{ComplEx}}(h, r, t) = \operatorname{Re}\!\left(\langle \mathbf{h}, \mathbf{r}, \bar{\mathbf{t}} \rangle\right) = \operatorname{Re}\!\left(\sum_{k=1}^{d} h_k\, r_k\, \bar{t}_k\right)$$
+
+- **핵심 원리:** 켤레 복소수 $\bar{\mathbf{t}}$는 허수부 부호를 뒤집는다. 따라서 $h$와 $t$의 자리를 바꾸면 허수부 부호가 달라져, **대칭 관계와 비대칭(방향) 관계를 동시에 깔끔하게 표현**한다. *(단, 전이/합성 관계 표현은 RotatE보다 약하다.)*
+
+### ④ RotatE (복소수 $\mathbb{C}^d$) — 복소 평면 회전으로 4대 관계 모두 표현
 관계 $\mathbf{r}$을 복소수 평면에서의 **회전(Rotation)**으로 모델링한다:
 
 $$f_{\text{RotatE}}(h, r, t) = -\,\|\mathbf{h} \circ \mathbf{r} - \mathbf{t}\| \qquad (\text{단, } |r_k| = 1)$$
 
 - 180도 회전($r_k = -1$)이면 두 번 돌릴 때 제자리 → **대칭 관계** 완벽 표현!
 - 각도 $\theta$ 회전 후 $-\theta$ 회전 → **역관계**, $\theta_1 + \theta_2$ → **전이/합성 관계**까지 모두 표현한다.
+
+### 4종 한눈에 비교
+
+| 모델 | 벡터 공간 | 관계 연산 | 대칭 | 비대칭 | 역관계 | 합성(전이) |
+|---|---|---|---|---|---|---|
+| **TransE** | 실수 ($\mathbb{R}^d$) | 평행이동 ($\mathbf{h}+\mathbf{r}$) | ❌ | ✅ | ✅ | ✅ |
+| **DistMult** | 실수 ($\mathbb{R}^d$) | 실수 내적 | ✅ | ❌ | ❌ | ❌ |
+| **ComplEx** | **복소수 ($\mathbb{C}^d$)** | 켤레 복소 내적 | ✅ | ✅ | ✅ | ❌ |
+| **RotatE** | **복소수 ($\mathbb{C}^d$)** | 복소 평면 회전 | ✅ | ✅ | ✅ | ✅ |
+
+*(구현 시 $d$차원 복소 임베딩은 실수부 $d$개 + 허수부 $d$개 = 총 $2d$개 실수로 저장한다. 한편 RAG용 텍스트 임베딩 모델은 모두 일반 실수 벡터 $\mathbb{R}^d$다.)*
 
 ---
 

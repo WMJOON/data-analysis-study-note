@@ -2,8 +2,8 @@
 title: 사례 03. RAG · 에이전트 Eval 검증 사례 (임베딩 압축 → 랭킹 → McNemar · Kappa)
 category: 실무 통합 사례
 order: 3
-parent: "README.md"
-prev: "[사례 02. 온톨로지 기반 기업 리스크 ML](02-온톨로지_기반_기업리스크_ML.md)"
+parent: "../README.md"
+prev: "[사례 02. 온톨로지 기반 기업 리스크 ML](../02-ontology-risk-ml/README.md)"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 사례, RAG, 임베딩, NDCG, 맥니마검정, CohensKappa]
@@ -12,7 +12,8 @@ tags: [학습자료, 데이터분석, 사례, RAG, 임베딩, NDCG, 맥니마검
 # 사례 03. RAG · 에이전트 Eval 검증 사례
 
 > **질문:** 임베딩 차원을 1/3로 줄이고 프롬프트를 개편해 100문항 Eval 정답률이 `78% → 86%`가 됐다. 이 개선과 자동 LLM 심판을 믿어도 될까?
-> **연결 개념:** [PCA·MRL 임베딩](../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [UMAP 활용](../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) · [랭킹 평가지표](../01-concepts/10-advanced/01-검색_추천_랭킹_평가지표.md) · [맥니마·부트스트랩](../01-concepts/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [Cohen's Kappa](../01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md) · **실습:** [06_eval_mcnemar_and_kappa.py](../02-examples/06_eval_mcnemar_and_kappa.py)
+> **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/03-rag-eval/run_case.py`, 표준 라이브러리만 사용)
+> **연결 개념:** [PCA·MRL 임베딩](../../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [UMAP 활용](../../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) · [랭킹 평가지표](../../01-concepts/10-advanced/01-검색_추천_랭킹_평가지표.md) · [맥니마·부트스트랩](../../01-concepts/12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [Cohen's Kappa](../../01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md)
 
 ---
 
@@ -43,3 +44,16 @@ flowchart LR
 3. **프롬프트 A(78%) vs B(86%) 통계적 유의성 (McNemar + Paired Bootstrap):**
    - 100문항 중 답이 갈린 문항: A만 정답 `b = 2`, B만 정답 `c = 10` ($b + c = 12 < 25$).
    - 일반 카이제곱(오용)은 `p = 0.141`로 놓쳤지만, 대응표본 **맥니마 정확 이항검정 `p = 0.0386`** + **페어드 부트스트랩 95% CI `[+1.0%p, +15.0%p]`**(`0` 미포함)으로 **진짜 개선임을 확정**.
+
+---
+
+## 3. 실행 및 원문 레퍼런스
+
+```bash
+python3 notes/03-cases/03-rag-eval/run_case.py
+```
+
+- **LLM-as-a-Judge 편향·일치도 원문 (NeurIPS 2023):** Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* — [arXiv:2306.05685](https://arxiv.org/abs/2306.05685)
+- **MRL 임베딩 차원 자르기 원문 (NeurIPS 2022):** Kusupati et al., *Matryoshka Representation Learning* — [arXiv:2205.13147](https://arxiv.org/abs/2205.13147)
+- **UMAP 원문 (2018):** McInnes et al., *UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction* — [arXiv:1802.03426](https://arxiv.org/abs/1802.03426)
+- **분류기 통계 비교(McNemar's Test) 고전:** Dietterich (1998), *Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms* — [Neural Computation](https://direct.mit.edu/neco/article/10/7/1895/6192/)

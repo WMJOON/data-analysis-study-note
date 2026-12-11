@@ -48,18 +48,42 @@ flowchart LR
 
 ---
 
-## 2.2 대표 GNN 3대장 비교: GCN · GraphSAGE · GAT
+## 2.2 대표 GNN 4대장 비교 및 개별 수식: GCN · GraphSAGE · GAT · R-GCN
 
 | 모델 | 이웃 집계 방식 ($\text{AGG}$) | 강점 | 한계 / 주의점 |
 |---|---|---|---|
-| **GCN** *(Graph Convolutional Network)* | 이웃 노드 수(Degree)로 정규화한 **단순 가중 평균** | 구조가 간결하고 이론의 기준점 | 전체 그래프 인접행렬이 필요해 **새 노드가 추가될 때(Inductive) 재학습 부담** |
-| **GraphSAGE** *(Sample & Aggregate)* | 이웃을 **고정 개수만 샘플링**해 집계(Mean/Pool) | **초대규모 그래프 + 신규 노드 실시간 추론(Inductive)**에 실무 최강 | 샘플링 분산 존재 |
-| **GAT** *(Graph Attention Network)* | 이웃마다 **중요도 가중치 $\alpha_{vu}$(어텐션)**를 학습해 가중합 | “사기 의심 이웃에 더 큰 가중치”처럼 **중요한 이웃을 자동 선별** | 계산량이 GCN·GraphSAGE보다 큼 |
+| **GCN** *(Kipf & Welling, 2017)* | 이웃 차수(Degree)로 대칭 정규화한 **고정 가중 평균** | 구조가 간결하고 이론의 기준점 | 전체 인접행렬 필요 → 신규 노드 실시간 추론(Inductive) 약함 |
+| **GraphSAGE** *(Hamilton et al., 2017)* | 이웃을 **고정 개수만 샘플링** 후 자기 벡터와 이어붙임(`CONCAT`) | **초대규모 그래프 + 신규 노드 추론(Inductive)** 실무 최강 | 이웃 샘플링 분산 존재 |
+| **GAT** *(Veličković et al., 2018)* | 이웃마다 **어텐션 가중치 $\alpha_{vu}$**를 동적으로 학습해 가중합 | 중요한 이웃(예: 사기 의심 이웃)을 자동 선별 | GCN·GraphSAGE보다 연산량 큼 |
+| **R-GCN** *(Schlichtkrull et al., 2018)* | **관계 유형 $r$마다 별도 가중치 행렬 $W_r$** 적용 | **온톨로지·지식그래프(다중 관계 RDF)**에 직접 적용 가능 | 관계 수가 수백 개면 파라미터 급증 → 기저 분해(Basis) 필요 |
 
-### GAT 어텐션 가중합 수식
-$$h_v^{(l+1)} = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \alpha_{vu}\, W h_u^{(l)}\right), \qquad \sum_{u} \alpha_{vu} = 1$$
+### ① GCN (Graph Convolutional Network) — [arXiv:1609.02907](https://arxiv.org/abs/1609.02907)
+$$h_v^{(l+1)} = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \frac{1}{\sqrt{\tilde{d}_v\,\tilde{d}_u}}\, W^{(l)} h_u^{(l)}\right)$$
 
-*(이웃 $u$가 노드 $v$ 판단에 중요할수록 $\alpha_{vu}$가 커지고, 관련 없는 이웃은 0에 가까워진다.)*
+- **$\tilde{d}_v = |\mathcal{N}(v)| + 1$:** 자기 자신(Self-loop)을 포함한 노드 $v$의 차수. 연결이 아주 많은 허브 노드의 영향이 폭발하지 않도록 $\sqrt{\tilde{d}_v \tilde{d}_u}$로 나눠 정규화한다.
+
+### ② GraphSAGE (Sample and Aggregate) — [arXiv:1706.02216](https://arxiv.org/abs/1706.02216)
+$$h_{\mathcal{N}(v)}^{(l+1)} = \text{AGG}\!\left(\left\{h_u^{(l)} : u \in \mathcal{N}_S(v)\right\}\right)$$
+
+$$h_v^{(l+1)} = \sigma\!\left(W^{(l)} \cdot \text{CONCAT}\!\left(h_v^{(l)},\; h_{\mathcal{N}(v)}^{(l+1)}\right)\right)$$
+
+- **$\mathcal{N}_S(v)$:** 전체 이웃 대신 **고정 개수(예: 10~25개)만 무작위 샘플링**한 이웃 집합.
+- **$\text{CONCAT}$:** 이웃 요약 벡터와 **자기 자신 벡터 $h_v^{(l)}$를 섞지 않고 나란히 이어붙여** 자기 고유 특성을 보존한다.
+
+### ③ GAT (Graph Attention Network) — [arXiv:1710.10903](https://arxiv.org/abs/1710.10903)
+$$e_{vu} = \text{LeakyReLU}\!\left(\mathbf{a}^{\top}\left[W h_v^{(l)} \,\|\, W h_u^{(l)}\right]\right), \qquad \alpha_{vu} = \frac{\exp(e_{vu})}{\sum_{k \in \mathcal{N}(v)\cup\{v\}} \exp(e_{vk})}$$
+
+$$h_v^{(l+1)} = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \alpha_{vu}\, W h_u^{(l)}\right)$$
+
+- **$e_{vu}$:** 노드 $v$와 이웃 $u$의 벡터를 이어붙여($\|$) 학습 가능한 어텐션 벡터 $\mathbf{a}$와 내적한 원시 중요도 점수.
+- **$\alpha_{vu}$:** Softmax로 합이 1이 되게 정규화한 가중치. 중요한 이웃일수록 $\alpha_{vu}$가 커지고 무관한 이웃은 0에 가까워진다.
+
+### ④ R-GCN (Relational GCN — 지식그래프·온톨로지 전용) — [arXiv:1703.06103](https://arxiv.org/abs/1703.06103)
+$$h_v^{(l+1)} = \sigma\!\left(W_0^{(l)} h_v^{(l)} + \sum_{r \in \mathcal{R}} \sum_{u \in \mathcal{N}_r(v)} \frac{1}{c_{v,r}}\, W_r^{(l)} h_u^{(l)}\right)$$
+
+- **$\mathcal{R}$:** 그래프의 모든 관계 유형 집합(예: `:ownedBy`, `:competesWith`, `:sells`).
+- **$\mathcal{N}_r(v)$:** 관계 $r$로 연결된 이웃 집합 · **$W_r^{(l)}$:** 관계 $r$ 전용 가중치 행렬 · **$W_0^{(l)}$:** 자기 자신 가중치 · **$c_{v,r}$:** 보통 $|\mathcal{N}_r(v)|$로 정규화.
+- **핵심:** 일반 GCN은 모든 엣지를 똑같이 취급하지만, R-GCN은 **“모회사 관계”와 “경쟁 관계”에 서로 다른 변환 행렬 $W_r$을 적용**해 RDF 지식그래프를 그대로 학습할 수 있다.
 
 ---
 

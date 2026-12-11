@@ -66,11 +66,11 @@
   2. [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](notes/01-concepts/12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md)
 - **Python 미니 실습 모음 (`notes/02-examples/`)** *(6종)*
   - [실습 안내 및 실행법 (README)](notes/02-examples/README.md)
-- **실무 통합 사례집 (`notes/03-cases/`)** *(3편)*
+- **실무 통합 사례집 (`notes/03-cases/`)** *(글 · 원문 링크 · 실행 스크립트 묶음 3종)*
   - [사례 목차 (README)](notes/03-cases/README.md)
-  1. [사례 01. 전환율 착시와 A/B 의사결정](notes/03-cases/01-전환율_착시와_AB_의사결정.md)
-  2. [사례 02. 온톨로지 기반 기업 리스크 ML](notes/03-cases/02-온톨로지_기반_기업리스크_ML.md)
-  3. [사례 03. RAG · 에이전트 Eval 검증 사례](notes/03-cases/03-RAG_에이전트_Eval_검증_사례.md)
+  1. [사례 01. 전환율 착시와 A/B 의사결정](notes/03-cases/01-ab-decision/README.md) (`run_case.py` 동봉)
+  2. [사례 02. 온톨로지 기반 기업 리스크 ML](notes/03-cases/02-ontology-risk-ml/README.md) (`run_case.py` 동봉)
+  3. [사례 03. RAG · 에이전트 Eval 검증 사례](notes/03-cases/03-rag-eval/README.md) (`run_case.py` 동봉)
 
 ---
 

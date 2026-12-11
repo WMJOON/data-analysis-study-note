@@ -2,9 +2,9 @@
 title: 사례 02. 온톨로지 기반 기업 리스크 ML (TTL → LightGBM → 정책 가드레일)
 category: 실무 통합 사례
 order: 2
-parent: "README.md"
-prev: "[사례 01. 전환율 착시와 A/B 의사결정](01-전환율_착시와_AB_의사결정.md)"
-next: "[사례 03. RAG · 에이전트 Eval 검증 사례](03-RAG_에이전트_Eval_검증_사례.md)"
+parent: "../README.md"
+prev: "[사례 01. 전환율 착시와 A/B 의사결정](../01-ab-decision/README.md)"
+next: "[사례 03. RAG · 에이전트 Eval 검증 사례](../03-rag-eval/README.md)"
 status: active
 updated: 2026-12-11
 tags: [학습자료, 데이터분석, 사례, 온톨로지, 머신러닝, 트리모델, SHAP, 가드레일]
@@ -13,7 +13,8 @@ tags: [학습자료, 데이터분석, 사례, 온톨로지, 머신러닝, 트리
 # 사례 02. 온톨로지 기반 기업 리스크 ML
 
 > **질문:** B2B 계약 심사 모델이 `CorpA`의 승인 확률을 **93.7%**로 예측했다. 자동 승인해도 될까?
-> **연결 개념:** [트리·앙상블](../01-concepts/07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) · [교차검증·누수](../01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP 해석](../01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) · [중심성](../01-concepts/08-graph-analysis/01-그래프_기초와_중심성_지표.md) · [온톨로지×ML 파이프라인](../01-concepts/11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md) · **실습:** [05_ttl_to_ml_pipeline.py](../02-examples/05_ttl_to_ml_pipeline.py)
+> **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/02-ontology-risk-ml/run_case.py`, 표준 라이브러리만 사용)
+> **연결 개념:** [트리·앙상블](../../01-concepts/07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) · [교차검증·누수](../../01-concepts/07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP 해석](../../01-concepts/07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) · [중심성](../../01-concepts/08-graph-analysis/01-그래프_기초와_중심성_지표.md) · [온톨로지×ML 파이프라인](../../01-concepts/11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md)
 
 ---
 
@@ -49,8 +50,14 @@ flowchart TB
 
 ---
 
-## 3. 실무에서 챙긴 3가지 방지책
+## 3. 실행 및 원문 레퍼런스
 
-1. **시간 누수 차단:** 학습 시점 $t$ 이후에 제재 지정된 `HoldCoX` 이력은 과거 학습 행에 조인하지 않고 `TimeSeriesSplit`으로 검증.
-2. **단조 제약 + SHAP 검산:** “연체 횟수 증가 → 승인 확률 비증가” 단조 제약을 걸고, SHAP으로 개별 기업의 승인/거절 사유를 심사역에게 투명하게 제시.
-3. **로그 분리:** `ML 원시 확률(93.7%)`과 `정책 오버라이드(REJECT)`를 분리 저장해, 모델 성능(PR-AUC·ECE)과 정책 차단율을 독립 모니터링.
+```bash
+python3 notes/03-cases/02-ontology-risk-ml/run_case.py
+```
+
+- **OWL 2 공리·전이 추론 표준:** W3C, *OWL 2 Web Ontology Language Primer* — [w3.org/TR/owl2-primer](https://www.w3.org/TR/owl2-primer/)
+- **SHACL 검증 표준:** W3C, *Shapes Constraint Language (SHACL)* — [w3.org/TR/shacl](https://www.w3.org/TR/shacl/)
+- **SHAP 모델 해석 원문 (NeurIPS 2017):** Lundberg & Lee, *A Unified Approach to Interpreting Model Predictions* — [arXiv:1705.07874](https://arxiv.org/abs/1705.07874)
+- **트리 모델 단조 제약 공식 가이드:** XGBoost Docs, *Monotonic Constraints* — [xgboost.readthedocs.io](https://xgboost.readthedocs.io/en/stable/tutorials/monotonic.html)
+- **지식그래프 R-GCN 원문 (ESWC 2018):** Schlichtkrull et al., *Modeling Relational Data with Graph Convolutional Networks* — [arXiv:1703.06103](https://arxiv.org/abs/1703.06103)

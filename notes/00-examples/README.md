@@ -13,11 +13,11 @@
 
 ```bash
 # 표준 라이브러리만 쓰는 1번은 바로 실행 가능
-python3 data-analysis-note/notes/00-examples/01_chi_square_and_bayesian.py
+python3 notes/00-examples/01_chi_square_and_bayesian.py
 
 # 나머지 실습에 필요한 패키지 설치 (가상환경 권장)
 pip install numpy scikit-learn networkx shap
-python3 data-analysis-note/notes/00-examples/02_pca_and_clustering.py
-python3 data-analysis-note/notes/00-examples/03_ml_pipeline_and_shap.py
-python3 data-analysis-note/notes/00-examples/04_graph_centrality_and_community.py
+python3 notes/00-examples/02_pca_and_clustering.py
+python3 notes/00-examples/03_ml_pipeline_and_shap.py
+python3 notes/00-examples/04_graph_centrality_and_community.py
 ```

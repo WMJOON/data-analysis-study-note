@@ -115,7 +115,7 @@ doc:da-t07-03 a dds:Document ;
 title: 03. 트리 모델과 앙상블 — 랜덤포레스트 · 부스팅(XGBoost · LightGBM)
 track: Track 7 (머신러닝 핵심)
 order: 3
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[02-로지스틱 회귀와 분류 평가지표](02-로지스틱_회귀와_분류_평가지표.md)"
 next: "[04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md)"
 estimated_time: 20분
@@ -179,7 +179,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-03/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 7. 머신러닝 핵심 · **소요 시간:** 약 20분 · **이전:** [02-로지스틱 회귀와 분류 평가지표](02-로지스틱_회귀와_분류_평가지표.md) · **다음:** [04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) · **비교표:** [5. 정형 지도학습 (회귀 · 분류 ML)](../../../docs/03-알고리즘-특성별-비교표.md#5-정형-지도학습-회귀--분류-ml)"@ko ;
+    dds:hasContent "> **트랙:** Track 7. 머신러닝 핵심 · **소요 시간:** 약 20분 · **이전:** [02-로지스틱 회귀와 분류 평가지표](02-로지스틱_회귀와_분류_평가지표.md) · **다음:** [04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) · **비교표:** [5. 정형 지도학습 (회귀 · 분류 ML)](../../../docs/03-알고리즘_특성별_비교표.md#5-정형-지도학습-회귀--분류-ml)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

@@ -1,0 +1,208 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t03-readme a dds:Document ;
+    skos:prefLabel "Track 3. 빈도주의 기초통계 검정 (`03-statistics/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t03-readme/p1>,
+        <https://example.org/data/component/da-t03-readme/s2>,
+        <https://example.org/data/component/da-t03-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t03-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/l5-i1>,
+        <https://example.org/data/component/da-t03-readme/l5-i2>,
+        <https://example.org/data/component/da-t03-readme/l5-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t03-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[실습 01 — 카이제곱·베이즈 A/B·톰슨 샘플링](../../02-examples/01-chi_square_bayesian/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-readme/l5-i3> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 1. 통계 검정](../../../docs/03-알고리즘_특성별_비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t03-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 2. 지표 체계 설계](../02-metric_design/README.md) · **다음:** [Track 4. 베이즈 통계](../04-bayesian/README.md)
+>
+> 표본에서 모집단을 추론하고(신뢰구간), 차이가 우연인지 판단하는(t-검정·ANOVA·카이제곱·다중비교 보정) 핵심 검정 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t03-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/s2-h>,
+        <https://example.org/data/component/da-t03-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/l5>,
+        <https://example.org/data/component/da-t03-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t03-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t03-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r1>,
+        <https://example.org/data/component/da-t03-readme/t3-r2>,
+        <https://example.org/data/component/da-t03-readme/t3-r3>,
+        <https://example.org/data/component/da-t03-readme/t3-r4>,
+        <https://example.org/data/component/da-t03-readme/t3-r5>,
+        <https://example.org/data/component/da-t03-readme/t3-r6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t03-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 표본과 신뢰구간](01-표본과_신뢰구간.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "모집단·표본, 표준오차(SE), 중심극한정리(CLT), 95% 신뢰구간"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 가설검정과 p-value](02-가설검정과_p-value.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "귀무/대립가설, 1종·2종 오류, 검정력, p-value 오해 바로잡기"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 평균 비교: t-검정과 ANOVA](03-평균_비교_t검정과_ANOVA.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "독립/대응 t-검정, Welch's t-test, 일원분산분석(ANOVA)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r5-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r5-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r5-c2> a dds:Component ;
+    dds:hasContent "[04. 범주와 비율 비교: 카이제곱 검정](04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r5-c3> a dds:Component ;
+    dds:hasContent "적합도 검정(SRM), 독립성 검정(2×2), 피셔 정확 검정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t03-readme/t3-r6-c1>,
+        <https://example.org/data/component/da-t03-readme/t3-r6-c2>,
+        <https://example.org/data/component/da-t03-readme/t3-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t03-readme/t3-r6-c1> a dds:Component ;
+    dds:hasContent "5"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r6-c2> a dds:Component ;
+    dds:hasContent "[05. 상관·회귀 기초와 다중 비교 함정](05-상관_회귀_기초와_다중비교.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t03-readme/t3-r6-c3> a dds:Component ;
+    dds:hasContent "피어슨·스피어만 상관, 단순회귀와 R², 본페로니·FDR(BH) 보정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

@@ -122,7 +122,7 @@ doc:da-t07-05 a dds:Document ;
 title: 05. 피처 엔지니어링과 전처리 (Feature Engineering)
 track: Track 7 (머신러닝 핵심)
 order: 5
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md)"
 next: "[06-모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md)"
 estimated_time: 20분
@@ -171,7 +171,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t07-05/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 7. 머신러닝 핵심 · **소요 시간:** 약 20분 · **이전:** [04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) · **다음:** [06-모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md) · **비교표:** [10. 시계열 비교 기준 & 전처리(스케일링 · 인코딩) 비교](../../../docs/03-알고리즘-특성별-비교표.md#10-시계열-비교-기준--전처리스케일링--인코딩-비교)"@ko ;
+    dds:hasContent "> **트랙:** Track 7. 머신러닝 핵심 · **소요 시간:** 약 20분 · **이전:** [04-교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) · **다음:** [06-모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md) · **비교표:** [10. 시계열 비교 기준 & 전처리(스케일링 · 인코딩) 비교](../../../docs/03-알고리즘_특성별_비교표.md#10-시계열-비교-기준--전처리스케일링--인코딩-비교)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

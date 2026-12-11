@@ -201,7 +201,7 @@ doc:da-t03-04 a dds:Document ;
 title: 04. 범주와 비율 비교 — 카이제곱 검정 (Chi-Square Test)
 track: Track 3 (비교와 기초통계 검정)
 order: 4
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[03-평균 비교: t-검정과 ANOVA](03-평균_비교_t검정과_ANOVA.md)"
 next: "[05-상관·회귀 기초와 다중 비교 함정](05-상관_회귀_기초와_다중비교.md)"
 estimated_time: 20분
@@ -281,7 +281,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t03-04/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 3. 빈도주의 기초통계 검정 · **소요 시간:** 약 20분 · **이전:** [03-평균 비교: t-검정과 ANOVA](03-평균_비교_t검정과_ANOVA.md) · **다음:** [05-상관·회귀 기초와 다중 비교 함정](05-상관_회귀_기초와_다중비교.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasContent "> **트랙:** Track 3. 빈도주의 기초통계 검정 · **소요 시간:** 약 20분 · **이전:** [03-평균 비교: t-검정과 ANOVA](03-평균_비교_t검정과_ANOVA.md) · **다음:** [05-상관·회귀 기초와 다중 비교 함정](05-상관_회귀_기초와_다중비교.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘_특성별_비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

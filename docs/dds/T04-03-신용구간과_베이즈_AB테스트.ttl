@@ -131,7 +131,7 @@ doc:da-t04-03 a dds:Document ;
 title: 03. 신용구간과 베이즈 A/B 테스트
 track: Track 4 (베이즈 통계)
 order: 3
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[02-켤레 사전분포와 Beta-Binomial 업데이트](02-켤레_사전분포와_Beta-Binomial_업데이트.md)"
 next: "[04-MCMC와 베이즈 모델링 직관](04-MCMC와_베이즈_모델링_직관.md)"
 estimated_time: 15분
@@ -184,7 +184,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t04-03/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 4. 베이즈 통계 · **소요 시간:** 약 15분 · **이전:** [02-켤레 사전분포와 Beta-Binomial 업데이트](02-켤레_사전분포와_Beta-Binomial_업데이트.md) · **다음:** [04-MCMC와 베이즈 모델링 직관](04-MCMC와_베이즈_모델링_직관.md) · **연결 사례:** [사례 01. 전환율 착시와 A/B 의사결정](../../03-cases/01-ab-decision/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
+    dds:hasContent "> **트랙:** Track 4. 베이즈 통계 · **소요 시간:** 약 15분 · **이전:** [02-켤레 사전분포와 Beta-Binomial 업데이트](02-켤레_사전분포와_Beta-Binomial_업데이트.md) · **다음:** [04-MCMC와 베이즈 모델링 직관](04-MCMC와_베이즈_모델링_직관.md) · **연결 사례:** [사례 01. 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘_특성별_비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

@@ -103,7 +103,7 @@ doc:da-t10-01 a dds:Document ;
 title: 01. 검색 · 추천 · RAG 랭킹 평가지표 (Recall@K · MRR · NDCG@K)
 track: Track 10 (실전 심화 주제)
 order: 1
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 next: "[02-시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md)"
 estimated_time: 20분
 status: active
@@ -157,7 +157,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t10-01/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 10. 실전 심화 주제 · **소요 시간:** 약 20분 · **다음:** [02-시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md) · **비교표:** [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘-특성별-비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
+    dds:hasContent "> **트랙:** Track 10. 실전 심화 주제 · **소요 시간:** 약 20분 · **다음:** [02-시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md) · **비교표:** [11. 평가지표 총정리 (회귀 · 분류 · 랭킹 · 보정 · 평가자 일치도)](../../../docs/03-알고리즘_특성별_비교표.md#11-평가지표-총정리-회귀--분류--랭킹--보정--평가자-일치도)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

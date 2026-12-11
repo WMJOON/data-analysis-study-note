@@ -11,10 +11,10 @@
 ```text
 data-analysis-study-note/
 ├── docs/                     # 레퍼런스 가이드 (로드맵 · 용어사전 · 비교표 · 파라미터 · DDS)
-│   ├── 01-학습-로드맵.md
-│   ├── 02-분석기법-용어사전.md
-│   ├── 03-알고리즘-특성별-비교표.md
-│   ├── 04-알고리즘-파라미터-가이드.md
+│   ├── 01-학습_로드맵.md
+│   ├── 02-분석기법_용어사전.md
+│   ├── 03-알고리즘_특성별_비교표.md
+│   ├── 04-알고리즘_파라미터_가이드.md
 │   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (80/80 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
@@ -31,8 +31,8 @@ data-analysis-study-note/
 | **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~12 전체 42편 상세 목차 (지표 → 통계 → 베이즈 → 인과 → 다변량 → ML → 그래프 → KG ML → LLM Eval) |
 | **실습 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | 결과표·Mermaid 차트 해설(`README.md`) + 실행 코드(`.py`) 10개 폴더 묶음 |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
-| **레퍼런스** | [로드맵](docs/01-학습-로드맵.md) · [용어사전](docs/02-분석기법-용어사전.md) · [특성별 비교표](docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](docs/04-알고리즘-파라미터-가이드.md) | 전체 학습 순서, 기법 용어, 12영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
-| **구조화 검증** | [docs/dds/구조화-결과.md](docs/dds/구조화-결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`80/80 PASS`) |
+| **레퍼런스** | [로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md) | 전체 학습 순서, 기법 용어, 12영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
+| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`80/80 PASS`) |
 
 ---
 

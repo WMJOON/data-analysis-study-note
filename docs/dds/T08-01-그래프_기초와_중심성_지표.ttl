@@ -137,7 +137,7 @@ doc:da-t08-01 a dds:Document ;
 title: 01. 그래프 기초와 중심성 지표 (Centrality)
 track: Track 8 (그래프 분석)
 order: 1
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 next: "[02-커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md)"
 estimated_time: 20분
 status: active
@@ -209,7 +209,7 @@ M은 Degree가 2로 하위권이지만 **매개 중심성(Betweenness) 1등**이
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t08-01/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 8. 그래프 분석 · **소요 시간:** 약 20분 · **다음:** [02-커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md) · **비교표:** [7. 그래프(네트워크) 구조 분석](../../../docs/03-알고리즘-특성별-비교표.md#7-그래프네트워크-구조-분석)"@ko ;
+    dds:hasContent "> **트랙:** Track 8. 그래프 분석 · **소요 시간:** 약 20분 · **다음:** [02-커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md) · **비교표:** [7. 그래프(네트워크) 구조 분석](../../../docs/03-알고리즘_특성별_비교표.md#7-그래프네트워크-구조-분석)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

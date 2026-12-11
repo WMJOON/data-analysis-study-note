@@ -1,6 +1,6 @@
 # Track 3. 빈도주의 기초통계 검정 (`03-statistics/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 2. 지표 체계 설계](../02-metric-design/README.md) · **다음:** [Track 4. 베이즈 통계](../04-bayesian/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 2. 지표 체계 설계](../02-metric_design/README.md) · **다음:** [Track 4. 베이즈 통계](../04-bayesian/README.md)
 >
 > 표본에서 모집단을 추론하고(신뢰구간), 차이가 우연인지 판단하는(t-검정·ANOVA·카이제곱·다중비교 보정) 핵심 검정 트랙입니다.
 
@@ -16,6 +16,6 @@
 
 ## 연결 실습 · 사례 · 비교표
 
-- [실습 01 — 카이제곱·베이즈 A/B·톰슨 샘플링](../../02-examples/01-chi-square-bayesian/README.md)
-- [사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab-decision/README.md)
-- [특성별 비교표 — 1. 통계 검정](../../../docs/03-알고리즘-특성별-비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)
+- [실습 01 — 카이제곱·베이즈 A/B·톰슨 샘플링](../../02-examples/01-chi_square_bayesian/README.md)
+- [사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md)
+- [특성별 비교표 — 1. 통계 검정](../../../docs/03-알고리즘_특성별_비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)

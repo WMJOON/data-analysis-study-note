@@ -178,7 +178,7 @@ doc:da-t01-03 a dds:Document ;
 title: 03. 평균의 함정과 분포 읽기
 track: Track 1 (지표를 보는 법)
 order: 3
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[02-비율과 변화율의 함정](02-비율과_변화율의_함정.md)"
 next: "[04-시계열과 추세 읽기](04-시계열과_추세_읽기.md)"
 estimated_time: 15분
@@ -267,7 +267,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t01-03/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 1. 지표를 보는 법 · **소요 시간:** 약 15분 · **이전:** [02-비율과 변화율의 함정](02-비율과_변화율의_함정.md) · **다음:** [04-시계열과 추세 읽기](04-시계열과_추세_읽기.md) · **비교표:** [9. 지표 · 대푯값 · 리텐션 측정 방식 비교](../../../docs/03-알고리즘-특성별-비교표.md#9-지표--대푯값--리텐션-측정-방식-비교)"@ko ;
+    dds:hasContent "> **트랙:** Track 1. 지표를 보는 법 · **소요 시간:** 약 15분 · **이전:** [02-비율과 변화율의 함정](02-비율과_변화율의_함정.md) · **다음:** [04-시계열과 추세 읽기](04-시계열과_추세_읽기.md) · **비교표:** [9. 지표 · 대푯값 · 리텐션 측정 방식 비교](../../../docs/03-알고리즘_특성별_비교표.md#9-지표--대푯값--리텐션-측정-방식-비교)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

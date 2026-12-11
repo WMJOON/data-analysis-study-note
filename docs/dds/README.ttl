@@ -18,10 +18,10 @@ doc:da-readme a dds:Document ;
     dds:codeLanguage "text" ;
     dds:hasContent """data-analysis-study-note/
 ├── docs/                     # 레퍼런스 가이드 (로드맵 · 용어사전 · 비교표 · 파라미터 · DDS)
-│   ├── 01-학습-로드맵.md
-│   ├── 02-분석기법-용어사전.md
-│   ├── 03-알고리즘-특성별-비교표.md
-│   ├── 04-알고리즘-파라미터-가이드.md
+│   ├── 01-학습_로드맵.md
+│   ├── 02-분석기법_용어사전.md
+│   ├── 03-알고리즘_특성별_비교표.md
+│   ├── 04-알고리즘_파라미터_가이드.md
 │   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (80/80 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
@@ -198,7 +198,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t8-r5-c2> a dds:Component ;
-    dds:hasContent "[로드맵](docs/01-학습-로드맵.md) · [용어사전](docs/02-분석기법-용어사전.md) · [특성별 비교표](docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](docs/04-알고리즘-파라미터-가이드.md)"@ko ;
+    dds:hasContent "[로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -220,7 +220,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t8-r6-c2> a dds:Component ;
-    dds:hasContent "[docs/dds/구조화-결과.md](docs/dds/구조화-결과.md)"@ko ;
+    dds:hasContent "[docs/dds/구조화_결과.md](docs/dds/구조화_결과.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

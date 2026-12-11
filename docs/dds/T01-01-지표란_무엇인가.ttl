@@ -154,7 +154,7 @@ doc:da-t01-01 a dds:Document ;
 title: 01. 지표란 무엇인가 — 숫자가 아니라 정의를 읽는다
 track: Track 1 (지표를 보는 법)
 order: 1
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 next: "[02-비율과 변화율의 함정](02-비율과_변화율의_함정.md)"
 estimated_time: 15분
 status: active

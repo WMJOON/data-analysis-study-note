@@ -2,7 +2,7 @@
 title: 04. MCMC와 베이즈 모델링 직관
 track: Track 4 (베이즈 통계)
 order: 4
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[03-신용구간과 베이즈 A/B 테스트](03-신용구간과_베이즈_AB테스트.md)"
 estimated_time: 15분
 status: active

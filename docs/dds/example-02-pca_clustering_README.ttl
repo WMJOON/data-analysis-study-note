@@ -1,0 +1,540 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-02-readme a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-example-02-readme/p1>,
+        <https://example.org/data/component/da-example-02-readme/s13>,
+        <https://example.org/data/component/da-example-02-readme/s2>,
+        <https://example.org/data/component/da-example-02-readme/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-02-readme/code16> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "K-Means 군집 수 K에 따른 WCSS 감소 추이 (Elbow)"
+    x-axis ["K=2", "K=3", "K=4", "K=5"]
+    y-axis "WCSS (Inertia)" 200 --> 600
+    line [556.1, 417.4, 315.0, 271.6]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-02-readme/code20> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent "python3 notes/02-examples/02-pca_clustering/02_pca_and_clustering.py"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-02-readme/code8> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "표준화 전(막대) vs 표준화 후(선) PCA 주성분별 설명 분산 (%)"
+    x-axis ["PC1", "PC2", "PC3"]
+    y-axis "설명 분산 비율 (%)" 0 --> 105
+    bar [100.0, 0.0, 0.0]
+    line [62.7, 33.3, 4.0]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-02-readme/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/l11-i1> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-02-readme/l11-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:** 원 단위 그대로 PCA를 돌리면 숫자가 큰 `연매출` 하나가 분산 100%를 먹어버려 `월방문수`와 `체류분`의 구조가 완전히 사라진다. Z-score 표준화(`StandardScaler`)를 거쳐야 비로소 **\"PC1 = 활성도(매출+방문), PC2 = 체류시간\"**이라는 진짜 2축 구조(누적 `96.02%`)가 드러난다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-02-readme/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/l17-i1> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-02-readme/l17-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:** WCSS는 `K`를 늘릴수록 무조건 줄어들기 때문에 WCSS만 보면 최적 `K`를 고를 수 없다. 또한 이 데이터는 연속 정규분포라 뚜렷한 덩어리가 없어 실루엣 점수가 `0.30 ~ 0.33` 수준에 머문다 — 실루엣이 `0.5` 미만이라면 **\"군집이 실제로 존재하지 않는 연속 분포일 수 있다\"**고 의심해야 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-02-readme/p1> a dds:Component ;
+    dds:hasContent """---
+title: 02. 표준화 전/후 PCA 분산 왜곡과 K-Means 실루엣 예제
+category: 실행 결과 해설 예제
+parent: "../README.md"
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, PCA, 표준화, K-Means, 실루엣점수]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p14> a dds:Component ;
+    dds:hasContent "**설정:** 표준화된 3차원 데이터(`X_std`)에 K-Means를 `K = 2 ~ 5`로 돌리고, 군집 내 제곱합(WCSS, Inertia)과 실루엣 점수(Silhouette)를 비교했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p3> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`02_pca_and_clustering.py`](02_pca_and_clustering.py)
+>
+> **대응 노트:** [공분산·표준화](../../01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md) · [PCA 주성분 분석](../../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [군집화와 비선형 시각화](../../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/p6> a dds:Component ;
+    dds:hasContent """**설정:** 고객 300명의 3개 변수를 생성했다.
+- `연매출`: 천만 원 단위 (`~5,000만 ± 1,500만`) — 잠재 활성도와 연동
+- `월방문수`: 회 단위 (`~15 ± 5`) — 잠재 활성도와 연동
+- `체류분`: 분 단위 (`~30 ± 8`) — 매출·방문과 무관한 독립 축"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-02-readme/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/code16>,
+        <https://example.org/data/component/da-example-02-readme/l17>,
+        <https://example.org/data/component/da-example-02-readme/p14>,
+        <https://example.org/data/component/da-example-02-readme/p18>,
+        <https://example.org/data/component/da-example-02-readme/s13-h>,
+        <https://example.org/data/component/da-example-02-readme/s19>,
+        <https://example.org/data/component/da-example-02-readme/t15> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-02-readme/s13-h> a dds:Component ;
+    dds:hasContent "예제 2. K-Means 군집 수(`K`)별 WCSS와 실루엣 점수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-02-readme/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/code20>,
+        <https://example.org/data/component/da-example-02-readme/s19-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-02-readme/s19-h> a dds:Component ;
+    dds:hasContent "직접 실행해보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-02-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/p3>,
+        <https://example.org/data/component/da-example-02-readme/p4>,
+        <https://example.org/data/component/da-example-02-readme/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-02-readme/s2-h> a dds:Component ;
+    dds:hasContent "02. 표준화 전/후 PCA 분산 왜곡과 K-Means 실루엣 예제"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-02-readme/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/code8>,
+        <https://example.org/data/component/da-example-02-readme/p6>,
+        <https://example.org/data/component/da-example-02-readme/s5-h>,
+        <https://example.org/data/component/da-example-02-readme/s9>,
+        <https://example.org/data/component/da-example-02-readme/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-02-readme/s5-h> a dds:Component ;
+    dds:hasContent "예제 1. 표준화 전 vs 후 PCA — 단위가 큰 변수의 분산 독식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-02-readme/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/l11>,
+        <https://example.org/data/component/da-example-02-readme/p12>,
+        <https://example.org/data/component/da-example-02-readme/s9-h>,
+        <https://example.org/data/component/da-example-02-readme/t10> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-02-readme/s9-h> a dds:Component ;
+    dds:hasContent "표준화 후 PC1 로딩(적재량) 해석"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-02-readme/t10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t10-r1>,
+        <https://example.org/data/component/da-example-02-readme/t10-r2>,
+        <https://example.org/data/component/da-example-02-readme/t10-r3>,
+        <https://example.org/data/component/da-example-02-readme/t10-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-02-readme/t10-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t10-r1-c1>,
+        <https://example.org/data/component/da-example-02-readme/t10-r1-c2>,
+        <https://example.org/data/component/da-example-02-readme/t10-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t10-r1-c1> a dds:Component ;
+    dds:hasContent "변수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r1-c2> a dds:Component ;
+    dds:hasContent "PC1 로딩"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r1-c3> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t10-r2-c1>,
+        <https://example.org/data/component/da-example-02-readme/t10-r2-c2>,
+        <https://example.org/data/component/da-example-02-readme/t10-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t10-r2-c1> a dds:Component ;
+    dds:hasContent "`연매출`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r2-c2> a dds:Component ;
+    dds:hasContent "**`+0.706`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r2-c3> a dds:Component ;
+    dds:hasContent "PC1을 함께 구성하는 핵심 축"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t10-r3-c1>,
+        <https://example.org/data/component/da-example-02-readme/t10-r3-c2>,
+        <https://example.org/data/component/da-example-02-readme/t10-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t10-r3-c1> a dds:Component ;
+    dds:hasContent "`월방문수`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r3-c2> a dds:Component ;
+    dds:hasContent "**`+0.707`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r3-c3> a dds:Component ;
+    dds:hasContent "연매출과 거의 같은 비중으로 움직임"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t10-r4-c1>,
+        <https://example.org/data/component/da-example-02-readme/t10-r4-c2>,
+        <https://example.org/data/component/da-example-02-readme/t10-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t10-r4-c1> a dds:Component ;
+    dds:hasContent "`체류분`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r4-c2> a dds:Component ;
+    dds:hasContent "`+0.032`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t10-r4-c3> a dds:Component ;
+    dds:hasContent "PC1과 거의 무관 → 별도 축(PC2)으로 분리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r4>,
+        <https://example.org/data/component/da-example-02-readme/t15-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-02-readme/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r1-c1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r1-c2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r1-c3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t15-r1-c1> a dds:Component ;
+    dds:hasContent "군집 수 `K`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r1-c2> a dds:Component ;
+    dds:hasContent "WCSS (Inertia, 낮을수록 밀집)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r1-c3> a dds:Component ;
+    dds:hasContent "실루엣 점수 (높을수록 분리 양호)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r1-c4> a dds:Component ;
+    dds:hasContent "해석"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r2-c1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r2-c2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r2-c3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**`K = 2`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r2-c2> a dds:Component ;
+    dds:hasContent "`556.1`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r2-c3> a dds:Component ;
+    dds:hasContent "**`0.328`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r2-c4> a dds:Component ;
+    dds:hasContent "실루엣 최고점 (가장 단순한 2분할)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r3-c1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r3-c2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r3-c3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t15-r3-c1> a dds:Component ;
+    dds:hasContent "`K = 3`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r3-c2> a dds:Component ;
+    dds:hasContent "`417.4`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`0.300`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r3-c4> a dds:Component ;
+    dds:hasContent "WCSS 감소하나 경계 다소 모호"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r4-c1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r4-c2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r4-c3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t15-r4-c1> a dds:Component ;
+    dds:hasContent "`K = 4`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r4-c2> a dds:Component ;
+    dds:hasContent "`315.0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r4-c3> a dds:Component ;
+    dds:hasContent "`0.315`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r4-c4> a dds:Component ;
+    dds:hasContent "완만한 엘보 구간"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t15-r5-c1>,
+        <https://example.org/data/component/da-example-02-readme/t15-r5-c2>,
+        <https://example.org/data/component/da-example-02-readme/t15-r5-c3>,
+        <https://example.org/data/component/da-example-02-readme/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t15-r5-c1> a dds:Component ;
+    dds:hasContent "`K = 5`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r5-c2> a dds:Component ;
+    dds:hasContent "`271.6`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r5-c3> a dds:Component ;
+    dds:hasContent "`0.306`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t15-r5-c4> a dds:Component ;
+    dds:hasContent "추가 분할 이득 둔화"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t7-r1>,
+        <https://example.org/data/component/da-example-02-readme/t7-r2>,
+        <https://example.org/data/component/da-example-02-readme/t7-r3>,
+        <https://example.org/data/component/da-example-02-readme/t7-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-02-readme/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t7-r1-c1>,
+        <https://example.org/data/component/da-example-02-readme/t7-r1-c2>,
+        <https://example.org/data/component/da-example-02-readme/t7-r1-c3>,
+        <https://example.org/data/component/da-example-02-readme/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t7-r1-c1> a dds:Component ;
+    dds:hasContent "주성분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r1-c2> a dds:Component ;
+    dds:hasContent "표준화 **전** 설명 분산"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r1-c3> a dds:Component ;
+    dds:hasContent "표준화 **후** 설명 분산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r1-c4> a dds:Component ;
+    dds:hasContent "표준화 후 누적 분산"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t7-r2-c1>,
+        <https://example.org/data/component/da-example-02-readme/t7-r2-c2>,
+        <https://example.org/data/component/da-example-02-readme/t7-r2-c3>,
+        <https://example.org/data/component/da-example-02-readme/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**PC1**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r2-c2> a dds:Component ;
+    dds:hasContent "**`100.00%`** *(연매출이 사실상 독식)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r2-c3> a dds:Component ;
+    dds:hasContent "**`62.70%`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r2-c4> a dds:Component ;
+    dds:hasContent "`62.70%`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t7-r3-c1>,
+        <https://example.org/data/component/da-example-02-readme/t7-r3-c2>,
+        <https://example.org/data/component/da-example-02-readme/t7-r3-c3>,
+        <https://example.org/data/component/da-example-02-readme/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**PC2**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r3-c2> a dds:Component ;
+    dds:hasContent "`0.00%`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r3-c3> a dds:Component ;
+    dds:hasContent "**`33.32%`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r3-c4> a dds:Component ;
+    dds:hasContent "**`96.02%`**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-02-readme/t7-r4-c1>,
+        <https://example.org/data/component/da-example-02-readme/t7-r4-c2>,
+        <https://example.org/data/component/da-example-02-readme/t7-r4-c3>,
+        <https://example.org/data/component/da-example-02-readme/t7-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-02-readme/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**PC3**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r4-c2> a dds:Component ;
+    dds:hasContent "`0.00%`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r4-c3> a dds:Component ;
+    dds:hasContent "`3.98%`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-02-readme/t7-r4-c4> a dds:Component ;
+    dds:hasContent "`100.00%`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

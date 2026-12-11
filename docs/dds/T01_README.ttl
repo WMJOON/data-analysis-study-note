@@ -1,0 +1,196 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-readme a dds:Document ;
+    skos:prefLabel "Track 1. 지표를 보는 법 (`01-metrics/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t01-readme/p1>,
+        <https://example.org/data/component/da-t01-readme/s2>,
+        <https://example.org/data/component/da-t01-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/l5-i1> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 9. 지표·리텐션·수익화](../../../docs/03-알고리즘_특성별_비교표.md#9-지표--리텐션--수익화-비교)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **다음:** [Track 2. 지표 체계 설계](../02-metric_design/README.md)
+>
+> 숫자 하나를 곧이곧대로 믿지 않고, 분자·분모·분포·시계열·코호트 관점에서 지표의 착시를 걸러내는 기초 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/s2-h>,
+        <https://example.org/data/component/da-t01-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/l5>,
+        <https://example.org/data/component/da-t01-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r1>,
+        <https://example.org/data/component/da-t01-readme/t3-r2>,
+        <https://example.org/data/component/da-t01-readme/t3-r3>,
+        <https://example.org/data/component/da-t01-readme/t3-r4>,
+        <https://example.org/data/component/da-t01-readme/t3-r5>,
+        <https://example.org/data/component/da-t01-readme/t3-r6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 지표란 무엇인가](01-지표란_무엇인가.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "허영 지표 vs 실행 가능 지표, 분자·분모 정의, 집계 단위"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 비율과 변화율의 함정](02-비율과_변화율의_함정.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "`%` vs `%p`, 기저효과, 심슨의 역설, 가중평균 vs 단순평균"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "평균·중앙값·백분위수(P50/P90/P99), 왜도·이상치·롱테일"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r5-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r5-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r5-c2> a dds:Component ;
+    dds:hasContent "[04. 시계열과 추세 읽기](04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r5-c3> a dds:Component ;
+    dds:hasContent "추세·계절성·노이즈, 이동평균, YoY/MoM/WoW/QoQ/TTM/YTD"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r6-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r6-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r6-c1> a dds:Component ;
+    dds:hasContent "5"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r6-c2> a dds:Component ;
+    dds:hasContent "[05. 지표 분해와 코호트](05-지표_분해와_코호트.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r6-c3> a dds:Component ;
+    dds:hasContent "KPI 트리(곱셈·덧셈 분해), 세그먼트 드릴다운, 코호트 분석"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

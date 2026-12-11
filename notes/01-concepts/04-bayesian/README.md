@@ -15,6 +15,6 @@
 
 ## 연결 실습 · 사례 · 비교표
 
-- [실습 01 — 카이제곱·베이즈 A/B·톰슨 샘플링](../../02-examples/01-chi-square-bayesian/README.md)
-- [실습 07 — 파라미터 변화 체감 (베이즈 사전 강도)](../../02-examples/07-parameter-effects/README.md)
-- [사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab-decision/README.md)
+- [실습 01 — 카이제곱·베이즈 A/B·톰슨 샘플링](../../02-examples/01-chi_square_bayesian/README.md)
+- [실습 07 — 파라미터 변화 체감 (베이즈 사전 강도)](../../02-examples/07-parameter_effects/README.md)
+- [사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md)

@@ -132,7 +132,7 @@ doc:da-t07-04 a dds:Document ;
 title: 04. 교차검증 · 하이퍼파라미터 · 데이터 누수 (Data Leakage)
 track: Track 7 (머신러닝 핵심)
 order: 4
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[03-트리 모델과 앙상블: 랜덤포레스트·부스팅](03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"
 next: "[05-피처 엔지니어링과 전처리](05-피처_엔지니어링과_전처리.md)"
 estimated_time: 20분

@@ -1,6 +1,6 @@
 # 개념 노트 전체 목차 (`notes/01-concepts/`)
 
-> **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습-로드맵.md) · [분석기법 용어 사전](../../docs/02-분석기법-용어사전.md) · [알고리즘 특성별 비교표](../../docs/03-알고리즘-특성별-비교표.md) · [파라미터 가이드](../../docs/04-알고리즘-파라미터-가이드.md)
+> **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습_로드맵.md) · [분석기법 용어 사전](../../docs/02-분석기법_용어사전.md) · [알고리즘 특성별 비교표](../../docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](../../docs/04-알고리즘_파라미터_가이드.md)
 >
 > **구성:** `Track 1 ~ Track 12` 총 **42편** — 지표 읽기부터 통계·베이즈·인과추론·다변량·머신러닝·그래프·지식그래프 ML·LLM 평가 통계까지 순서대로 정리했습니다.
 
@@ -16,13 +16,13 @@
 | 4 | [04-시계열과 추세 읽기](01-metrics/04-시계열과_추세_읽기.md) | 추세·계절성·노이즈 분해, 이동평균, YoY/MoM/WoW/**QoQ/TTM/YTD** 비교 |
 | 5 | [05-지표 분해와 코호트](01-metrics/05-지표_분해와_코호트.md) | KPI 트리(곱셈·덧셈 분해), 세그먼트 드릴다운, 코호트(Cohort) 분석 |
 
-## Track 2. 지표 체계 설계 (`02-metric-design/`, 3편)
+## Track 2. 지표 체계 설계 (`02-metric_design/`, 3편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01-북극성 지표와 지표 계층](02-metric-design/01-북극성_지표와_지표_계층.md) | NSM, 입력/출력 지표, 가드레일 지표, 굿하트의 법칙(Goodhart's Law) |
-| 2 | [02-퍼널과 리텐션 구조](02-metric-design/02-퍼널과_리텐션_구조.md) | AARRR 퍼널 전환율, Classic/Rolling/Unbounded 리텐션, Stickiness(DAU/MAU) |
-| 3 | [03-수익화 지표: ARPU·LTV·CAC](02-metric-design/03-수익화_지표_ARPU_LTV_CAC.md) | ARPU·ARPPU, LTV/CAC 비율, 회수 기간(Payback Period), 공헌이익 |
+| 1 | [01-북극성 지표와 지표 계층](02-metric_design/01-북극성_지표와_지표_계층.md) | NSM, 입력/출력 지표, 가드레일 지표, 굿하트의 법칙(Goodhart's Law) |
+| 2 | [02-퍼널과 리텐션 구조](02-metric_design/02-퍼널과_리텐션_구조.md) | AARRR 퍼널 전환율, Classic/Rolling/Unbounded 리텐션, Stickiness(DAU/MAU) |
+| 3 | [03-수익화 지표: ARPU·LTV·CAC](02-metric_design/03-수익화_지표_ARPU_LTV_CAC.md) | ARPU·ARPPU, LTV/CAC 비율, 회수 기간(Payback Period), 공헌이익 |
 
 ## Track 3. 빈도주의 기초통계 검정 (`03-statistics/`, 5편)
 
@@ -60,23 +60,23 @@
 | 3 | [03-다중회귀와 다중공선성·정규화](06-multivariate/03-다중회귀와_다중공선성_정규화.md) | 편회귀계수, VIF(분산팽창인자), Ridge(L2)·Lasso(L1)·ElasticNet |
 | 4 | [04-군집화와 비선형 시각화: t-SNE·UMAP](06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) | K-Means·DBSCAN·HDBSCAN, t-SNE vs UMAP, **텍스트 임베딩의 UMAP 활용** |
 
-## Track 7. 머신러닝 핵심 (`07-machine-learning/`, 6편)
+## Track 7. 머신러닝 핵심 (`07-machine_learning/`, 6편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01-지도학습 뼈대: 손실함수·경사하강법](07-machine-learning/01-지도학습_뼈대와_손실함수_경사하강법.md) | MSE·MAE·Cross-Entropy, 경사하강법(SGD/Adam), 편향-분산 트레이드오프 |
-| 2 | [02-로지스틱 회귀와 분류 평가지표](07-machine-learning/02-로지스틱_회귀와_분류_평가지표.md) | 시그모이드·오즈비, 혼동행렬, Precision/Recall/F1, ROC-AUC vs PR-AUC |
-| 3 | [03-트리 모델과 앙상블: 랜덤포레스트·부스팅](07-machine-learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) | 지니·엔트로피, 배깅 vs 부스팅(XGBoost/LightGBM/CatBoost), **트리 × 온톨로지 혼합 설계** |
-| 4 | [04-교차검증 · 하이퍼파라미터 · 데이터 누수](07-machine-learning/04-교차검증_하이퍼파라미터_데이터누수.md) | Stratified/Group/TimeSeries CV, Grid/Random/Bayesian 탐색, `Pipeline` 누수 차단 |
-| 5 | [05-피처 엔지니어링과 전처리](07-machine-learning/05-피처_엔지니어링과_전처리.md) | 결측치·이상치, One-Hot/Target/Frequency 인코딩, 로그·시간·상호작용 피처 |
-| 6 | [06-모델 해석(SHAP)과 실전 ML 워크플로우](07-machine-learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) | Permutation Importance, SHAP(전역·국소 해석), 드리프트 모니터링 |
+| 1 | [01-지도학습 뼈대: 손실함수·경사하강법](07-machine_learning/01-지도학습_뼈대와_손실함수_경사하강법.md) | MSE·MAE·Cross-Entropy, 경사하강법(SGD/Adam), 편향-분산 트레이드오프 |
+| 2 | [02-로지스틱 회귀와 분류 평가지표](07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md) | 시그모이드·오즈비, 혼동행렬, Precision/Recall/F1, ROC-AUC vs PR-AUC |
+| 3 | [03-트리 모델과 앙상블: 랜덤포레스트·부스팅](07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md) | 지니·엔트로피, 배깅 vs 부스팅(XGBoost/LightGBM/CatBoost), **트리 × 온톨로지 혼합 설계** |
+| 4 | [04-교차검증 · 하이퍼파라미터 · 데이터 누수](07-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) | Stratified/Group/TimeSeries CV, Grid/Random/Bayesian 탐색, `Pipeline` 누수 차단 |
+| 5 | [05-피처 엔지니어링과 전처리](07-machine_learning/05-피처_엔지니어링과_전처리.md) | 결측치·이상치, One-Hot/Target/Frequency 인코딩, 로그·시간·상호작용 피처 |
+| 6 | [06-모델 해석(SHAP)과 실전 ML 워크플로우](07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) | Permutation Importance, SHAP(전역·국소 해석), 드리프트 모니터링 |
 
-## Track 8. 그래프(네트워크) 분석 (`08-graph-analysis/`, 2편)
+## Track 8. 그래프(네트워크) 분석 (`08-graph_analysis/`, 2편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01-그래프 기초와 중심성 지표](08-graph-analysis/01-그래프_기초와_중심성_지표.md) | Degree·Betweenness·Closeness·PageRank 중심성 4종 비교 |
-| 2 | [02-커뮤니티 탐지와 경로 분석](08-graph-analysis/02-커뮤니티_탐지와_경로_분석.md) | Louvain/Leiden·모듈러리티($Q$), 최단경로(Dijkstra)·연결요소 |
+| 1 | [01-그래프 기초와 중심성 지표](08-graph_analysis/01-그래프_기초와_중심성_지표.md) | Degree·Betweenness·Closeness·PageRank 중심성 4종 비교 |
+| 2 | [02-커뮤니티 탐지와 경로 분석](08-graph_analysis/02-커뮤니티_탐지와_경로_분석.md) | Louvain/Leiden·모듈러리티($Q$), 최단경로(Dijkstra)·연결요소 |
 
 ## Track 9. 분석 결과·쿼리 리뷰 (`09-review/`, 1편)
 
@@ -93,17 +93,17 @@
 | 3 | [03-확률 보정 · 업리프트 모델링 · 밴딧](10-advanced/03-확률보정_업리프트_밴딧.md) | Platt/Isotonic 보정·ECE, T-Learner/X-Learner 업리프트, UCB·톰슨 샘플링 |
 | 4 | [04-생존 분석: 카플란-마이어와 콕스 회귀](10-advanced/04-생존_분석_카플란마이어_콕스회귀.md) | 우측 중도절단(Right Censoring), Kaplan-Meier 곡선, Cox 비례위험모형 |
 
-## Track 11. 지식그래프 ML (`11-kg-ml/`, 3편)
+## Track 11. 지식그래프 ML (`11-kg_ml/`, 3편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01-지식그래프 임베딩 (KGE): TransE · RotatE](11-kg-ml/01-지식그래프_임베딩_TransE_RotatE.md) | TransE, DistMult, **ComplEx(복소 켤레)**, **RotatE(복소 회전)** 수식과 관계 표현력 |
-| 2 | [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](11-kg-ml/02-그래프_신경망_GNN_직관.md) | 메시지 패싱, GCN·GraphSAGE·GAT·R-GCN 개별 수식과 원논문(arXiv) |
-| 3 | [03-온톨로지 × ML 하이브리드 엔드투엔드 파이프라인](11-kg-ml/03-온톨로지_ML_하이브리드_파이프라인.md) | SHACL 검증 → OWL 추론 → OWA(`NaN`) 피처화 → 트리 모델 → 정책 가드레일 |
+| 1 | [01-지식그래프 임베딩 (KGE): TransE · RotatE](11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md) | TransE, DistMult, **ComplEx(복소 켤레)**, **RotatE(복소 회전)** 수식과 관계 표현력 |
+| 2 | [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](11-kg_ml/02-그래프_신경망_GNN_직관.md) | 메시지 패싱, GCN·GraphSAGE·GAT·R-GCN 개별 수식과 원논문(arXiv) |
+| 3 | [03-온톨로지 × ML 하이브리드 엔드투엔드 파이프라인](11-kg_ml/03-온톨로지_ML_하이브리드_파이프라인.md) | SHACL 검증 → OWL 추론 → OWA(`NaN`) 피처화 → 트리 모델 → 정책 가드레일 |
 
-## Track 12. LLM · 에이전트 평가(Evals)의 통계학 (`12-eval-statistics/`, 2편)
+## Track 12. LLM · 에이전트 평가(Evals)의 통계학 (`12-eval_statistics/`, 2편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01-모델 비교와 맥니마 검정 · 부트스트랩](12-eval-statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) | 대응표본 McNemar 정확 이항검정, Paired Bootstrap 95% CI |
-| 2 | [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](12-eval-statistics/02-LLM_심판과_평가자_일치도_카파.md) | 불균형 데이터 단순 일치율 함정, Cohen's Kappa, Krippendorff's Alpha |
+| 1 | [01-모델 비교와 맥니마 검정 · 부트스트랩](12-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) | 대응표본 McNemar 정확 이항검정, Paired Bootstrap 95% CI |
+| 2 | [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](12-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md) | 불균형 데이터 단순 일치율 함정, Cohen's Kappa, Krippendorff's Alpha |

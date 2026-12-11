@@ -83,7 +83,7 @@ doc:da-t11-03 a dds:Document ;
 title: 03. 온톨로지 × ML 하이브리드 엔드투엔드 파이프라인
 track: Track 11 (지식그래프 ML)
 order: 3
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md)"
 estimated_time: 15분
 status: active
@@ -94,7 +94,7 @@ tags: [학습자료, 데이터분석, 온톨로지, 머신러닝, 하이브리�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t11-03/p13> a dds:Component ;
-    dds:hasContent "> **직접 실행해 보기:** [05-온톨로지→ML 하이브리드 예제](../../02-examples/05-ttl-to-ml-pipeline/README.md)([코드](../../02-examples/05-ttl-to-ml-pipeline/05_ttl_to_ml_pipeline.py))에서 간이 지식그래프(계층·전이 추론·OWA `NaN` 유지) → 확률 모델 → 정책 가드레일까지 한 번에 돌아가는 흐름을 확인할 수 있습니다."@ko ;
+    dds:hasContent "> **직접 실행해 보기:** [05-온톨로지→ML 하이브리드 예제](../../02-examples/05-ttl_to_ml_pipeline/README.md)([코드](../../02-examples/05-ttl_to_ml_pipeline/05_ttl_to_ml_pipeline.py))에서 간이 지식그래프(계층·전이 추론·OWA `NaN` 유지) → 확률 모델 → 정책 가드레일까지 한 번에 돌아가는 흐름을 확인할 수 있습니다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
@@ -104,7 +104,7 @@ tags: [학습자료, 데이터분석, 온톨로지, 머신러닝, 하이브리�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t11-03/p3> a dds:Component ;
-    dds:hasContent "> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 15분 · **이전:** [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md) · **실습 예제:** [05-온톨로지→ML 하이브리드 예제](../../02-examples/05-ttl-to-ml-pipeline/README.md) · **연결 사례:** [사례 02. 온톨로지 기반 기업 리스크 ML](../../03-cases/02-ontology-risk-ml/README.md)"@ko ;
+    dds:hasContent "> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 15분 · **이전:** [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md) · **실습 예제:** [05-온톨로지→ML 하이브리드 예제](../../02-examples/05-ttl_to_ml_pipeline/README.md) · **연결 사례:** [사례 02. 온톨로지 기반 기업 리스크 ML](../../03-cases/02-ontology_risk_ml/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

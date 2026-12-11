@@ -1,0 +1,156 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t05-readme a dds:Document ;
+    skos:prefLabel "Track 5. 실험(A/B 테스트)과 인과 추론 (`05-causality/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t05-readme/p1>,
+        <https://example.org/data/component/da-t05-readme/s2>,
+        <https://example.org/data/component/da-t05-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t05-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/l5-i1>,
+        <https://example.org/data/component/da-t05-readme/l5-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t05-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 2. 인과 추론 · 실험 설계](../../../docs/03-알고리즘_특성별_비교표.md#2-인과-추론--실험-설계)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t05-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 4. 베이즈 통계](../04-bayesian/README.md) · **다음:** [Track 6. 다변량 분석과 차원 축소](../06-multivariate/README.md)
+>
+> 상관관계를 인과관계로 착각하지 않도록 DAG·온톨로지 인과 구조, A/B 테스트 설계, 준실험(DID·매칭)을 다루는 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t05-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/s2-h>,
+        <https://example.org/data/component/da-t05-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/l5>,
+        <https://example.org/data/component/da-t05-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t05-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t05-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r1>,
+        <https://example.org/data/component/da-t05-readme/t3-r2>,
+        <https://example.org/data/component/da-t05-readme/t3-r3>,
+        <https://example.org/data/component/da-t05-readme/t3-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t05-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t05-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t05-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t05-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t05-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 상관과 인과 — 교란변수와 DAG](01-상관과_인과_교란변수와_DAG.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "교란·매개·충돌 변수, 백도어 기준, 온톨로지(OWL/SPARQL) × DAG"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t05-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t05-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. A/B 테스트 설계와 실패 패턴](02-AB테스트_설계와_실패_패턴.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "MDE·표본 수 산정, 피킹(Peeking), SRM, 노벨티/네트워크 간섭"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t05-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t05-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 준실험 직관: DID와 매칭](03-준실험_직관_DID와_매칭.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "이중차분법(DID)과 평행추세 가정, 성향점수 매칭(PSM)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

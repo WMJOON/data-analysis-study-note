@@ -1,0 +1,280 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-09-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-example-09-01/p1>,
+        <https://example.org/data/component/da-example-09-01/s12>,
+        <https://example.org/data/component/da-example-09-01/s2>,
+        <https://example.org/data/component/da-example-09-01/s5>,
+        <https://example.org/data/component/da-example-09-01/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-09-01/code10> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "CV 불균형 6클래스: 보정 전(막대) vs 사후 로짓 보정 후(선) Recall (%)"
+    x-axis ["전체 Macro", "늑대(소수)", "버스(소수)"]
+    y-axis "Recall (%)" 0 --> 100
+    bar [59.0, 16.0, 15.0]
+    line [82.0, 82.0, 76.0]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-09-01/code16> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent "python3 notes/02-examples/09-computer_vision/01_hierarchy_logit_adjustment.py"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-09-01/l13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/l13-i1>,
+        <https://example.org/data/component/da-example-09-01/l13-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-example-09-01/l13-i1> a dds:Component ;
+    dds:hasContent "**계층(Superclass) 기반 오류 분해:** 단순히 “총 오류 246건”만 보는 대신, *같은 상위 범주 내 미세 혼동(Fine: 늑대→허스키, 147건)*과 *전혀 다른 범주 간 치명적 혼동(Coarse: 동물→탈것, 99건)*으로 쪼개야 개선 우선순위가 명확해진다 *(ImageNet의 WordNet 계층 평가와 동일 원리)*."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-01/l13-i2> a dds:Component ;
+    dds:hasContent "**재학습 없는 불균형 교정:** 모델이 틀린 이유 중 상당수가 특징 추출 실패가 아니라 **다수 클래스 사전확률 편향**이라면, `logits - tau * log(priors)` 한 줄만으로 소수 클래스 재현율이 `15~16% → 76~82%`로 즉시 반등한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-01/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/l6-i1>,
+        <https://example.org/data/component/da-example-09-01/l6-i2>,
+        <https://example.org/data/component/da-example-09-01/l6-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-09-01/l6-i1> a dds:Component ;
+    dds:hasContent "**상위 범주(Superclass) 구조:** `동물 {허스키, 늑대, 리트리버}` vs `탈것 {승용차, 트럭, 버스}`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-01/l6-i2> a dds:Component ;
+    dds:hasContent "**학습 데이터 불균형:** `승용차(500장)` · `허스키(300장)`은 다수 클래스인 반면, `늑대(40장)` · `버스(40장)`는 소수 클래스이며 배경/외형 혼동(`늑대 → 허스키`, `버스 → 트럭`)이 존재한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-01/l6-i3> a dds:Component ;
+    dds:hasContent "**실험:** **모델을 재학습하지 않고**, 추론 로짓에서 학습 사전확률 로그값만 빼는 **사후 로짓 보정**(Post-hoc Logit Adjustment: $f_y(x) - \\tau \\log \\pi_y$, $\\tau=1.0$)을 적용했다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-09-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 09. 컴퓨터비전(CV) — 계층 오류 분해와 사후 로짓 보정 예제
+category: 실행 결과 해설 예제
+parent: "README.md"
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 컴퓨터비전, 혼동행렬, 계층분류, LogitAdjustment, 불균형데이터]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/p14> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/p3> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · [09-computer_vision/README.md](README.md) · **실행 스크립트:** [`01_hierarchy_logit_adjustment.py`](01_hierarchy_logit_adjustment.py)
+>
+> **대응 노트:** [로지스틱 회귀와 분류 평가지표 (2.5)](../../01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-09-01/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/l13>,
+        <https://example.org/data/component/da-example-09-01/p14>,
+        <https://example.org/data/component/da-example-09-01/s12-h>,
+        <https://example.org/data/component/da-example-09-01/s15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-01/s12-h> a dds:Component ;
+    dds:hasContent "실무 해석 포인트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-01/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/code16>,
+        <https://example.org/data/component/da-example-09-01/s15-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-01/s15-h> a dds:Component ;
+    dds:hasContent "직접 실행해보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/p3>,
+        <https://example.org/data/component/da-example-09-01/p4>,
+        <https://example.org/data/component/da-example-09-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-01/s2-h> a dds:Component ;
+    dds:hasContent "09. 컴퓨터비전(CV) — 계층 오류 분해와 사후 로짓 보정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/l6>,
+        <https://example.org/data/component/da-example-09-01/p7>,
+        <https://example.org/data/component/da-example-09-01/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-01/s5-h> a dds:Component ;
+    dds:hasContent "설정: 상위 범주 계층 + 심한 클래스 불균형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-01/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/code10>,
+        <https://example.org/data/component/da-example-09-01/p11>,
+        <https://example.org/data/component/da-example-09-01/s8-h>,
+        <https://example.org/data/component/da-example-09-01/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-09-01/s8-h> a dds:Component ;
+    dds:hasContent "보정 전 vs 사후 로짓 보정 후 비교"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-09-01/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/t9-r1>,
+        <https://example.org/data/component/da-example-09-01/t9-r2>,
+        <https://example.org/data/component/da-example-09-01/t9-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-09-01/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/t9-r1-c1>,
+        <https://example.org/data/component/da-example-09-01/t9-r1-c2>,
+        <https://example.org/data/component/da-example-09-01/t9-r1-c3>,
+        <https://example.org/data/component/da-example-09-01/t9-r1-c4>,
+        <https://example.org/data/component/da-example-09-01/t9-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-01/t9-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r1-c2> a dds:Component ;
+    dds:hasContent "전체 Macro Recall"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r1-c3> a dds:Component ;
+    dds:hasContent "소수 클래스 `늑대` Recall"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r1-c4> a dds:Component ;
+    dds:hasContent "소수 클래스 `버스` Recall"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r1-c5> a dds:Component ;
+    dds:hasContent "총 오류 (`Fine` / `Coarse`)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/t9-r2-c1>,
+        <https://example.org/data/component/da-example-09-01/t9-r2-c2>,
+        <https://example.org/data/component/da-example-09-01/t9-r2-c3>,
+        <https://example.org/data/component/da-example-09-01/t9-r2-c4>,
+        <https://example.org/data/component/da-example-09-01/t9-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-01/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**보정 전 (불균형 편향)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r2-c2> a dds:Component ;
+    dds:hasContent "`59.0%`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r2-c3> a dds:Component ;
+    dds:hasContent "**`16.0%`** *(허스키로 대거 쏠림)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r2-c4> a dds:Component ;
+    dds:hasContent "**`15.0%`** *(트럭·승용차로 쏠림)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r2-c5> a dds:Component ;
+    dds:hasContent "`246건` (`147` / `99`)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-09-01/t9-r3-c1>,
+        <https://example.org/data/component/da-example-09-01/t9-r3-c2>,
+        <https://example.org/data/component/da-example-09-01/t9-r3-c3>,
+        <https://example.org/data/component/da-example-09-01/t9-r3-c4>,
+        <https://example.org/data/component/da-example-09-01/t9-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-09-01/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**사후 로짓 보정 후 ($\\tau=1.0$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r3-c2> a dds:Component ;
+    dds:hasContent "**`82.0%`** *(+23.0%p)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r3-c3> a dds:Component ;
+    dds:hasContent "**`82.0%`** *(+66.0%p)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r3-c4> a dds:Component ;
+    dds:hasContent "**`76.0%`** *(+61.0%p)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-09-01/t9-r3-c5> a dds:Component ;
+    dds:hasContent "**`108건`** (`55` / `53`)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

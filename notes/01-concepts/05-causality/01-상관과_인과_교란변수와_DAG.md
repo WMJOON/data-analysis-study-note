@@ -2,7 +2,7 @@
 title: 01. 상관과 인과 — 교란변수와 DAG
 track: Track 5 (실험과 인과 추론)
 order: 1
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 next: "[02-A/B 테스트 설계와 실패 패턴](02-AB테스트_설계와_실패_패턴.md)"
 estimated_time: 15분
 status: active

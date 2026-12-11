@@ -2,7 +2,7 @@
 title: 02. 가설검정과 p-value — 검정 선택 지도
 track: Track 3 (비교와 기초통계 검정)
 order: 2
-parent: "../../../docs/01-학습-로드맵.md"
+parent: "../../../docs/01-학습_로드맵.md"
 prev: "[01-표본과 신뢰구간](01-표본과_신뢰구간.md)"
 next: "[03-평균 비교: t-검정과 ANOVA](03-평균_비교_t검정과_ANOVA.md)"
 estimated_time: 15분

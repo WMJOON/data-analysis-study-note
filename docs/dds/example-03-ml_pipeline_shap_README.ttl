@@ -1,0 +1,470 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-example-03-readme a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-example-03-readme/p1>,
+        <https://example.org/data/component/da-example-03-readme/s11>,
+        <https://example.org/data/component/da-example-03-readme/s2>,
+        <https://example.org/data/component/da-example-03-readme/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-example-03-readme/code14> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "Permutation Importance (피처를 섞었을 때 PR-AUC 하락폭)"
+    x-axis ["feat_5", "feat_4", "feat_1", "feat_2", "feat_0", "feat_3"]
+    y-axis "PR-AUC 하락폭" -0.05 --> 0.70
+    bar [0.6431, 0.2835, 0.0965, 0.0310, 0.0053, -0.0221]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-03-readme/code18> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent "python3 notes/02-examples/03-ml_pipeline_shap/03_ml_pipeline_and_shap.py"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-03-readme/code8> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "CV(막대) vs Hold-out Test(선): ROC-AUC와 PR-AUC 비교"
+    x-axis ["ROC-AUC", "PR-AUC"]
+    y-axis "점수" 0.70 --> 1.00
+    bar [0.9657, 0.8764]
+    line [0.9484, 0.8181]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-example-03-readme/l15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/l15-i1> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-03-readme/l15-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:** 트리 내부의 분할 횟수(MDI) 중요도는 학습 데이터 기준이라 노이즈 피처도 양수로 과대평가한다. 반면 검증셋 기준 **Permutation Importance**는 `feat_3`처럼 음수가 나오는 피처를 바로 잡아내어 **피처 제거(Feature Selection) 근거**로 쓸 수 있다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-03-readme/l9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/l9-i1>,
+        <https://example.org/data/component/da-example-03-readme/l9-i2>,
+        <https://example.org/data/component/da-example-03-readme/l9-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-example-03-readme/l9-i1> a dds:Component ;
+    dds:hasContent "**핵심 교훈:**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-03-readme/l9-i2> a dds:Component ;
+    dds:hasContent "전처리를 `Pipeline` 밖에 두고 전체 데이터로 먼저 `fit_transform`하면 검증 폴드의 분포가 학습에 새어 들어가는 **데이터 누수**(Data Leakage)가 발생한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-03-readme/l9-i3> a dds:Component ;
+    dds:hasContent "양성이 5%뿐인 불균형 문제에서는 음성(95%)을 잘 맞추는 것만으로 ROC-AUC가 `0.95` 가까이 높게 유지된다. 실무에서 사기 탐지·이탈 예측을 평가할 때는 **PR-AUC**를 반드시 함께 봐야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-example-03-readme/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 누수 없는 ML 파이프라인 · PR-AUC · Permutation Importance 예제
+category: 실행 결과 해설 예제
+parent: "../README.md"
+status: active
+updated: 2026-12-11
+tags: [학습자료, 데이터분석, 머신러닝, Pipeline, PR-AUC, PermutationImportance, 불균형데이터]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p12> a dds:Component ;
+    dds:hasContent "**설정:** Hold-out Test셋에서 각 피처의 값을 무작위로 10회 섞었을 때 **PR-AUC가 얼마나 떨어지는지** 측정했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p3> a dds:Component ;
+    dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`03_ml_pipeline_and_shap.py`](03_ml_pipeline_and_shap.py)
+>
+> **대응 노트:** [로지스틱 회귀와 분류 평가지표](../../01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md) · [교차검증과 데이터 누수](../../01-concepts/07-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP과 실전 ML 워크플로우](../../01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/p6> a dds:Component ;
+    dds:hasContent "**설정:** `2,000건` 이진 분류 데이터(양성 비율 `5%`, 유효 피처 3개 + 중복 1개 + 노이즈 2개)에 대해 `StandardScaler → HistGradientBoostingClassifier(max_depth=4)`를 하나의 `Pipeline`으로 묶어 5-Fold Stratified CV와 Hold-out Test(20%)로 평가했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-example-03-readme/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/code14>,
+        <https://example.org/data/component/da-example-03-readme/l15>,
+        <https://example.org/data/component/da-example-03-readme/p12>,
+        <https://example.org/data/component/da-example-03-readme/p16>,
+        <https://example.org/data/component/da-example-03-readme/s11-h>,
+        <https://example.org/data/component/da-example-03-readme/s17>,
+        <https://example.org/data/component/da-example-03-readme/t13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-03-readme/s11-h> a dds:Component ;
+    dds:hasContent "예제 2. Permutation Importance — 검증셋 기준 진짜 기여 피처 판별"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-03-readme/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/code18>,
+        <https://example.org/data/component/da-example-03-readme/s17-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-03-readme/s17-h> a dds:Component ;
+    dds:hasContent "직접 실행해보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-03-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/p3>,
+        <https://example.org/data/component/da-example-03-readme/p4>,
+        <https://example.org/data/component/da-example-03-readme/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-03-readme/s2-h> a dds:Component ;
+    dds:hasContent "03. 누수 없는 ML 파이프라인 · PR-AUC · Permutation Importance 예제"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-03-readme/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/code8>,
+        <https://example.org/data/component/da-example-03-readme/l9>,
+        <https://example.org/data/component/da-example-03-readme/p10>,
+        <https://example.org/data/component/da-example-03-readme/p6>,
+        <https://example.org/data/component/da-example-03-readme/s5-h>,
+        <https://example.org/data/component/da-example-03-readme/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-03-readme/s5-h> a dds:Component ;
+    dds:hasContent "예제 1. 불균형 데이터(양성 5%)에서의 ROC-AUC vs PR-AUC"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-03-readme/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r4>,
+        <https://example.org/data/component/da-example-03-readme/t13-r5>,
+        <https://example.org/data/component/da-example-03-readme/t13-r6>,
+        <https://example.org/data/component/da-example-03-readme/t13-r7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-03-readme/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r1-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r1-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r1-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r1-c1> a dds:Component ;
+    dds:hasContent "순위"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r1-c2> a dds:Component ;
+    dds:hasContent "피처"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r1-c3> a dds:Component ;
+    dds:hasContent "PR-AUC 하락폭 (중요도)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r1-c4> a dds:Component ;
+    dds:hasContent "해석"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r2-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r2-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r2-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r2-c2> a dds:Component ;
+    dds:hasContent "**`feat_5`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r2-c3> a dds:Component ;
+    dds:hasContent "**`+0.6431`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r2-c4> a dds:Component ;
+    dds:hasContent "핵심 예측 피처 (섞으면 성능이 급락)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r3-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r3-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r3-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r3-c2> a dds:Component ;
+    dds:hasContent "**`feat_4`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r3-c3> a dds:Component ;
+    dds:hasContent "**`+0.2835`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r3-c4> a dds:Component ;
+    dds:hasContent "2번째 핵심 피처"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r4-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r4-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r4-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r4-c2> a dds:Component ;
+    dds:hasContent "`feat_1`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r4-c3> a dds:Component ;
+    dds:hasContent "`+0.0965`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r4-c4> a dds:Component ;
+    dds:hasContent "보조 기여 피처"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r5-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r5-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r5-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r5-c2> a dds:Component ;
+    dds:hasContent "`feat_2`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r5-c3> a dds:Component ;
+    dds:hasContent "`+0.0310`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r5-c4> a dds:Component ;
+    dds:hasContent "약한 기여"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r6-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r6-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r6-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r6-c1> a dds:Component ;
+    dds:hasContent "5"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r6-c2> a dds:Component ;
+    dds:hasContent "`feat_0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r6-c3> a dds:Component ;
+    dds:hasContent "`+0.0053`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r6-c4> a dds:Component ;
+    dds:hasContent "사실상 기여 없음 (노이즈 후보)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t13-r7-c1>,
+        <https://example.org/data/component/da-example-03-readme/t13-r7-c2>,
+        <https://example.org/data/component/da-example-03-readme/t13-r7-c3>,
+        <https://example.org/data/component/da-example-03-readme/t13-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t13-r7-c1> a dds:Component ;
+    dds:hasContent "6"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r7-c2> a dds:Component ;
+    dds:hasContent "**`feat_3`**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r7-c3> a dds:Component ;
+    dds:hasContent "**`-0.0221`**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t13-r7-c4> a dds:Component ;
+    dds:hasContent "**음수 중요도 = 오히려 테스트 성능을 깎는 노이즈 피처 (제거 후보)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t7-r1>,
+        <https://example.org/data/component/da-example-03-readme/t7-r2>,
+        <https://example.org/data/component/da-example-03-readme/t7-r3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-03-readme/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t7-r1-c1>,
+        <https://example.org/data/component/da-example-03-readme/t7-r1-c2>,
+        <https://example.org/data/component/da-example-03-readme/t7-r1-c3>,
+        <https://example.org/data/component/da-example-03-readme/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t7-r1-c1> a dds:Component ;
+    dds:hasContent "평가 단계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r1-c2> a dds:Component ;
+    dds:hasContent "ROC-AUC"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r1-c3> a dds:Component ;
+    dds:hasContent "**PR-AUC (Average Precision)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r1-c4> a dds:Component ;
+    dds:hasContent "해석"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t7-r2-c1>,
+        <https://example.org/data/component/da-example-03-readme/t7-r2-c2>,
+        <https://example.org/data/component/da-example-03-readme/t7-r2-c3>,
+        <https://example.org/data/component/da-example-03-readme/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**5-Fold Stratified CV**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r2-c2> a dds:Component ;
+    dds:hasContent "`0.9657`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r2-c3> a dds:Component ;
+    dds:hasContent "`0.8764`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r2-c4> a dds:Component ;
+    dds:hasContent "폴드 내부에서만 스케일러 fit → 누수 차단"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-03-readme/t7-r3-c1>,
+        <https://example.org/data/component/da-example-03-readme/t7-r3-c2>,
+        <https://example.org/data/component/da-example-03-readme/t7-r3-c3>,
+        <https://example.org/data/component/da-example-03-readme/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-03-readme/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**Hold-out Test (20%)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r3-c2> a dds:Component ;
+    dds:hasContent "`0.9484` *(−0.017)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r3-c3> a dds:Component ;
+    dds:hasContent "**`0.8181`** *(−0.058)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-03-readme/t7-r3-c4> a dds:Component ;
+    dds:hasContent "**양성 5% 환경에서는 PR-AUC가 성능 하락을 훨씬 민감하게 포착**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

@@ -12,7 +12,7 @@ tags: [학습자료, 데이터분석, 지식그래프, KGE, TransE, RotatE, 링�
 
 # 01. 지식그래프 임베딩 (KGE) — TransE · RotatE와 링크 예측
 
-> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 20분 · **다음:** [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md) · **연결 사례:** [사례 04. KGE · GNN 실제 성능과 실무 선택](../../03-cases/04-kg-ml-benchmark/README.md)
+> **트랙:** Track 11. 지식그래프 ML · **소요 시간:** 약 20분 · **다음:** [02-그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md) · **연결 사례:** [사례 04. KGE · GNN 실제 성능과 실무 선택](../../03-cases/04-kg-ml-benchmark/README.md) · **비교표:** [8. 지식그래프 ML (KGE · GNN)](../../../docs/03-알고리즘-특성별-비교표.md#8-지식그래프-ml-kge--gnn--상세-벤치마크는-사례-04) / [12. 모델 해석 · 세계관 대조 (빈도주의 vs 베이즈 · OWL vs KGE)](../../../docs/03-알고리즘-특성별-비교표.md#12-모델-해석--세계관-대조-빈도주의-vs-베이즈--owl-vs-kge)
 
 ---
 

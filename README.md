@@ -1,6 +1,8 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
 > **버전:** `v0.3` · **구성:** 개념 노트 42편 · 실습 예제 11개 폴더(15종) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+>
+> **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
 
 **“온톨로지(명시적 도메인 구조·공리·검증) 위에 데이터 분석·통계·머신러닝(확률·패턴·예측)을 더해 보자”**는 취지로 정리하는 학습 필기노트입니다.
 

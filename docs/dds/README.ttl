@@ -31,7 +31,9 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-readme/p1> a dds:Component ;
-    dds:hasContent "> **버전:** `v0.3` · **구성:** 개념 노트 42편 · 실습 예제 11개 폴더(15종) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)"@ko ;
+    dds:hasContent """> **버전:** `v0.3` · **구성:** 개념 노트 42편 · 실습 예제 11개 폴더(15종) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+>
+> **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)"""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 

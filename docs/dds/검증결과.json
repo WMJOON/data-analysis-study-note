@@ -1,6 +1,6 @@
 {
-  "total": 53,
-  "passed": 53,
+  "total": 54,
+  "passed": 54,
   "failed": 0,
   "design_system": "PlanningSystem",
   "results": [
@@ -372,6 +372,13 @@
       "source": "notes/03-cases/README.md",
       "ttl": "docs/dds/cases-README.ttl",
       "doc_id": "da-cases-readme",
+      "conforms": true,
+      "exit_code": 0
+    },
+    {
+      "source": "notes/02-examples/07-파라미터_변화_체감_예제.md",
+      "ttl": "docs/dds/examples-07-파라미터_변화_체감_예제.ttl",
+      "doc_id": "da-examples-07",
       "conforms": true,
       "exit_code": 0
     }

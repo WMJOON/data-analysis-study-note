@@ -52,7 +52,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 하이퍼파라미터, 파�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-doc-04/p3> a dds:Component ;
-    dds:hasContent """> **상위 목차:** [README.md](../README.md) · [01-학습-로드맵.md](01-학습-로드맵.md) · [02-분석기법-용어사전.md](02-분석기법-용어사전.md) · [03-알고리즘-특성별-비교표.md](03-알고리즘-특성별-비교표.md) · **실행 실습:** [07_parameter_effects_demo.py](../notes/02-examples/07_parameter_effects_demo.py)
+    dds:hasContent """> **상위 목차:** [README.md](../README.md) · [01-학습-로드맵.md](01-학습-로드맵.md) · [02-분석기법-용어사전.md](02-분석기법-용어사전.md) · [03-알고리즘-특성별-비교표.md](03-알고리즘-특성별-비교표.md) · **체감 예제:** [07-파라미터 변화 체감 예제](../notes/02-examples/07-파라미터_변화_체감_예제.md)
 >
 > 실무에서 가장 자주 만지는 핵심 파라미터들을 **“값을 키우면(↑) / 줄이면(↓) 과적합·속도·구조가 어떻게 바뀌는가”** 중심으로 정리했습니다."""@ko ;
     dds:hasOrder 2 ;

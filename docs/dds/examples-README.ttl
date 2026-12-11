@@ -261,12 +261,12 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c1> a dds:Component ;
-    dds:hasContent "[07_parameter_effects_demo.py](07_parameter_effects_demo.py)"@ko ;
+    dds:hasContent "[07-파라미터 변화 체감 예제](07-파라미터_변화_체감_예제.md) ([코드](07_parameter_effects_demo.py))"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c2> a dds:Component ;
-    dds:hasContent "Ridge `alpha`, 베이즈 사전 강도, PageRank `d`, 트리 `max_depth` 변화 체감"@ko ;
+    dds:hasContent "Ridge `alpha`, 베이즈 사전 강도, PageRank `d`, 트리 `max_depth` 변화 결과·차트"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -276,7 +276,7 @@ python3 notes/02-examples/04_graph_centrality_and_community.py"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-examples-readme/t2-r8-c4> a dds:Component ;
-    dds:hasContent "**표준 라이브러리만** *(선택: `scikit-learn`)*"@ko ;
+    dds:hasContent "**문서로 바로 읽기** + 실행 가능"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

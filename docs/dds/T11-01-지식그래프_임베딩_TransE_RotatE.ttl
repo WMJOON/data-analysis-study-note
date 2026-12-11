@@ -20,10 +20,10 @@ doc:da-t11-01 a dds:Document ;
     classDef m fill:#fef3c7,stroke:#d97706,color:#92400e
     classDef v fill:#ecfdf5,stroke:#059669,color:#065f46
 
-    KG["불완전한 지식그래프<br>(참 트리플만 존재)"]:::g --> Neg["Negative Sampling<br>거짓 후보 생성"]:::m
-    Neg --> KGE["KGE 학습 (RotatE 등)<br>참 점수 ↑, 거짓 점수 ↓"]:::m
+    KG["불완전한 지식그래프 (참 트리플만 존재)"]:::g --> Neg["Negative Sampling: 거짓 후보 생성"]:::m
+    Neg --> KGE["KGE 학습 (RotatE 등): 참 점수↑ · 거짓 점수↓"]:::m
     KGE --> Cand["빠진 링크 후보 Top-K 추천"]:::g
-    Cand --> Gate["SHACL/OWL 모순 검사<br>+ 사람(HITL) 승인"]:::v"""@ko ;
+    Cand --> Gate["SHACL/OWL 모순 검사 + 사람(HITL) 승인"]:::v"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -156,7 +156,7 @@ tags: [학습자료, 데이터분석, 지식그래프, KGE, TransE, RotatE, 링�
 
 <https://example.org/data/component/da-t11-01/p14> a dds:Component ;
     dds:hasContent """$$
-\\mathbf{h} + \\mathbf{r} \\approx \\mathbf{t}, \\qquad f_{\\text{TransE}}(h, r, t) = - \\Vert \\mathbf{h} + \\mathbf{r} - \\mathbf{t}\\Vert _p
+\\mathbf{h} + \\mathbf{r} \\approx \\mathbf{t}, \\qquad f_{\\text{TransE}}(h, r, t) = - \\Vert \\mathbf{h} + \\mathbf{r} - \\mathbf{t} \\Vert_p
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
@@ -192,7 +192,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t11-01/p26> a dds:Component ;
     dds:hasContent """$$
-f_{\\text{RotatE}}(h, r, t) = - \\Vert \\mathbf{h} \\circ \\mathbf{r} - \\mathbf{t}\\Vert \\qquad (\\text{단, } |r_k| = 1)
+f_{\\text{RotatE}}(h, r, t) = - \\Vert \\mathbf{h} \\circ \\mathbf{r} - \\mathbf{t} \\Vert \\qquad (\\text{단, } \\lvert r_k \\rvert = 1)
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
@@ -214,13 +214,13 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t11-01/p33> a dds:Component ;
     dds:hasContent """지식그래프에는 **참인 트리플만 있고 거짓 트리플이 없다(OWA!).**
-그래서 학습할 때는 참인 트리플 $(h, r, t)$의 머리나 꼬리를 무작위로 바꾼 **가짜 트리플 $(h', r, t)$ 또는 $(h, r, t')$**(**음성 샘플링, Negative Sampling**)을 만들어, 참 트리플 점수가 거짓보다 최소 마진 $\\gamma$만큼 높도록 학습한다:"""@ko ;
+그래서 학습할 때는 참인 트리플 $(h, r, t)$의 머리나 꼬리를 무작위로 바꾼 **가짜 트리플** $(h', r, t)$ 또는 $(h, r, t')$ (**음성 샘플링**, Negative Sampling)을 만들어, 참 트리플 점수가 거짓보다 최소 마진 $\\gamma$만큼 높도록 학습한다:"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t11-01/p34> a dds:Component ;
     dds:hasContent """$$
-\\mathcal{L} = \\sum_{(h,r,t)\\in \\mathcal{G}} \\sum_{(h',r,t')\\in \\mathcal{G}'} \\max\\left(0, \\gamma - f(h, r, t) + f(h', r, t')\\right)
+\\mathcal{L} = \\sum_{(h,r,t)\\in \\mathcal{G}} \\sum_{(h^{\\prime},r,t^{\\prime})\\in \\mathcal{G}^{\\prime}} \\max\\left(0, \\gamma - f(h, r, t) + f(h^{\\prime}, r, t^{\\prime})\\right)
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .

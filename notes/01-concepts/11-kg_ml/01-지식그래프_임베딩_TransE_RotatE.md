@@ -42,7 +42,7 @@ tags: [학습자료, 데이터분석, 지식그래프, KGE, TransE, RotatE, 링�
 관계 $\mathbf{r}$을 주어 $\mathbf{h}$에서 목적어 $\mathbf{t}$로 이동하는 **평행 이동 벡터**로 본다:
 
 $$
-\mathbf{h} + \mathbf{r} \approx \mathbf{t}, \qquad f_{\text{TransE}}(h, r, t) = - \Vert \mathbf{h} + \mathbf{r} - \mathbf{t}\Vert _p
+\mathbf{h} + \mathbf{r} \approx \mathbf{t}, \qquad f_{\text{TransE}}(h, r, t) = - \Vert \mathbf{h} + \mathbf{r} - \mathbf{t} \Vert_p
 $$
 
 - **한계:** `1:N` 관계(예: 한 회사가 여러 제품을 가짐)나 **대칭 관계**(A와 B가 서로 경쟁 → $\mathbf{r} = \mathbf{0}$이 되어버림)를 표현하기 어렵다.
@@ -69,7 +69,7 @@ $$
 관계 $\mathbf{r}$을 복소수 평면에서의 **회전**(Rotation)으로 모델링한다:
 
 $$
-f_{\text{RotatE}}(h, r, t) = - \Vert \mathbf{h} \circ \mathbf{r} - \mathbf{t}\Vert \qquad (\text{단, } |r_k| = 1)
+f_{\text{RotatE}}(h, r, t) = - \Vert \mathbf{h} \circ \mathbf{r} - \mathbf{t} \Vert \qquad (\text{단, } \lvert r_k \rvert = 1)
 $$
 
 - 180도 회전($r_k = -1$)이면 두 번 돌릴 때 제자리 → **대칭 관계** 완벽 표현!
@@ -91,10 +91,10 @@ $$
 ## 1.3 학습 방식(Negative Sampling)과 평가 지표(Hits@K · MRR)
 
 지식그래프에는 **참인 트리플만 있고 거짓 트리플이 없다(OWA!).**
-그래서 학습할 때는 참인 트리플 $(h, r, t)$의 머리나 꼬리를 무작위로 바꾼 **가짜 트리플 $(h', r, t)$ 또는 $(h, r, t')$**(**음성 샘플링, Negative Sampling**)을 만들어, 참 트리플 점수가 거짓보다 최소 마진 $\gamma$만큼 높도록 학습한다:
+그래서 학습할 때는 참인 트리플 $(h, r, t)$의 머리나 꼬리를 무작위로 바꾼 **가짜 트리플** $(h', r, t)$ 또는 $(h, r, t')$ (**음성 샘플링**, Negative Sampling)을 만들어, 참 트리플 점수가 거짓보다 최소 마진 $\gamma$만큼 높도록 학습한다:
 
 $$
-\mathcal{L} = \sum_{(h,r,t)\in \mathcal{G}} \sum_{(h',r,t')\in \mathcal{G}'} \max\left(0, \gamma - f(h, r, t) + f(h', r, t')\right)
+\mathcal{L} = \sum_{(h,r,t)\in \mathcal{G}} \sum_{(h^{\prime},r,t^{\prime})\in \mathcal{G}^{\prime}} \max\left(0, \gamma - f(h, r, t) + f(h^{\prime}, r, t^{\prime})\right)
 $$
 
 - **평가 지표:** 가려둔 정답 목적어 $t$를 전체 후보 중에서 몇 등으로 맞췄는지 **MRR**과 **Hits@1 / Hits@3 / Hits@10** *(상위 $K$개 안에 정답이 들어온 비율 — Track 10-01 참고)*로 측정한다.
@@ -105,10 +105,10 @@ flowchart LR
     classDef m fill:#fef3c7,stroke:#d97706,color:#92400e
     classDef v fill:#ecfdf5,stroke:#059669,color:#065f46
 
-    KG["불완전한 지식그래프<br>(참 트리플만 존재)"]:::g --> Neg["Negative Sampling<br>거짓 후보 생성"]:::m
-    Neg --> KGE["KGE 학습 (RotatE 등)<br>참 점수 ↑, 거짓 점수 ↓"]:::m
+    KG["불완전한 지식그래프 (참 트리플만 존재)"]:::g --> Neg["Negative Sampling: 거짓 후보 생성"]:::m
+    Neg --> KGE["KGE 학습 (RotatE 등): 참 점수↑ · 거짓 점수↓"]:::m
     KGE --> Cand["빠진 링크 후보 Top-K 추천"]:::g
-    Cand --> Gate["SHACL/OWL 모순 검사<br>+ 사람(HITL) 승인"]:::v
+    Cand --> Gate["SHACL/OWL 모순 검사 + 사람(HITL) 승인"]:::v
 ```
 
 ---

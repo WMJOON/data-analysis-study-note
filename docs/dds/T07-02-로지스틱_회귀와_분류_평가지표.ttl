@@ -396,7 +396,7 @@ doc:da-t07-02 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t07-02/l80-i2> a dds:Component ;
-    dds:hasContent "**동작 원리:** 오분류 여부($e_i = \\mathbb{1}[y_i \\neq \\hat{y}_i]$)를 타깃으로 두고 얕은 의사결정나무를 학습하거나, 텍스트 임베딩 공간에서 **임베딩 + 오분류 여부를 함께 모델링하는 가우시안 혼합 모델**(GMM, `Domino`)로 오류가 밀집된 하위 군집을 추출한다."@ko ;
+    dds:hasContent "**동작 원리:** 오분류 여부 ($e_i = \\mathbf{1}[y_i \\neq \\hat{y}_i]$)를 타깃으로 두고 얕은 의사결정나무를 학습하거나, 텍스트 임베딩 공간에서 **임베딩 + 오분류 여부를 함께 모델링하는 가우시안 혼합 모델**(GMM, `Domino`)로 오류가 밀집된 하위 군집을 추출한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -688,7 +688,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t07-02/p77> a dds:Component ;
     dds:hasContent """$$
-C_{\\tilde{y}, y^*}[i][j] = \\left\\lvert \\lbrace x \\in X_{\\tilde{y}=i} : \\hat{p}(y^* = j \\mid x) \\ge t_j \\rbrace \\right\\rvert
+C_{\\tilde{y}, y^{\\ast}}[i][j] = \\Big\\lvert \\lbrace x \\in X_{\\tilde{y}=i} : \\hat{p}(y^{\\ast} = j \\mid x) \\ge t_j \\rbrace \\Big\\rvert
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .

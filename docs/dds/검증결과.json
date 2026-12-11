@@ -1,6 +1,6 @@
 {
-  "total": 61,
-  "passed": 61,
+  "total": 74,
+  "passed": 74,
   "failed": 0,
   "design_system": "PlanningSystem",
   "results": [
@@ -414,6 +414,84 @@
       "source": "notes/01-concepts/README.md",
       "ttl": "docs/dds/concepts-README.ttl",
       "doc_id": "da-concepts-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/README.md",
+      "ttl": "docs/dds/notes-README.ttl",
+      "doc_id": "da-notes-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/01-metrics/README.md",
+      "ttl": "docs/dds/T01-README.ttl",
+      "doc_id": "da-t01-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/02-metric-design/README.md",
+      "ttl": "docs/dds/T02-README.ttl",
+      "doc_id": "da-t02-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/03-statistics/README.md",
+      "ttl": "docs/dds/T03-README.ttl",
+      "doc_id": "da-t03-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/04-bayesian/README.md",
+      "ttl": "docs/dds/T04-README.ttl",
+      "doc_id": "da-t04-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/05-causality/README.md",
+      "ttl": "docs/dds/T05-README.ttl",
+      "doc_id": "da-t05-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/06-multivariate/README.md",
+      "ttl": "docs/dds/T06-README.ttl",
+      "doc_id": "da-t06-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/07-machine-learning/README.md",
+      "ttl": "docs/dds/T07-README.ttl",
+      "doc_id": "da-t07-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/08-graph-analysis/README.md",
+      "ttl": "docs/dds/T08-README.ttl",
+      "doc_id": "da-t08-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/09-review/README.md",
+      "ttl": "docs/dds/T09-README.ttl",
+      "doc_id": "da-t09-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/10-advanced/README.md",
+      "ttl": "docs/dds/T10-README.ttl",
+      "doc_id": "da-t10-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/11-kg-ml/README.md",
+      "ttl": "docs/dds/T11-README.ttl",
+      "doc_id": "da-t11-readme",
+      "conforms": true
+    },
+    {
+      "source": "notes/01-concepts/12-eval-statistics/README.md",
+      "ttl": "docs/dds/T12-README.ttl",
+      "doc_id": "da-t12-readme",
       "conforms": true
     }
   ]

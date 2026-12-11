@@ -1,0 +1,162 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t11-readme a dds:Document ;
+    skos:prefLabel "Track 11. 지식그래프 ML (`11-kg-ml/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t11-readme/p1>,
+        <https://example.org/data/component/da-t11-readme/s2>,
+        <https://example.org/data/component/da-t11-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t11-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/l5-i1>,
+        <https://example.org/data/component/da-t11-readme/l5-i2>,
+        <https://example.org/data/component/da-t11-readme/l5-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t11-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[실습 05 — 온톨로지→ML 하이브리드 파이프라인](../../02-examples/05-ttl-to-ml-pipeline/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t11-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[사례 02 — 온톨로지 기반 기업 리스크 ML](../../03-cases/02-ontology-risk-ml/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t11-readme/l5-i3> a dds:Component ;
+    dds:hasContent "[사례 04 — KGE · GNN 실제 성능과 연산 비용](../../03-cases/04-kg-ml-benchmark/README.md)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t11-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 10. 실전 심화 주제](../10-advanced/README.md) · **다음:** [Track 12. LLM · 에이전트 평가(Evals)의 통계학](../12-eval-statistics/README.md)
+>
+> 지식그래프 임베딩(KGE), 그래프 신경망(GNN), 그리고 온톨로지(SHACL/OWL)와 머신러닝을 결합하는 하이브리드 파이프라인을 다루는 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t11-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/s2-h>,
+        <https://example.org/data/component/da-t11-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t11-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t11-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/l5>,
+        <https://example.org/data/component/da-t11-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t11-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t11-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r1>,
+        <https://example.org/data/component/da-t11-readme/t3-r2>,
+        <https://example.org/data/component/da-t11-readme/t3-r3>,
+        <https://example.org/data/component/da-t11-readme/t3-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t11-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 지식그래프 임베딩 (KGE): TransE · RotatE](01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "TransE, DistMult, ComplEx(복소 켤레), RotatE(복소 회전) 수식과 관계 표현력"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 그래프 신경망(GNN) 직관: GCN · GraphSAGE · GAT](02-그래프_신경망_GNN_직관.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "메시지 패싱, GCN·GraphSAGE·GAT·R-GCN 개별 수식과 원논문"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 온톨로지 × ML 하이브리드 파이프라인](03-온톨로지_ML_하이브리드_파이프라인.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "SHACL 검증 → OWL 추론 → OWA(NaN) 피처화 → 트리 모델 → 정책 가드레일"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

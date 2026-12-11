@@ -1,0 +1,139 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t08-readme a dds:Document ;
+    skos:prefLabel "Track 8. 그래프(네트워크) 분석 (`08-graph-analysis/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t08-readme/p1>,
+        <https://example.org/data/component/da-t08-readme/s2>,
+        <https://example.org/data/component/da-t08-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t08-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/l5-i1>,
+        <https://example.org/data/component/da-t08-readme/l5-i2>,
+        <https://example.org/data/component/da-t08-readme/l5-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t08-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[실습 04 — 그래프 중심성과 커뮤니티 탐지](../../02-examples/04-graph-centrality-community/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[실습 07 — 파라미터 변화 체감 (PageRank d)](../../02-examples/07-parameter-effects/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-readme/l5-i3> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 7. 그래프 분석](../../../docs/03-알고리즘-특성별-비교표.md#7-그래프-네트워크-분석)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t08-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 7. 머신러닝 핵심](../07-machine-learning/README.md) · **다음:** [Track 9. 분석 결과 · 쿼리 리뷰](../09-review/README.md)
+>
+> 노드와 엣지로 연결된 관계망에서 핵심 허브·브리지를 찾고(중심성 4종), 밀집 그룹과 경로를 분석(Louvain·최단경로)하는 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t08-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/s2-h>,
+        <https://example.org/data/component/da-t08-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/l5>,
+        <https://example.org/data/component/da-t08-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t08-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t08-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/t3-r1>,
+        <https://example.org/data/component/da-t08-readme/t3-r2>,
+        <https://example.org/data/component/da-t08-readme/t3-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t08-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t08-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t08-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t08-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t08-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 그래프 기초와 중심성 지표](01-그래프_기초와_중심성_지표.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "Degree·Betweenness·Closeness·PageRank 중심성 4종 비교"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t08-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t08-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 커뮤니티 탐지와 경로 분석](02-커뮤니티_탐지와_경로_분석.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "Louvain/Leiden·모듈러리티(Q), 최단경로(Dijkstra)·연결요소"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

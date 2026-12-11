@@ -1,0 +1,179 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t10-readme a dds:Document ;
+    skos:prefLabel "Track 10. 실전 심화 주제 (`10-advanced/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t10-readme/p1>,
+        <https://example.org/data/component/da-t10-readme/s2>,
+        <https://example.org/data/component/da-t10-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t10-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/l5-i1>,
+        <https://example.org/data/component/da-t10-readme/l5-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[사례 03 — RAG · 에이전트 Eval 검증](../../03-cases/03-rag-eval/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 6. 시계열·이상탐지·생존분석](../../../docs/03-알고리즘-특성별-비교표.md#6-시계열-예측--이상-탐지--생존-분석)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 9. 분석 결과 · 쿼리 리뷰](../09-review/README.md) · **다음:** [Track 11. 지식그래프 ML](../11-kg-ml/README.md)
+>
+> 검색·RAG 랭킹 평가지표, 시계열 예측·이상 탐지, 확률 보정·업리프트·밴딧, 생존 분석까지 실무 확장 기법을 다루는 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/s2-h>,
+        <https://example.org/data/component/da-t10-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/l5>,
+        <https://example.org/data/component/da-t10-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r1>,
+        <https://example.org/data/component/da-t10-readme/t3-r2>,
+        <https://example.org/data/component/da-t10-readme/t3-r3>,
+        <https://example.org/data/component/da-t10-readme/t3-r4>,
+        <https://example.org/data/component/da-t10-readme/t3-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t10-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 검색 · 추천 · RAG 랭킹 평가지표](01-검색_추천_랭킹_평가지표.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "Precision@K, Recall@K, MRR, MAP, NDCG@K"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 시계열 예측과 이상 탐지](02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "ARIMA·ETS·Prophet, Z-score/IQR·Isolation Forest, Walk-Forward 검증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 확률 보정 · 업리프트 모델링 · 밴딧](03-확률보정_업리프트_밴딧.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "Platt/Isotonic 보정·ECE, T-Learner/X-Learner, UCB·톰슨 샘플링"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r5-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r5-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r5-c2> a dds:Component ;
+    dds:hasContent "[04. 생존 분석: 카플란-마이어와 콕스 회귀](04-생존_분석_카플란마이어_콕스회귀.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r5-c3> a dds:Component ;
+    dds:hasContent "우측 중도절단(Right Censoring), Kaplan-Meier 곡선, Cox 비례위험모형"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

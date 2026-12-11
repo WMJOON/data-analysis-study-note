@@ -1,0 +1,150 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t02-readme a dds:Document ;
+    skos:prefLabel "Track 2. 지표 체계 설계 (`02-metric-design/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t02-readme/p1>,
+        <https://example.org/data/component/da-t02-readme/s2>,
+        <https://example.org/data/component/da-t02-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t02-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/l5-i1> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t02-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 9. 지표·리텐션·수익화](../../../docs/03-알고리즘-특성별-비교표.md#9-지표--리텐션--수익화-비교)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t02-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 1. 지표를 보는 법](../01-metrics/README.md) · **다음:** [Track 3. 빈도주의 기초통계 검정](../03-statistics/README.md)
+>
+> 비즈니스 목표를 북극성 지표(NSM)·가드레일·퍼널·리텐션·수익화(LTV/CAC) 체계로 구조화하는 트랙입니다."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t02-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/s2-h>,
+        <https://example.org/data/component/da-t02-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t02-readme/s2-h> a dds:Component ;
+    dds:hasContent "수록 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t02-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/l5>,
+        <https://example.org/data/component/da-t02-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t02-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t02-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/t3-r1>,
+        <https://example.org/data/component/da-t02-readme/t3-r2>,
+        <https://example.org/data/component/da-t02-readme/t3-r3>,
+        <https://example.org/data/component/da-t02-readme/t3-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t02-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t02-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t02-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t02-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다루는 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t02-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t02-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t02-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "[01. 북극성 지표와 지표 계층](01-북극성_지표와_지표_계층.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "NSM, 입력/출력 지표, 가드레일 지표, 굿하트의 법칙"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t02-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t02-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t02-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "[02. 퍼널과 리텐션 구조](02-퍼널과_리텐션_구조.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "AARRR 퍼널 전환율, Classic/Rolling/Unbounded 리텐션, Stickiness"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t02-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t02-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t02-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t02-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 수익화 지표: ARPU·LTV·CAC](03-수익화_지표_ARPU_LTV_CAC.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t02-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "ARPU·ARPPU, LTV/CAC 비율, 회수 기간(Payback), 공헌이익"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

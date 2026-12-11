@@ -22,7 +22,7 @@ doc:da-readme a dds:Document ;
 │   ├── 02-분석기법-용어사전.md
 │   ├── 03-알고리즘-특성별-비교표.md
 │   ├── 04-알고리즘-파라미터-가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (61/61 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (74/74 PASS)
 └── notes/
     ├── 01-concepts/          # 개념 노트 (Track 1 ~ Track 12 · 42편)
     ├── 02-examples/          # 실습 예제 번들 (7종 · 폴더별 README 해설 + Python 코드)
@@ -225,7 +225,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t8-r6-c3> a dds:Component ;
-    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`61/61 PASS`)"@ko ;
+    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`74/74 PASS`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

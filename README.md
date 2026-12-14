@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.6` · **구성:** 개념 노트 10트랙 39편 · 실습·지표 예제 14개 폴더(Python 15종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.5` · **구성:** 개념 노트 10트랙 39편 · 실습·지표 예제 14개 폴더(Python 15종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
 
@@ -79,8 +79,7 @@ data-analysis-study-note/
 ---
 
 > **릴리스 이력:**
-> - `v0.6` (2026-12-14) — **Track 1 확률분포(`01-distributions/`) 6편·25종 대폭 확충**: 기하·초기하(피셔 검정)·지프(Zipf), 역감마, 로그-로지스틱(비단조 위험률)·검벨(Gumbel-Softmax), 신규 `05-다변량 · 혼합 · ML 정규화 분포`(MVN·GMM·라플라스 L1 vs 정규 L2·코시/Half-Cauchy) 신설 및 전편 파라미터 비교 차트·POE(`[먼저 예측해보기]`) 추가.
-> - `v0.5` (2026-12-14) — `01-concepts/`를 순수 원리·이론 10트랙(38편)으로 전면 재편: **Track 1 확률분포(`01-distributions/`, 5편: 이산·연속/켤레·검정통계량·생존/대기시간/롱테일·선택 지도)** 신설, 실무 지표·설계·리뷰(`12-metrics`, `13-metric_design`, `14-review`)를 `02-examples/`로 이관 및 전 문서 상대 링크 일괄 갱신(깨진 링크 0건).
+> - `v0.5` (2026-12-14) — `01-concepts/`를 순수 원리·이론 10트랙(39편)으로 전면 재편: **Track 1 확률분포(`01-distributions/`, 6편 · 25종: 이산·연속/켤레·검정통계량·생존/극단값·다변량/혼합/ML 정규화·선택 지도 + 파라미터 비교 차트·POE)** 신설, 실무 지표·설계·리뷰(`12-metrics`, `13-metric_design`, `14-review`)를 `02-examples/`로 이관, `README.md` 3단 설계·재배치 지도 명시 및 전 문서 상대 링크 일괄 갱신(201편 0건 통과).
 > - `v0.4` (2026-12-14) — 핵심 확률분포 가이드 신설, 베이즈 켤레 사전분포(`02`) 4대 켤레 짝꿍표 및 베타 분포 모양·사후분포 수축 곡선(`xychart-beta`) 추가, GitHub GFM·MathJax 전수 렌더링 보정.
 > - `v0.3` (2026-12-11) — 13개 영역 알고리즘 특성별 비교표(도메인·태스크 지도 포함)·파라미터 가이드, 분야별 실습 예제 11개 폴더(15종: NLP·CV·Document AI·시계열·생존분석 포함) MD 해설+코드 번들링, 실무 통합 사례 4종(KGE·GNN 벤치마크 및 트리플 규모별 연산비용 포함), 혼동행렬 Matrix Seriation 8종·에러 진단 5종, 전 폴더 `README.md`·`NN-단어_단어` 명명 통일, DDS/SHACL `86/86 PASS`.
 > - `v0.2` (2026-12-11) — Track 11(지식그래프 ML: KGE·GNN·TTL→ML), Track 12(LLM·에이전트 평가 통계: McNemar·Bootstrap·Kappa) 5편 및 Python 실습 추가.

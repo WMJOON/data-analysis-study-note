@@ -102,7 +102,7 @@ tags: [학습자료, 데이터분석, 그래프분석, 중심성, PageRank, Louv
 <https://example.org/data/component/da-example-04-readme/p3> a dds:Component ;
     dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`04_graph_centrality_and_community.py`](04_graph_centrality_and_community.py)
 >
-> **대응 노트:** [그래프 기초와 중심성 지표](../../01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md) · [커뮤니티 탐지와 경로 분석](../../01-concepts/08-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"""@ko ;
+> **대응 노트:** [그래프 기초와 중심성 지표](../../01-concepts/07-graph_analysis/01-그래프_기초와_중심성_지표.md) · [커뮤니티 탐지와 경로 분석](../../01-concepts/07-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

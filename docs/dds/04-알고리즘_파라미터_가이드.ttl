@@ -1108,7 +1108,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 하이퍼파라미터, 파�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-04/t19-r2-c4> a dds:Component ;
-    dds:hasContent "표현력↑, **메모리·과적합↑** *(복소수는 $2d$)*"@ko ;
+    dds:hasContent "표현력↑, **메모리·과적합↑** (복소수는 $2d$)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

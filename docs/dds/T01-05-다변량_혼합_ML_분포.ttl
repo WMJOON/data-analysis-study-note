@@ -1,0 +1,505 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-05 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-05/p1>,
+        <https://example.org/data/component/da-t01-05/s13>,
+        <https://example.org/data/component/da-t01-05/s2>,
+        <https://example.org/data/component/da-t01-05/s20>,
+        <https://example.org/data/component/da-t01-05/s34>,
+        <https://example.org/data/component/da-t01-05/s5>,
+        <https://example.org/data/component/da-t01-05/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-05/code17> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "가우시안 혼합 분포 GMM — 일반 유저(평균 2분, 65%) + 헤비 유저(평균 7분, 35%)"
+    x-axis ["0분", "1분", "2분", "3분", "4분", "5분", "6분", "7분", "8분", "9분", "10분"]
+    y-axis "확률밀도 p(x)" 0 --> 0.36
+    line [0.014, 0.148, 0.324, 0.148, 0.016, 0.019, 0.085, 0.140, 0.085, 0.019, 0.002]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-05/code22> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "정규 N(0,1) vs 라플라스(분산=1) vs 코시(0,1) — 중심 뾰족함과 꼬리 두께 비교"
+    x-axis ["-3", "-2.5", "-2", "-1.5", "-1", "-0.5", "0", "+0.5", "+1", "+1.5", "+2", "+2.5", "+3"]
+    y-axis "확률밀도" 0 --> 0.75
+    line [0.004, 0.018, 0.054, 0.130, 0.242, 0.352, 0.399, 0.352, 0.242, 0.130, 0.054, 0.018, 0.004]
+    line [0.010, 0.021, 0.042, 0.085, 0.172, 0.349, 0.707, 0.349, 0.172, 0.085, 0.042, 0.021, 0.010]
+    line [0.032, 0.044, 0.064, 0.098, 0.159, 0.255, 0.318, 0.255, 0.159, 0.098, 0.064, 0.044, 0.032]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-05/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l11-i1>,
+        <https://example.org/data/component/da-t01-05/l11-i2>,
+        <https://example.org/data/component/da-t01-05/l11-i3>,
+        <https://example.org/data/component/da-t01-05/l11-i4>,
+        <https://example.org/data/component/da-t01-05/l11-i5>,
+        <https://example.org/data/component/da-t01-05/l11-i6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-05/l11-i1> a dds:Component ;
+    dds:hasContent "**공분산 행렬 $\\boldsymbol{\\Sigma}$가 모양을 결정한다:**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l11-i2> a dds:Component ;
+    dds:hasContent "비대각 원소가 모두 0이고 분산이 같으면 → 완벽한 **원(구) 모양**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l11-i3> a dds:Component ;
+    dds:hasContent "변수끼리 양/음의 상관이 있으면 → **기울어진 타원 모양**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l11-i4> a dds:Component ;
+    dds:hasContent "**실무 연결:**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l11-i5> a dds:Component ;
+    dds:hasContent "**PCA (Track 5-02):** 이 기울어진 타원의 가장 긴 축(고유벡터)을 찾아 축을 회전시키는 기법이다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l11-i6> a dds:Component ;
+    dds:hasContent "**마할라노비스 거리 (Mahalanobis Distance):** 상관관계를 감안해 중심에서 얼마나 벗어났는지 재는 다변량 이상치 척도다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l27-i1>,
+        <https://example.org/data/component/da-t01-05/l27-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-05/l27-i1> a dds:Component ;
+    dds:hasContent "**직관:** 자유도 $df=1$인 $t$-분포다. 꼬리가 너무 두꺼워 표본을 아무리 많이 뽑아도 **표본평균이 수렴하지 않는다** (큰수의 법칙 실패 사례)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l27-i2> a dds:Component ;
+    dds:hasContent "**실무 활용:** 0 이상만 취한 **Half-Cauchy** 분포는 계층적 베이즈 모델(Track 3-04)에서 그룹 간 분산 파라미터 $\\tau$의 표준 약정보 사전분포로 널리 쓰인다 *(작은 값에 몰리면서도 필요하면 큰 분산을 허용)*."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l35-i1>,
+        <https://example.org/data/component/da-t01-05/l35-i2>,
+        <https://example.org/data/component/da-t01-05/l35-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-05/l35-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 다변량 정규(MVN)는 변수 간 공분산 구조를, GMM은 다봉성 혼합 집단을, 라플라스·코시는 L1 정규화와 극단 꼬리·약정보 분산 사전분포를 담당한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l35-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 히스토그램에 봉우리가 2개 이상이면 단일 평균 대신 GMM으로 집단을 나누고, 희소 변수 선택이 필요하면 라플라스(L1), 이상치·분산 불확실성이 크면 $t$·Half-Cauchy를 고려한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/l35-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** GMM은 사전에 봉우리 개수 $K$를 정해야 하므로 BIC/AIC로 $K$를 검증해야 하며, 코시 분포처럼 분산이 무한대인 분포는 평균 기반 요약이 무의미하다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-05/p1> a dds:Component ;
+    dds:hasContent """---
+title: 05. 다변량 · 혼합 · ML 정규화 분포 — MVN · GMM · 라플라스 · 코시
+track: Track 1 (확률분포)
+order: 5
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[04-생존 · 대기시간 · 롱테일 · 극단값 분포](04-생존_대기시간_롱테일_분포.md)"
+next: "[06-분포 관계도와 실무 선택 가이드](06-분포_관계도와_선택_가이드.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-14
+tags: [학습자료, 데이터분석, 확률분포, 다변량정규분포, GMM, 가우시안혼합, 라플라스분포, 코시분포, L1정규화, L2정규화]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p10> a dds:Component ;
+    dds:hasContent "1차원 정규분포를 $d$개 변수가 동시에 움직이는 공간으로 확장한 분포다: $\\mathbf{x} \\sim \\mathcal{N}(\\boldsymbol{\\mu}, \\boldsymbol{\\Sigma})$."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p14> a dds:Component ;
+    dds:hasContent "현실 데이터는 하나의 종 모양으로 설명되지 않는 경우가 많다. 예를 들어 앱 체류시간을 찍어보면 “**잠깐 들른 일반 유저**(평균 2분, 65%)”와 “**깊이 탐색하는 헤비 유저**(평균 7분, 35%)”가 섞여 **봉우리가 2개** 나타난다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p15> a dds:Component ;
+    dds:hasContent """$$
+p(x) = \\sum_{k=1}^{K} \\pi_k \\mathcal{N}(x \\mid \\mu_k, \\sigma_k^2) \\quad \\left(\\sum_{k=1}^{K} \\pi_k = 1\\right)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p16> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “여러 개의 종 모양을 비중대로 섞어 붙이기”**
+> - $\\pi_k$: 전체 고객 중 **$k$번째 집단이 차지하는 비중**(예: 일반 유저 `0.65`, 헤비 유저 `0.35`, 합 = `1`)
+> - $\\mathcal{N}(x \\mid \\mu_k, \\sigma_k^2)$: **$k$번째 집단 내부의 분포 모양**(그 집단의 평균과 퍼짐)
+> - 즉, 각 집단의 정규분포 높이에 그 집단의 비중 $\\pi_k$를 곱해 모두 더하면 다봉성 전체 분포가 된다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p18> a dds:Component ;
+    dds:hasContent "(단일 정규분포로 요약하면 평균이 `3.75분`으로 떨어져 **정작 가장 많은 2분·7분 유저 어느 쪽도 대표하지 못한다.** GMM은 EM 알고리즘으로 각 데이터가 어느 봉우리에 속할 확률을 계산하는 소프트 군집화 모델이다.)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p21> a dds:Component ;
+    dds:hasContent "같은 중심 `0`을 가진 세 대칭 분포를 겹쳐 보면 머신러닝 정규화 공식의 수학적 뿌리가 한눈에 보인다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p23> a dds:Component ;
+    dds:hasContent "(중앙 `0`에서 `0.707`로 날카롭게 솟은 선: **라플라스** / 중앙 `0.399`의 부드러운 종 모양: **정규** / 중앙은 `0.318`로 가장 낮지만 양끝 `±3`에서 `0.032`로 가장 높은 선: **코시**)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p25> a dds:Component ;
+    dds:hasContent """회귀 계수 $w$에 사전분포를 걸고 로그를 취하면 바로 Track 5-03의 정규화 벌점 항이 나온다:
+- **정규 사전분포** $\\exp(-w^2 / 2\\sigma^2)$ → 로그 벌점 $\\lambda w^2$ = **Ridge (L2 정규화)**: 제곱 $w^2$은 `0` 근처에서 둥글고 평평해서 계수를 부드럽게 줄이지만 정확히 `0`으로 자르지는 않는다.
+- **라플라스 사전분포** $\\exp(-|w| / b)$ → 로그 벌점 $\\lambda |w|$ = **Lasso (L1 정규화)**: 절댓값 $|w|$은 `0`에서 **V자로 날카롭게 꺾여 있어** 작은 계수를 **정확히 `0`으로 끌어당겨 변수 선택**을 수행한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p29> a dds:Component ;
+    dds:hasContent "> 피처 200개 중 실제로 유효한 변수는 10개뿐인 희소(Sparse) 회귀 문제에서, 베이즈 관점으로 계수에 **정규 사전분포**와 **라플라스 사전분포** 중 무엇을 걸어야 불필요한 190개 변수가 0에 수렴할까?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 확률분포 · **소요 시간:** 약 20분 · **이전:** [04-생존 · 대기시간 · 롱테일 · 극단값 분포](04-생존_대기시간_롱테일_분포.md) · **다음:** [06-분포 관계도와 실무 선택 가이드](06-분포_관계도와_선택_가이드.md) · **연결:** [Track 5. 다변량 분석과 차원 축소](../05-multivariate/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p30> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p31> a dds:Component ;
+    dds:hasContent "**라플라스 사전분포**다. 위 그래프처럼 라플라스 분포는 `0`에서 밀도가 날카롭게 솟아(`0.707`) 있고 꼬리는 정규보다 완만해서, 작은 계수는 정확히 `0`으로 끌어당기고 진짜 큰 신호(유효 변수 10개)는 덜 깎아낸다. 이것이 **Lasso**(L1)의 확률론적 본질이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p32> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p33> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p6> a dds:Component ;
+    dds:hasContent "현실 ML 데이터는 변수가 여러 개 얽혀 있거나(다변량), 성격이 다른 집단이 섞여 봉우리가 2개 이상이거나(혼합), 회귀 계수를 0으로 깎아내야 할 때(정규화)가 많다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-05/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/code17>,
+        <https://example.org/data/component/da-t01-05/p14>,
+        <https://example.org/data/component/da-t01-05/p15>,
+        <https://example.org/data/component/da-t01-05/p16>,
+        <https://example.org/data/component/da-t01-05/p18>,
+        <https://example.org/data/component/da-t01-05/p19>,
+        <https://example.org/data/component/da-t01-05/s13-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s13-h> a dds:Component ;
+    dds:hasContent "5.3 가우시안 혼합 분포 (Gaussian Mixture Model, GMM)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/p3>,
+        <https://example.org/data/component/da-t01-05/p4>,
+        <https://example.org/data/component/da-t01-05/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s2-h> a dds:Component ;
+    dds:hasContent "05. 다변량 · 혼합 · ML 정규화 분포 — MVN · GMM · 라플라스 · 코시"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/code22>,
+        <https://example.org/data/component/da-t01-05/p21>,
+        <https://example.org/data/component/da-t01-05/p23>,
+        <https://example.org/data/component/da-t01-05/s20-h>,
+        <https://example.org/data/component/da-t01-05/s24>,
+        <https://example.org/data/component/da-t01-05/s26>,
+        <https://example.org/data/component/da-t01-05/s28> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s20-h> a dds:Component ;
+    dds:hasContent "5.4 라플라스 vs 정규 vs 코시 — ML 정규화(L1/L2)와 극단 꼬리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/p25>,
+        <https://example.org/data/component/da-t01-05/s24-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s24-h> a dds:Component ;
+    dds:hasContent "1) 라플라스 분포 = Lasso(L1) · 정규 분포 = Ridge(L2)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l27>,
+        <https://example.org/data/component/da-t01-05/s26-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s26-h> a dds:Component ;
+    dds:hasContent "2) 코시 분포 (Cauchy) & Half-Cauchy"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/p29>,
+        <https://example.org/data/component/da-t01-05/p30>,
+        <https://example.org/data/component/da-t01-05/p31>,
+        <https://example.org/data/component/da-t01-05/p32>,
+        <https://example.org/data/component/da-t01-05/p33>,
+        <https://example.org/data/component/da-t01-05/s28-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s28-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l35>,
+        <https://example.org/data/component/da-t01-05/s34-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s34-h> a dds:Component ;
+    dds:hasContent "5.5 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/p6>,
+        <https://example.org/data/component/da-t01-05/p8>,
+        <https://example.org/data/component/da-t01-05/s5-h>,
+        <https://example.org/data/component/da-t01-05/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s5-h> a dds:Component ;
+    dds:hasContent "5.1 단일 봉우리 1차원 분포를 넘어: ML에서 꼭 만나는 4가지 분포"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/l11>,
+        <https://example.org/data/component/da-t01-05/p10>,
+        <https://example.org/data/component/da-t01-05/p12>,
+        <https://example.org/data/component/da-t01-05/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-05/s9-h> a dds:Component ;
+    dds:hasContent "5.2 다변량 정규 분포 (Multivariate Normal, MVN)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-05/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r1>,
+        <https://example.org/data/component/da-t01-05/t7-r2>,
+        <https://example.org/data/component/da-t01-05/t7-r3>,
+        <https://example.org/data/component/da-t01-05/t7-r4>,
+        <https://example.org/data/component/da-t01-05/t7-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-05/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r1-c1>,
+        <https://example.org/data/component/da-t01-05/t7-r1-c2>,
+        <https://example.org/data/component/da-t01-05/t7-r1-c3>,
+        <https://example.org/data/component/da-t01-05/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-05/t7-r1-c1> a dds:Component ;
+    dds:hasContent "분포"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r1-c2> a dds:Component ;
+    dds:hasContent "핵심 모양 · 구조"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 파라미터"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r1-c4> a dds:Component ;
+    dds:hasContent "ML · 통계 직결 지점"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r2-c1>,
+        <https://example.org/data/component/da-t01-05/t7-r2-c2>,
+        <https://example.org/data/component/da-t01-05/t7-r2-c3>,
+        <https://example.org/data/component/da-t01-05/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-05/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**다변량 정규 (MVN)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r2-c2> a dds:Component ;
+    dds:hasContent "$d$차원 타원형 등고선"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r2-c3> a dds:Component ;
+    dds:hasContent "평균 벡터 $\\boldsymbol{\\mu}$, 공분산 행렬 $\\boldsymbol{\\Sigma}$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r2-c4> a dds:Component ;
+    dds:hasContent "PCA(Track 5-02), 마할라노비스 거리, 가우시안 프로세스"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r3-c1>,
+        <https://example.org/data/component/da-t01-05/t7-r3-c2>,
+        <https://example.org/data/component/da-t01-05/t7-r3-c3>,
+        <https://example.org/data/component/da-t01-05/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-05/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**가우시안 혼합 (GMM)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r3-c2> a dds:Component ;
+    dds:hasContent "여러 정규분포의 가중합 *(다봉성)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r3-c3> a dds:Component ;
+    dds:hasContent "혼합 비율 $\\pi_k$, $(\\mu_k, \\sigma_k)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r3-c4> a dds:Component ;
+    dds:hasContent "소프트 군집화, 이상 탐지, 일반+헤비 유저 분리"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r4-c1>,
+        <https://example.org/data/component/da-t01-05/t7-r4-c2>,
+        <https://example.org/data/component/da-t01-05/t7-r4-c3>,
+        <https://example.org/data/component/da-t01-05/t7-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-05/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**라플라스 (Laplace)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r4-c2> a dds:Component ;
+    dds:hasContent "중심이 **뾰족한 텐트 모양** + 두꺼운 꼬리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r4-c3> a dds:Component ;
+    dds:hasContent "위치 $\\mu$, 척도 $b$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r4-c4> a dds:Component ;
+    dds:hasContent "**Lasso**(L1 정규화)의 베이즈 사전분포, 차분 프라이버시"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-05/t7-r5-c1>,
+        <https://example.org/data/component/da-t01-05/t7-r5-c2>,
+        <https://example.org/data/component/da-t01-05/t7-r5-c3>,
+        <https://example.org/data/component/da-t01-05/t7-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-05/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**코시 (Cauchy)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r5-c2> a dds:Component ;
+    dds:hasContent "**평균·분산이 발산**하는 초두꺼운 꼬리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r5-c3> a dds:Component ;
+    dds:hasContent "위치 $x_0$, 척도 $\\gamma$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-05/t7-r5-c4> a dds:Component ;
+    dds:hasContent "$t(df=1)$, 계층 베이즈 분산 사전분포(**Half-Cauchy**)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

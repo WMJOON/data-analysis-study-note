@@ -43,7 +43,7 @@ data-analysis-study-note/
 │   ├── 02-분석기법_용어사전.md
 │   ├── 03-알고리즘_특성별_비교표.md
 │   ├── 04-알고리즘_파라미터_가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (93/93 PASS)
 └── notes/
     ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 10 평가통계 · 39편)
     │   ├── 01-distributions/ #   Track 1. 확률분포 (25종: 이산 · 연속/켤레 · 검정 · 생존/극단값 · 다변량/ML · 선택 지도)
@@ -74,7 +74,7 @@ data-analysis-study-note/
 | **실습·지표 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | Python 실행 실습 11개 폴더(15종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편) |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
 | **레퍼런스** | [로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md) | 전체 학습 순서, 기법 용어, 13영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
-| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 |
+| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`93/93 PASS`) |
 
 ---
 

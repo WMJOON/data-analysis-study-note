@@ -1,0 +1,850 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-01/p1>,
+        <https://example.org/data/component/da-t01-01/s2>,
+        <https://example.org/data/component/da-t01-01/s26>,
+        <https://example.org/data/component/da-t01-01/s36>,
+        <https://example.org/data/component/da-t01-01/s49>,
+        <https://example.org/data/component/da-t01-01/s5>,
+        <https://example.org/data/component/da-t01-01/s53>,
+        <https://example.org/data/component/da-t01-01/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-01/code14> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "이항 분포 Binomial(n=10, p=0.3) — 10명 중 k명이 클릭할 확률"
+    x-axis ["0명", "1명", "2명", "3명", "4명", "5명", "6명", "7명", "8명", "9명", "10명"]
+    y-axis "확률 P(X=k)" 0 --> 0.30
+    bar [0.028, 0.121, 0.233, 0.267, 0.200, 0.103, 0.037, 0.009, 0.001, 0.000, 0.000]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/code20> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "기하 분포 Geometric(p=0.3) — k번째 시도에 처음으로 성공할 확률"
+    x-axis ["1회", "2회", "3회", "4회", "5회", "6회", "7회", "8회", "9회", "10회"]
+    y-axis "확률 P(X=k)" 0 --> 0.35
+    bar [0.300, 0.210, 0.147, 0.103, 0.072, 0.050, 0.035, 0.025, 0.017, 0.012]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/code31> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "범주형 분포 Categorical(0.45, 0.30, 0.15, 0.10) — 기사 1편의 토픽 확률 (합 = 1.0)"
+    x-axis ["IT", "경제", "정치", "스포츠"]
+    y-axis "확률 p_i" 0 --> 0.55
+    bar [0.45, 0.30, 0.15, 0.10]"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/code32> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "다항 분포 Multinomial(n=100) — 기사 100편의 실제 관측 횟수(막대) vs 기대 횟수 np_i(선)"
+    x-axis ["IT", "경제", "정치", "스포츠"]
+    y-axis "기사 수 (총합 100편)" 0 --> 55
+    bar [48, 27, 17, 8]
+    line [45, 30, 15, 10]"""@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/code41> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "같은 평균(3건)에서 포아송(분산=3) vs 음이항(분산=6) 비교"
+    x-axis ["0건", "1건", "2건", "3건", "4건", "5건", "6건", "7건", "8건", "9건", "10건"]
+    y-axis "확률 P(X=k)" 0 --> 0.26
+    bar [0.050, 0.149, 0.224, 0.224, 0.168, 0.101, 0.050, 0.022, 0.008, 0.003, 0.001]
+    line [0.125, 0.188, 0.188, 0.156, 0.117, 0.082, 0.055, 0.035, 0.022, 0.013, 0.008]"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/code51> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "지프 분포 Zipf(s=1.0, 상위 10개) — 1위가 전체의 34%, 2위는 그 절반"
+    x-axis ["1위", "2위", "3위", "4위", "5위", "6위", "7위", "8위", "9위", "10위"]
+    y-axis "상대 빈도" 0 --> 0.40
+    bar [0.341, 0.171, 0.114, 0.085, 0.068, 0.057, 0.049, 0.043, 0.038, 0.034]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-01/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l11-i1>,
+        <https://example.org/data/component/da-t01-01/l11-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l11-i1> a dds:Component ;
+    dds:hasContent "**베르누이** $\\text{Bernoulli}(p)$: 동전 **1번** 던지기. 성공(`1`) 확률 $p$, 실패(`0`) 확률 $1 - p$."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l11-i2> a dds:Component ;
+    dds:hasContent "**이항** $\\text{Binomial}(n, p)$: 같은 동전을 독립적으로 **$n$번** 던졌을 때 **총 성공 횟수** $k$의 분포다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l17-i1>,
+        <https://example.org/data/component/da-t01-01/l17-i2>,
+        <https://example.org/data/component/da-t01-01/l17-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l17-i1> a dds:Component ;
+    dds:hasContent "**직관:** 클릭률 $p = 0.3$인 배너를 반복 노출할 때, **딱 $k$번째에 처음으로 클릭**이 나올 확률이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l17-i2> a dds:Component ;
+    dds:hasContent "**평균:** $1/p$ ($p=0.3$이면 평균 약 `3.33회` 만에 첫 클릭)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l17-i3> a dds:Component ;
+    dds:hasContent "**성질:** 연속 세계의 **지수 분포**(Track 1-04)에 해당하는 **이산 무기억성**을 가진다. 앞에 5번 연속 실패했더라도 다음 시도에서 성공할 확률은 여전히 $p$다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l22-i1>,
+        <https://example.org/data/component/da-t01-01/l22-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l22-i1> a dds:Component ;
+    dds:hasContent "**이항과의 차이:** 이항 분포는 뽑은 공을 다시 넣는(복원) 독립 시행이지만, **초기하 분포**는 총 $N$개 중 성공 $K$개가 들어 있는 상자에서 **$n$개를 비복원 추출**할 때의 성공 횟수다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l22-i2> a dds:Component ;
+    dds:hasContent "**실무 연결:** 소표본 2×2 분할표에서 카이제곱 근사를 못 쓸 때 쓰는 **피셔 정확 검정**(Track 2-04)의 정확한 p-value가 바로 이 초기하 분포에서 계산된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l34-i1> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l34-i1> a dds:Component ;
+    dds:hasContent "**실무 연결:** 다중 분류 모델의 Softmax 출력, 토픽 모델링(LDA), 카이제곱 적합도 검정(Track 2-04)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l50-i1>,
+        <https://example.org/data/component/da-t01-01/l50-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l50-i1> a dds:Component ;
+    dds:hasContent "**직관:** 연속 세계의 파레토 법칙(80/20)에 해당하는 **이산 순위 분포**다. 1위 항목의 빈도가 $f_1$이면, **$k$위 항목의 빈도는 대략** $f_1 / k^s$에 비례한다 ($s \\approx 1$일 때 2위는 1위의 절반, 3위는 1/3)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l50-i2> a dds:Component ;
+    dds:hasContent "**실무 연결:** 자연어 말뭉치 단어 빈도(불용어 처리·서브워드 토크나이저), 검색어 트래픽(헤드 쿼리 vs 롱테일 쿼리), 추천 시스템 인기 편향(Popularity Bias)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l54> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l54-i1>,
+        <https://example.org/data/component/da-t01-01/l54-i2>,
+        <https://example.org/data/component/da-t01-01/l54-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-01/l54-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 이산 분포는 성공·시행(베르누이·이항·기하·초기하), $K$개 범주(범주형·다항), 단위시간 빈도(포아송·음이항), 순위 롱테일(지프)로 셀 수 있는 데이터의 생성 규칙을 수학화한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l54-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 카운트 데이터는 **복원/비복원 여부**(이항 vs 초기하)와 **평균 대 분산 비율**(포아송 vs 음이항)을 먼저 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/l54-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 과분산 데이터에 포아송을 쓰거나, 인기 편향(Zipf)이 강한 추천·검색 로그에 균등 샘플링을 가정하면 꼬리 구간과 0회 빈도를 크게 틀린다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 01. 이산 확률분포 — 성공 · 범주 · 빈도 · 순위
+track: Track 1 (확률분포)
+order: 1
+parent: "../../../docs/01-학습_로드맵.md"
+next: "[02-연속 확률분포와 베이즈 켤레쌍](02-연속_분포와_베이즈_켤레쌍.md)"
+estimated_time: 25분
+status: active
+updated: 2026-12-14
+tags: [학습자료, 데이터분석, 확률분포, 이산분포, 베르누이, 이항분포, 기하분포, 초기하분포, 다항분포, 포아송, 음이항, 지프분포]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p12> a dds:Component ;
+    dds:hasContent """$$
+P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k} \\quad (k = 0, 1, \\dots, n)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p13> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — 세 조각의 곱셈이다**
+> - $\\binom{n}{k}$: $n$번 중 **어느 $k$번에서 성공할지 고르는 경우의 수** (예: 3번 중 1번 성공이면 `성실실`, `실성실`, `실실성` 3가지)
+> - $p^k$: 성공이 $k$번 일어날 확률
+> - $(1 - p)^{n - k}$: 나머지 $(n - k)$번은 모두 실패할 확률"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p15> a dds:Component ;
+    dds:hasContent "(평균 $np = 3$명 부근에 확률이 몰리고, $n$이 커질수록 좌우 대칭 종 모양에 가까워진다.)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p18> a dds:Component ;
+    dds:hasContent """$$
+P(X = k) = (1 - p)^{k - 1} p \\quad (k = 1, 2, 3, \\dots)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p19> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “계속 실패하다가 딱 $k$번째에 성공”**
+> - $(1 - p)^{k - 1}$: 첫 $(k - 1)$번 동안은 연달아 실패할 확률
+> - $p$: 그리고 드디어 $k$번째 시도에서 처음으로 성공할 확률 (순서가 하나로 고정되어 있으므로 이항 분포처럼 $\\binom{n}{k}$를 곱하지 않는다.)"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p23> a dds:Component ;
+    dds:hasContent """$$
+P(X = k) = \\frac{\\binom{K}{k}\\binom{N - K}{n - k}}{\\binom{N}{n}}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p24> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “당첨 상자에서 $k$개, 꽝 상자에서 나머지 뽑기”**
+> - 분모 $\\binom{N}{n}$: 전체 $N$개에서 $n$개를 뽑는 **모든 경우의 수**
+> - 분자 $\\binom{K}{k} \\times \\binom{N - K}{n - k}$: 당첨 $K$개 중에서 $k$개를 뽑고, 동시에 꽝 $(N - K)$개 중에서 나머지 $(n - k)$개를 뽑는 경우의 수"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p27> a dds:Component ;
+    dds:hasContent """베르누이·이항 분포의 **선택지가 3개 이상**($K$개)으로 확장된 형태다.
+- **범주형** $\\text{Categorical}(p_1, \\dots, p_K)$: 주사위 **1번** 굴려 어느 범주가 나오는가 (각 범주 확률의 합 = 1).
+- **다항** $\\text{Multinomial}(n; p_1, \\dots, p_K)$: **$n$번** 시행했을 때 각 범주가 나온 횟수 벡터 $(x_1, \\dots, x_K)$의 분포 ($\\sum p_i = 1$, $\\sum x_i = n$)."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p28> a dds:Component ;
+    dds:hasContent """$$
+P(X_1 = x_1, \\dots, X_K = x_K) = \\frac{n!}{x_1! \\cdots x_K!} p_1^{x_1} \\cdots p_K^{x_K} \\quad \\left(\\sum_{i=1}^{K} x_i = n\\right)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p29> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — 이항 분포를 $K$칸으로 늘린 것**
+> - $\\frac{n!}{x_1! \\cdots x_K!}$: $n$개의 결과가 각 범주에 $(x_1, \\dots, x_K)$번씩 **배치되는 순서 경우의 수** ($\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$의 $K$범주 확장)
+> - $p_1^{x_1} \\cdots p_K^{x_K}$: 1번 범주가 $x_1$번, …, $K$번 범주가 $x_K$번 나올 확률의 곱"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 확률분포 · **소요 시간:** 약 25분 · **다음:** [02-연속 확률분포와 베이즈 켤레쌍](02-연속_분포와_베이즈_켤레쌍.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p30> a dds:Component ;
+    dds:hasContent "예를 들어 뉴스 기사 1편의 토픽 확률이 `IT 45% · 경제 30% · 정치 15% · 스포츠 10%`라면, **1편의 확률 분포**(범주형)와 **100편을 모았을 때의 횟수 분포**(다항)는 다음과 같이 대응된다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p33> a dds:Component ;
+    dds:hasContent "*(막대: 100편 표본 1회 관측 예시 `(48, 27, 17, 8)` / 선: 이론 기대 횟수 `(45, 30, 15, 10)` — 합이 항상 100으로 묶여 있어 한 범주가 늘면 다른 범주는 줄어든다.)*"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p35> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p37> a dds:Component ;
+    dds:hasContent "시행 횟수 $n$이 정해져 있지 않고 **단위 시간·공간당 사건이 몇 번 일어나는가**를 볼 때 **포아송 분포** $\\text{Poisson}(\\lambda)$를 쓴다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p38> a dds:Component ;
+    dds:hasContent """$$
+P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\quad (k = 0, 1, 2, \\dots)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p39> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — 왜 $\\lambda^k$, $k!$, $e^{-\\lambda}$가 들어있나?**
+> - $\\lambda^k$: 평균 발생률 $\\lambda$인 사건이 $k$번 터지는 힘 ($\\lambda$가 클수록 큰 $k$가 잘 나온다)
+> - $\\div k!$: $k$번의 사건이 **어떤 순서로 일어났는지는 구분하지 않으므로** 중복 순서를 나눠준다 (덕분에 $k$가 너무 커지면 확률이 빠르게 0으로 줄어든다)
+> - $e^{-\\lambda}$: $k = 0, 1, 2, \\dots$ 모든 확률을 다 더했을 때 합이 정확히 `1`이 되게 맞추는 정규화 상수 ($k=0$일 때 “한 번도 안 일어날 확률”이 바로 $e^{-\\lambda}$다)"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p40> a dds:Component ;
+    dds:hasContent """포아송 분포의 가장 강한 가정은 **평균 = 분산** = $\\lambda$다.
+그런데 현실 데이터(유저별 월간 구매 횟수, 게시글당 댓글 수, 장애 건수)는 대부분 **대다수는 0~1건이고 소수가 폭주하는 과분산**(Overdispersion, 분산 > 평균)을 보인다. 이때 포아송 대신 **음이항 분포**(Negative Binomial)를 쓰면 긴 오른쪽 꼬리를 자연스럽게 담아낼 수 있다."""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p42> a dds:Component ;
+    dds:hasContent "(막대: $\\text{Poisson}(\\lambda=3)$ — 2~3건에 집중 / 선: $\\text{NegativeBinomial}(r=3, p=0.5)$ — 같은 평균 3건이지만 0건과 7~10건 꼬리가 훨씬 두껍다.)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p44> a dds:Component ;
+    dds:hasContent """> 고객 1만 명의 **월간 주문 횟수**를 집계했더니 **평균 2.4회, 분산 14.8**이 나왔다.
+> 이 데이터로 “다음 달 주문 0회(이탈) 고객 비율”을 예측하려고 포아송 분포($\\lambda = 2.4$)를 씌우면 어떤 오류가 생길까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p45> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p46> a dds:Component ;
+    dds:hasContent """포아송 분포는 $P(X=0) = e^{-2.4} \\approx \\mathbf{9.1\\%}$로 예측한다.
+하지만 실제 분산(14.8)이 평균(2.4)의 **6배**가 넘는 심한 과분산 상태이므로, 실제로는 월간 0회 주문 고객이 훨씬 많고(예: 35~45%) 소수 단골이 10회 이상 주문해 평균을 끌어올린 구조다. 이런 카운트 데이터에는 **음이항 분포**나 **영과잉(Zero-Inflated) 모델**을 써야 0회 이탈 비율을 과소추정하지 않는다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p47> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p48> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p52> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p6> a dds:Component ;
+    dds:hasContent "데이터가 **셀 수 있는 정수**(클릭 횟수, 주문 건수, 불량 개수, 순위) 또는 **범주**(A/B/C 선택)일 때 쓰는 분포다. 베이즈 추론에서는 관측 데이터를 설명하는 **가능도**(Likelihood)로 가장 자주 등장한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-01/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/code14>,
+        <https://example.org/data/component/da-t01-01/l11>,
+        <https://example.org/data/component/da-t01-01/p12>,
+        <https://example.org/data/component/da-t01-01/p13>,
+        <https://example.org/data/component/da-t01-01/p15>,
+        <https://example.org/data/component/da-t01-01/s10-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s10-h> a dds:Component ;
+    dds:hasContent "1) 베르누이 & 이항 분포 (독립 시행의 총 성공 횟수)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/code20>,
+        <https://example.org/data/component/da-t01-01/l17>,
+        <https://example.org/data/component/da-t01-01/p18>,
+        <https://example.org/data/component/da-t01-01/p19>,
+        <https://example.org/data/component/da-t01-01/s16-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s16-h> a dds:Component ;
+    dds:hasContent "2) 기하 분포 (Geometric): “첫 성공까지 몇 번 시도해야 하나?”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/p3>,
+        <https://example.org/data/component/da-t01-01/p4>,
+        <https://example.org/data/component/da-t01-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s2-h> a dds:Component ;
+    dds:hasContent "01. 이산 확률분포 — 성공 · 범주 · 빈도 · 순위"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l22>,
+        <https://example.org/data/component/da-t01-01/p23>,
+        <https://example.org/data/component/da-t01-01/p24>,
+        <https://example.org/data/component/da-t01-01/p25>,
+        <https://example.org/data/component/da-t01-01/s21-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s21-h> a dds:Component ;
+    dds:hasContent "3) 초기하 분포 (Hypergeometric): “비복원 추출과 피셔 정확 검정의 바탕”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/code31>,
+        <https://example.org/data/component/da-t01-01/code32>,
+        <https://example.org/data/component/da-t01-01/l34>,
+        <https://example.org/data/component/da-t01-01/p27>,
+        <https://example.org/data/component/da-t01-01/p28>,
+        <https://example.org/data/component/da-t01-01/p29>,
+        <https://example.org/data/component/da-t01-01/p30>,
+        <https://example.org/data/component/da-t01-01/p33>,
+        <https://example.org/data/component/da-t01-01/p35>,
+        <https://example.org/data/component/da-t01-01/s26-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s26-h> a dds:Component ;
+    dds:hasContent "1.3 범주형 & 다항 분포 ($K$개 선택지)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/code41>,
+        <https://example.org/data/component/da-t01-01/p37>,
+        <https://example.org/data/component/da-t01-01/p38>,
+        <https://example.org/data/component/da-t01-01/p39>,
+        <https://example.org/data/component/da-t01-01/p40>,
+        <https://example.org/data/component/da-t01-01/p42>,
+        <https://example.org/data/component/da-t01-01/s36-h>,
+        <https://example.org/data/component/da-t01-01/s43> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s36-h> a dds:Component ;
+    dds:hasContent "1.4 포아송 vs 음이항 분포 (빈도와 과분산)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/p44>,
+        <https://example.org/data/component/da-t01-01/p45>,
+        <https://example.org/data/component/da-t01-01/p46>,
+        <https://example.org/data/component/da-t01-01/p47>,
+        <https://example.org/data/component/da-t01-01/p48>,
+        <https://example.org/data/component/da-t01-01/s43-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s43-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s49> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/code51>,
+        <https://example.org/data/component/da-t01-01/l50>,
+        <https://example.org/data/component/da-t01-01/p52>,
+        <https://example.org/data/component/da-t01-01/s49-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s49-h> a dds:Component ;
+    dds:hasContent "1.5 지프 분포 (Zipf): 자연어 · 검색 · 추천의 순위 법칙"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/p6>,
+        <https://example.org/data/component/da-t01-01/p8>,
+        <https://example.org/data/component/da-t01-01/s5-h>,
+        <https://example.org/data/component/da-t01-01/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s5-h> a dds:Component ;
+    dds:hasContent "1.1 이산 분포 9종 한눈에 보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s53> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/l54>,
+        <https://example.org/data/component/da-t01-01/s53-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s53-h> a dds:Component ;
+    dds:hasContent "1.6 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/s10>,
+        <https://example.org/data/component/da-t01-01/s16>,
+        <https://example.org/data/component/da-t01-01/s21>,
+        <https://example.org/data/component/da-t01-01/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-01/s9-h> a dds:Component ;
+    dds:hasContent "1.2 베르누이 · 이항 · 기하 · 초기하 (성공/실패 가족)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-01/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r1>,
+        <https://example.org/data/component/da-t01-01/t7-r2>,
+        <https://example.org/data/component/da-t01-01/t7-r3>,
+        <https://example.org/data/component/da-t01-01/t7-r4>,
+        <https://example.org/data/component/da-t01-01/t7-r5>,
+        <https://example.org/data/component/da-t01-01/t7-r6>,
+        <https://example.org/data/component/da-t01-01/t7-r7>,
+        <https://example.org/data/component/da-t01-01/t7-r8>,
+        <https://example.org/data/component/da-t01-01/t7-r9> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-01/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r1-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r1-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r1-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r1-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r1-c1> a dds:Component ;
+    dds:hasContent "분포"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r1-c2> a dds:Component ;
+    dds:hasContent "관측값"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 파라미터"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r1-c4> a dds:Component ;
+    dds:hasContent "평균 / 핵심 특징"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r1-c5> a dds:Component ;
+    dds:hasContent "대표 실무 예시"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r2-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r2-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r2-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r2-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**베르누이 (Bernoulli)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r2-c2> a dds:Component ;
+    dds:hasContent "`0` 또는 `1` *(1회)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r2-c3> a dds:Component ;
+    dds:hasContent "성공 확률 $p$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r2-c4> a dds:Component ;
+    dds:hasContent "$p$ / 분산 $p(1-p)$"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r2-c5> a dds:Component ;
+    dds:hasContent "유저 1명의 클릭·구매·이탈 여부"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r3-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r3-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r3-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r3-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**이항 (Binomial)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r3-c2> a dds:Component ;
+    dds:hasContent "`0, 1, ..., n`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r3-c3> a dds:Component ;
+    dds:hasContent "시행 $n$, 확률 $p$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r3-c4> a dds:Component ;
+    dds:hasContent "$np$ / 복원·독립 시행"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r3-c5> a dds:Component ;
+    dds:hasContent "배너 100회 노출 중 클릭 수"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r4-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r4-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r4-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r4-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**기하 (Geometric)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r4-c2> a dds:Component ;
+    dds:hasContent "`1, 2, 3, ...`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r4-c3> a dds:Component ;
+    dds:hasContent "성공 확률 $p$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r4-c4> a dds:Component ;
+    dds:hasContent "$1/p$ / **이산 무기억성**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r4-c5> a dds:Component ;
+    dds:hasContent "첫 전환·첫 클릭까지 걸린 노출 수"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r5-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r5-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r5-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r5-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**초기하 (Hypergeometric)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r5-c2> a dds:Component ;
+    dds:hasContent "`0, ..., min(n, K)`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r5-c3> a dds:Component ;
+    dds:hasContent "모집단 $N$, 성공 $K$, 추출 $n$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r5-c4> a dds:Component ;
+    dds:hasContent "$n(K/N)$ / **비복원 추출**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r5-c5> a dds:Component ;
+    dds:hasContent "로또, 불량 검수, **피셔 정확 검정**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r6-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r6-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r6-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r6-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r6-c5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r6-c1> a dds:Component ;
+    dds:hasContent "**범주형 · 다항 (Multinomial)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r6-c2> a dds:Component ;
+    dds:hasContent "$K$개 범주 횟수 벡터"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r6-c3> a dds:Component ;
+    dds:hasContent "시행 $n$, 확률 $(p_1,\\dots,p_K)$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r6-c4> a dds:Component ;
+    dds:hasContent "$np_i$ / 합이 $n$으로 고정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r6-c5> a dds:Component ;
+    dds:hasContent "뉴스 토픽 비율, 다지선다 설문"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r7-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r7-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r7-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r7-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r7-c5> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r7-c1> a dds:Component ;
+    dds:hasContent "**포아송 (Poisson)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r7-c2> a dds:Component ;
+    dds:hasContent "`0, 1, 2, ...`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r7-c3> a dds:Component ;
+    dds:hasContent "평균 발생률 $\\lambda$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r7-c4> a dds:Component ;
+    dds:hasContent "**평균 = 분산 = $\\lambda$**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r7-c5> a dds:Component ;
+    dds:hasContent "시간당 CS 콜 수, 분당 API 에러"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r8-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r8-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r8-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r8-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r8-c5> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r8-c1> a dds:Component ;
+    dds:hasContent "**음이항 (Negative Binomial)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r8-c2> a dds:Component ;
+    dds:hasContent "`0, 1, 2, ...`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r8-c3> a dds:Component ;
+    dds:hasContent "성공 목표 $r$, 확률 $p$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r8-c4> a dds:Component ;
+    dds:hasContent "**분산 > 평균 (과분산)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r8-c5> a dds:Component ;
+    dds:hasContent "유저별 구매 횟수, 바이럴 댓글 수"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-01/t7-r9-c1>,
+        <https://example.org/data/component/da-t01-01/t7-r9-c2>,
+        <https://example.org/data/component/da-t01-01/t7-r9-c3>,
+        <https://example.org/data/component/da-t01-01/t7-r9-c4>,
+        <https://example.org/data/component/da-t01-01/t7-r9-c5> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-01/t7-r9-c1> a dds:Component ;
+    dds:hasContent "**지프 (Zipf)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r9-c2> a dds:Component ;
+    dds:hasContent "순위 `1, 2, ..., N`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r9-c3> a dds:Component ;
+    dds:hasContent "지수 $s$"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r9-c4> a dds:Component ;
+    dds:hasContent "$P(k) \\propto 1/k^s$"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-01/t7-r9-c5> a dds:Component ;
+    dds:hasContent "자연어 단어 빈도, 검색어·추천 롱테일"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

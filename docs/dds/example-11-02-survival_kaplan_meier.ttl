@@ -58,7 +58,7 @@ doc:da-example-11-02 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-11-02/l6-i1> a dds:Component ;
-    dds:hasContent "구독 서비스 가입자 40명(각 그룹 20명)을 추적하되, 아직 이탈하지 않았거나 최근 가입해 관측이 끝난 **우측 중도절단**(Right Censoring) 고객을 버리지 않고 그대로 포함해 **Kaplan-Meier 생존확률 $S(t)$**를 계산했다."@ko ;
+    dds:hasContent "구독 서비스 가입자 40명(각 그룹 20명)을 추적하되, 아직 이탈하지 않았거나 최근 가입해 관측이 끝난 **우측 중도절단**(Right Censoring) 고객을 버리지 않고 그대로 포함해 **Kaplan-Meier 생존확률** $S(t)$를 계산했다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -82,7 +82,7 @@ tags: [학습자료, 데이터분석, 생존분석, Kaplan-Meier, 중도절단, 
 <https://example.org/data/component/da-example-11-02/p3> a dds:Component ;
     dds:hasContent """> **상위 목차:** [02-examples/README.md](../README.md) · [11-time_series_and_survival/README.md](README.md) · **실행 스크립트:** [`02_survival_kaplan_meier.py`](02_survival_kaplan_meier.py)
 >
-> **대응 노트:** [생존 분석: 카플란-마이어와 콕스 회귀](../../01-concepts/10-advanced/04-생존_분석_카플란마이어_콕스회귀.md)"""@ko ;
+> **대응 노트:** [생존 분석: 카플란-마이어와 콕스 회귀](../../01-concepts/08-advanced/04-생존_분석_카플란마이어_콕스회귀.md)"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

@@ -1,0 +1,371 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-06 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-06/p1>,
+        <https://example.org/data/component/da-t01-06/s13>,
+        <https://example.org/data/component/da-t01-06/s16>,
+        <https://example.org/data/component/da-t01-06/s2>,
+        <https://example.org/data/component/da-t01-06/s5>,
+        <https://example.org/data/component/da-t01-06/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-06/code11> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef base fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef ext fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef lim fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    Bern["베르누이"]:::base -- "n회 합" --> Binom["이항"]:::ext
+    Bern -- "첫 성공까지" --> Geom["기하"]:::ext
+    Binom -- "비복원" --> Hyper["초기하"]:::ext
+    Binom -- "K개 범주" --> Multi["다항"]:::ext
+    Binom -- "n→∞, p→0" --> Pois["포아송"]:::lim
+    Pois -- "과분산(λ~Gamma)" --> NB["음이항"]:::ext
+
+    Pois -- "사건 간 대기" --> Exp["지수"]:::base
+    Exp -- "k번 누적" --> Gamma["감마"]:::ext
+    Gamma -- "역수 1/X" --> InvG["역감마"]:::ext
+    Exp -- "형상 k 일반화" --> Weib["와이블"]:::ext
+
+    Beta["베타"]:::base -- "K개 범주" --> Dir["디리클레"]:::ext
+
+    Norm["정규 N(0,1)"]:::base -- "제곱합" --> Chi2["카이제곱 χ²"]:::ext
+    Norm -- "표본 s 보정" --> T["스튜던트 t"]:::ext
+    T -- "df=1" --> Cauchy["코시"]:::lim
+    Chi2 -- "분산 비율" --> F["F 분포"]:::ext
+    Norm -- "exp(X)" --> LogN["로그정규"]:::ext
+    Norm -- "d차원 / 혼합" --> MVN["MVN · GMM"]:::ext"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-06/code7> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    classDef q fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef dist fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    Start["관측하려는 값은 무엇인가?"]:::q --> Q1{"셀 수 있는 정수 · 범주인가?"}:::q
+    Q1 -- "예 (이산)" --> D1{"성공/실패 · 추출인가?"}:::q
+    D1 -- "복원/독립" --> R1["베르누이(1회) · 이항(n회) · 기하(첫 성공)"]:::dist
+    D1 -- "비복원 추출" --> R1b["초기하 (피셔 정확 검정)"]:::dist
+    D1 -- "아니오" --> D2{"K개 범주 · 순위인가?"}:::q
+    D2 -- "범주 횟수" --> R2["범주형(1회) · 다항(n회)"]:::dist
+    D2 -- "순위 롱테일" --> R2b["지프 (Zipf)"]:::dist
+    D2 -- "단위시간 빈도" --> D3{"분산 ≈ 평균인가?"}:::q
+    D3 -- "예" --> R3["포아송 (Poisson)"]:::dist
+    D3 -- "아니오 (과분산)" --> R4["음이항 (Negative Binomial)"]:::dist
+
+    Q1 -- "아니오 (연속)" --> C1{"값의 범위 · 구조는?"}:::q
+    C1 -- "0 ~ 1 확률 1개" --> R5["베타 (Beta)"]:::dist
+    C1 -- "합이 1인 확률 K개" --> R6["디리클레 (Dirichlet)"]:::dist
+    C1 -- "0보다 큰 시간 · 금액" --> C2{"생존/이탈 위험률인가?"}:::q
+    C2 -- "예" --> R7["지수(일정) · 와이블(단조) · 로그-로지스틱(산 모양)"]:::dist
+    C2 -- "아니오" --> R8["감마 · 역감마 · 로그정규 · 파레토"]:::dist
+    C1 -- "음수 ~ 양수 · 최댓값 · 다변량" --> R9["정규 · t · 라플라스(L1) · 코시 · 검벨(최댓값) · MVN/GMM"]:::dist"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-06/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/l17-i1>,
+        <https://example.org/data/component/da-t01-06/l17-i2>,
+        <https://example.org/data/component/da-t01-06/l17-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-06/l17-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 데이터 분석의 핵심 분포 20여 종은 별개 공식이 아니라 **이산**(이항·기하·초기하·포아송·음이항), **대기·생존**(지수·감마·와이블·로그-로지스틱), **확률**(베타·디리클레), **정규 파생**($t, \\chi^2, F$, 코시, 로그정규, MVN/GMM)의 계보로 연결되어 있다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-06/l17-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 먼저 관측값의 **이산/연속 여부**와 **범위**(`[0,1]`, `>0`, 전체 실수)를 보고 후보를 2~3개로 좁힌 뒤, 꼬리 두께·과분산·위험률·다봉성 특성을 확인해 최종 분포를 고른다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-06/l17-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 분포 가정은 현실을 단순화한 근사 모델이다. 모델이 잘 맞는지 확인하지 않고 정규성·일정 위험률·포아송 등분산·단봉성을 맹신하면 p-value와 예측 구간이 모두 왜곡된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-06/p1> a dds:Component ;
+    dds:hasContent """---
+title: 06. 분포 관계도와 실무 선택 가이드
+track: Track 1 (확률분포)
+order: 6
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[05-다변량 · 혼합 · ML 정규화 분포](05-다변량_혼합_ML_분포.md)"
+estimated_time: 15분
+status: active
+updated: 2026-12-14
+tags: [학습자료, 데이터분석, 확률분포, 분포선택, 분포관계도, 중심극한정리]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p10> a dds:Component ;
+    dds:hasContent "분포를 하나씩 따로 외우지 말고 **5개의 가족 계보**로 묶어두면 20종 넘는 분포가 한 장의 지도로 이어진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 확률분포 · **소요 시간:** 약 15분 · **이전:** [05-다변량 · 혼합 · ML 정규화 분포](05-다변량_혼합_ML_분포.md) · **다음 트랙:** [Track 2. 빈도주의 기초통계 검정](../02-statistics/README.md) · **기호 사전:** [수식 기호 치트시트](../../../docs/02-분석기법_용어사전.md#0-자주-헷갈리는-수식-기호-치트시트-그리스-문자--연산자)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p6> a dds:Component ;
+    dds:hasContent "새 데이터나 분석 문제를 만났을 때, **값의 형태**(이산 vs 연속)와 **물리적 범위** 두 가지만 따라가면 후보 분포가 바로 좁혀진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-06/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/p15>,
+        <https://example.org/data/component/da-t01-06/s13-h>,
+        <https://example.org/data/component/da-t01-06/t14> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-06/s13-h> a dds:Component ;
+    dds:hasContent "6.3 트랙별 연결 지도 (이 분포들이 앞으로 어디서 쓰이나?)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-06/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/l17>,
+        <https://example.org/data/component/da-t01-06/s16-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-06/s16-h> a dds:Component ;
+    dds:hasContent "6.4 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-06/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/p3>,
+        <https://example.org/data/component/da-t01-06/p4>,
+        <https://example.org/data/component/da-t01-06/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-06/s2-h> a dds:Component ;
+    dds:hasContent "06. 분포 관계도와 실무 선택 가이드"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-06/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/code7>,
+        <https://example.org/data/component/da-t01-06/p6>,
+        <https://example.org/data/component/da-t01-06/p8>,
+        <https://example.org/data/component/da-t01-06/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-06/s5-h> a dds:Component ;
+    dds:hasContent "6.1 실무 데이터 분포 선택 결정 트리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-06/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/code11>,
+        <https://example.org/data/component/da-t01-06/p10>,
+        <https://example.org/data/component/da-t01-06/p12>,
+        <https://example.org/data/component/da-t01-06/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-06/s9-h> a dds:Component ;
+    dds:hasContent "6.2 주요 분포들은 서로 연결되어 있다 (5대 가족 계보)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-06/t14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r1>,
+        <https://example.org/data/component/da-t01-06/t14-r2>,
+        <https://example.org/data/component/da-t01-06/t14-r3>,
+        <https://example.org/data/component/da-t01-06/t14-r4>,
+        <https://example.org/data/component/da-t01-06/t14-r5>,
+        <https://example.org/data/component/da-t01-06/t14-r6>,
+        <https://example.org/data/component/da-t01-06/t14-r7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-06/t14-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r1-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r1-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r1-c1> a dds:Component ;
+    dds:hasContent "분포 그룹"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r1-c2> a dds:Component ;
+    dds:hasContent "바로 쓰이는 다음 트랙"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 역할"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r2-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r2-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r2-c1> a dds:Component ;
+    dds:hasContent "**$z · t · \\chi^2 · F$ · 초기하**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r2-c2> a dds:Component ;
+    dds:hasContent "[Track 2. 빈도주의 통계 검정](../02-statistics/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r2-c3> a dds:Component ;
+    dds:hasContent "신뢰구간, $t$-검정, ANOVA, 카이제곱·피셔 정확 검정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r3-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r3-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r3-c1> a dds:Component ;
+    dds:hasContent "**베타 · 디리클레 · 감마 · 역감마 · Half-Cauchy**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r3-c2> a dds:Component ;
+    dds:hasContent "[Track 3. 베이즈 통계](../03-bayesian/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r3-c3> a dds:Component ;
+    dds:hasContent "켤레 사전분포 업데이트, 베이즈 A/B, 계층 MCMC 사전분포"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r4-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r4-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r4-c1> a dds:Component ;
+    dds:hasContent "**MVN · GMM · 라플라스 · 정규**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r4-c2> a dds:Component ;
+    dds:hasContent "[Track 5. 다변량 분석](../05-multivariate/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r4-c3> a dds:Component ;
+    dds:hasContent "공분산·PCA, 소프트 군집화, Ridge(L2) vs Lasso(L1) 정규화"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r5-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r5-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r5-c1> a dds:Component ;
+    dds:hasContent "**베르누이 · 다항 · 포아송 · 검벨**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r5-c2> a dds:Component ;
+    dds:hasContent "[Track 6. 머신러닝 핵심](../06-machine_learning/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r5-c3> a dds:Component ;
+    dds:hasContent "손실함수(Log Loss · Cross-Entropy · MSE), Gumbel-Softmax"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r6-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r6-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r6-c1> a dds:Component ;
+    dds:hasContent "**지수 · 와이블 · 로그-로지스틱 · 로그정규**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r6-c2> a dds:Component ;
+    dds:hasContent "[Track 8-04. 생존 분석](../08-advanced/04-생존_분석_카플란마이어_콕스회귀.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r6-c3> a dds:Component ;
+    dds:hasContent "위험률 $h(t)$ 모델링, 중도절단 이탈 예측"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-06/t14-r7-c1>,
+        <https://example.org/data/component/da-t01-06/t14-r7-c2>,
+        <https://example.org/data/component/da-t01-06/t14-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-06/t14-r7-c1> a dds:Component ;
+    dds:hasContent "**로그정규 · 파레토 · 지프**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r7-c2> a dds:Component ;
+    dds:hasContent "[예제 12-03. 평균의 함정과 분포 읽기](../../02-examples/12-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-06/t14-r7-c3> a dds:Component ;
+    dds:hasContent "롱테일 객단가·검색어·응답속도에서 평균 vs 중앙값·P99 선택"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

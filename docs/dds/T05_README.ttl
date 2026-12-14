@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:da-t05-readme a dds:Document ;
-    skos:prefLabel "Track 5. 실험(A/B 테스트)과 인과 추론 (`05-causality/`)"@ko ;
+    skos:prefLabel "Track 6. 다변량 분석과 차원 축소 (`06-multivariate/`)"@ko ;
     dds:hasComponent <https://example.org/data/component/da-t05-readme/p1>,
         <https://example.org/data/component/da-t05-readme/s2>,
         <https://example.org/data/component/da-t05-readme/s4> ;
@@ -14,25 +14,31 @@ doc:da-t05-readme a dds:Document ;
 
 <https://example.org/data/component/da-t05-readme/l5> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-t05-readme/l5-i1>,
-        <https://example.org/data/component/da-t05-readme/l5-i2> ;
+        <https://example.org/data/component/da-t05-readme/l5-i2>,
+        <https://example.org/data/component/da-t05-readme/l5-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t05-readme/l5-i1> a dds:Component ;
-    dds:hasContent "[사례 01 — 전환율 착시와 A/B 의사결정](../../03-cases/01-ab_decision/README.md)"@ko ;
+    dds:hasContent "[실습 02 — PCA 분산 왜곡과 K-Means 실루엣](../../02-examples/02-pca_clustering/README.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/da-t05-readme/l5-i2> a dds:Component ;
-    dds:hasContent "[특성별 비교표 — 2. 인과 추론 · 실험 설계](../../../docs/03-알고리즘_특성별_비교표.md#2-인과-추론--실험-설계)"@ko ;
+    dds:hasContent "[실습 07 — 파라미터 변화 체감 (Ridge alpha)](../../02-examples/07-parameter_effects/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
+<https://example.org/data/component/da-t05-readme/l5-i3> a dds:Component ;
+    dds:hasContent "[특성별 비교표 — 3. 차원 축소 · 임베딩](../../../docs/03-알고리즘_특성별_비교표.md#3-차원-축소--임베딩-시각화)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
 <https://example.org/data/component/da-t05-readme/p1> a dds:Component ;
-    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 4. 베이즈 통계](../04-bayesian/README.md) · **다음:** [Track 6. 다변량 분석과 차원 축소](../06-multivariate/README.md)
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 5. 실험(A/B 테스트)과 인과 추론](../04-causality/README.md) · **다음:** [Track 7. 머신러닝 핵심](../06-machine_learning/README.md)
 >
-> 상관관계를 인과관계로 착각하지 않도록 DAG·온톨로지 인과 구조, A/B 테스트 설계, 준실험(DID·매칭)을 다루는 트랙입니다."""@ko ;
+> 여러 변수가 동시에 얽힌 데이터를 표준화·PCA·정규화 회귀·군집화·비선형 시각화(t-SNE/UMAP)로 해부하는 트랙입니다."""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -62,7 +68,8 @@ doc:da-t05-readme a dds:Document ;
     dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r1>,
         <https://example.org/data/component/da-t05-readme/t3-r2>,
         <https://example.org/data/component/da-t05-readme/t3-r3>,
-        <https://example.org/data/component/da-t05-readme/t3-r4> ;
+        <https://example.org/data/component/da-t05-readme/t3-r4>,
+        <https://example.org/data/component/da-t05-readme/t3-r5> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -101,12 +108,12 @@ doc:da-t05-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r2-c2> a dds:Component ;
-    dds:hasContent "[01. 상관과 인과 — 교란변수와 DAG](01-상관과_인과_교란변수와_DAG.md)"@ko ;
+    dds:hasContent "[01. 공분산·상관행렬과 표준화](01-공분산_상관행렬과_표준화.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r2-c3> a dds:Component ;
-    dds:hasContent "교란·매개·충돌 변수, 백도어 기준, 온톨로지(OWL/SPARQL) × DAG"@ko ;
+    dds:hasContent "공분산 vs 상관계수, Z-score·Min-Max·Robust 스케일링"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -123,12 +130,12 @@ doc:da-t05-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r3-c2> a dds:Component ;
-    dds:hasContent "[02. A/B 테스트 설계와 실패 패턴](02-AB테스트_설계와_실패_패턴.md)"@ko ;
+    dds:hasContent "[02. 주성분 분석 (PCA)](02-주성분_분석_PCA.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r3-c3> a dds:Component ;
-    dds:hasContent "MDE·표본 수 산정, 피킹(Peeking), SRM, 노벨티/네트워크 간섭"@ko ;
+    dds:hasContent "고유값·설명분산·스크리 플롯, 임베딩 모델별 차원축소 영향(MRL·이방성)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -145,12 +152,34 @@ doc:da-t05-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r4-c2> a dds:Component ;
-    dds:hasContent "[03. 준실험 직관: DID와 매칭](03-준실험_직관_DID와_매칭.md)"@ko ;
+    dds:hasContent "[03. 다중회귀와 다중공선성·정규화](03-다중회귀와_다중공선성_정규화.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t05-readme/t3-r4-c3> a dds:Component ;
-    dds:hasContent "이중차분법(DID)과 평행추세 가정, 성향점수 매칭(PSM)"@ko ;
+    dds:hasContent "편회귀계수, VIF, Ridge(L2)·Lasso(L1)·ElasticNet"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t05-readme/t3-r5-c1>,
+        <https://example.org/data/component/da-t05-readme/t3-r5-c2>,
+        <https://example.org/data/component/da-t05-readme/t3-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t05-readme/t3-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r5-c2> a dds:Component ;
+    dds:hasContent "[04. 군집화와 비선형 시각화: t-SNE·UMAP](04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t05-readme/t3-r5-c3> a dds:Component ;
+    dds:hasContent "K-Means·DBSCAN·HDBSCAN, t-SNE vs UMAP, 텍스트 임베딩 UMAP"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

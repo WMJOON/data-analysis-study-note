@@ -1,0 +1,505 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t01-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t01-03/p1>,
+        <https://example.org/data/component/da-t01-03/s18>,
+        <https://example.org/data/component/da-t01-03/s2>,
+        <https://example.org/data/component/da-t01-03/s26>,
+        <https://example.org/data/component/da-t01-03/s37>,
+        <https://example.org/data/component/da-t01-03/s5>,
+        <https://example.org/data/component/da-t01-03/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t01-03/code14> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "표준정규분포 N(0,1) vs 스튜던트 t-분포(df=2) — 꼬리 두께 비교"
+    x-axis ["-3", "-2.5", "-2", "-1.5", "-1", "-0.5", "0", "+0.5", "+1", "+1.5", "+2", "+2.5", "+3"]
+    y-axis "확률밀도" 0 --> 0.45
+    line [0.004, 0.018, 0.054, 0.130, 0.242, 0.352, 0.399, 0.352, 0.242, 0.130, 0.054, 0.018, 0.004]
+    line [0.027, 0.042, 0.068, 0.114, 0.192, 0.296, 0.354, 0.296, 0.192, 0.114, 0.068, 0.042, 0.027]"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-03/code23> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "자유도(df)에 따른 카이제곱 분포 변화 — df=2 vs df=4 vs df=8"
+    x-axis ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
+    y-axis "확률밀도" 0 --> 0.55
+    line [0.500, 0.303, 0.184, 0.112, 0.068, 0.041, 0.025, 0.015, 0.009, 0.006, 0.003, 0.002, 0.001, 0.001, 0.000]
+    line [0.000, 0.152, 0.184, 0.167, 0.135, 0.103, 0.075, 0.053, 0.037, 0.025, 0.017, 0.011, 0.007, 0.005, 0.003]
+    line [0.000, 0.006, 0.031, 0.063, 0.090, 0.107, 0.112, 0.108, 0.098, 0.084, 0.070, 0.057, 0.045, 0.034, 0.026]"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t01-03/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l11-i1> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-03/l11-i1> a dds:Component ;
+    dds:hasContent "**자유도($df = n - 1$)의 역할:** 표본이 커져 $df \\ge 30$을 넘어가면 $t$-분포는 사실상 표준정규분포($z$)와 거의 겹친다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l22-i1>,
+        <https://example.org/data/component/da-t01-03/l22-i2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-03/l22-i1> a dds:Component ;
+    dds:hasContent "제곱해서 더하므로 **항상 0 이상**이며, **평균** = $k$ (자유도), **분산** = $2k$다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l22-i2> a dds:Component ;
+    dds:hasContent "자유도가 작을 때는 0 쪽에 바짝 붙은 비대칭 모양이지만, 자유도가 커질수록 오른쪽으로 이동하며 정규분포에 가까운 종 모양이 된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l30-i1>,
+        <https://example.org/data/component/da-t01-03/l30-i2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-03/l30-i1> a dds:Component ;
+    dds:hasContent "**직관:** 그룹 간 차이가 전혀 없다면 $F \\approx 1$ 근처에 머물고, 그룹 간 차이가 뚜렷할수록 $F$가 커져 오른쪽 꼬리로 이동한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l30-i2> a dds:Component ;
+    dds:hasContent "**실무 활용:** 3개 이상 그룹 평균을 한 번에 비교하는 **ANOVA**(Track 2-03), 회귀 모형 전체의 유의성 검정."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l38-i1>,
+        <https://example.org/data/component/da-t01-03/l38-i2>,
+        <https://example.org/data/component/da-t01-03/l38-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t01-03/l38-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 가설검정의 $t, \\chi^2, F$ 분포는 모두 표준정규분포에서 파생되며, 각각 불확실한 분산 보정($t$), 제곱합($\\chi^2$), 분산 비율($F$)의 기준 자(Ruler) 역할을 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l38-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 모든 검정 통계량 분포는 **자유도**(df)에 따라 모양이 바뀐다. 자유도가 작으면 보수적(꼬리가 두꺼움), 자유도가 커질수록 정규분포에 가까워진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/l38-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 카이제곱 분포는 각 셀의 기대 빈도가 충분히 클 때(보통 5 이상)의 근사이므로, 소표본 분할표에서는 카이제곱 대신 초기하 분포 기반의 **피셔 정확 검정**(Track 2-04)을 써야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 검정 통계량 분포 — z · t · 카이제곱 · F
+track: Track 1 (확률분포)
+order: 3
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[02-연속 확률분포와 베이즈 켤레쌍](02-연속_분포와_베이즈_켤레쌍.md)"
+next: "[04-생존 · 대기시간 · 롱테일 분포](04-생존_대기시간_롱테일_분포.md)"
+estimated_time: 20분
+status: active
+updated: 2026-12-14
+tags: [학습자료, 데이터분석, 확률분포, t분포, 카이제곱분포, F분포, 자유도, 가설검정]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p10> a dds:Component ;
+    dds:hasContent """현실에서는 모집단의 진짜 표준편차 $\\sigma$를 모르기 때문에 표본에서 추정한 $s$를 대신 쓴다.
+표본 크기 $n$이 작으면 $s$ 자체도 흔들리므로 **극단값이 나올 불확실성이 커진다.** 그래서 $t$-분포는 정규분포보다 **가운데는 낮고 양쪽 꼬리는 두껍다.**"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p12> a dds:Component ;
+    dds:hasContent """$$
+t = \\frac{\\bar{x} - \\mu}{s / \\sqrt{n}}
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p13> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “차이(신호)가 불확실성(노이즈)의 몇 배인가?”**
+> - 분자 $(\\bar{x} - \\mu)$: 내가 관측한 표본 평균이 기준값에서 **얼마나 떨어져 있는가**(신호)
+> - 분모 $s / \\sqrt{n}$: 표본 크기를 감안한 **평균의 흔들림 폭**(표준오차, 노이즈)
+> - 표본이 작으면 분모의 $s$ 자체가 흔들리므로, $t$값이 극단으로 튈 여지가 커져 꼬리가 두꺼워진다."""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p15> a dds:Component ;
+    dds:hasContent "(중앙 `0`에서 더 높은 선 `0.399`: 표준정규 $\\mathcal{N}(0, 1)$ / 중앙은 낮고 양끝 `-3, +3`에서 더 높은 선 `0.027`: $t(df=2)$ — 꼬리가 두꺼워 소표본일수록 95% 신뢰구간이 더 넓어진다.)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p16> a dds:Component ;
+    dds:hasContent """> [!tip] 머신러닝·베이즈에서의 $t$-분포
+> 꼬리가 두껍다는 성질 덕분에, 이상치가 섞인 회귀나 베이즈 모델링에서 정규분포 대신 **$t$-분포를 오차 분포**로 쓰면 극단값 1~2개에 모델이 휘둘리지 않는 **강건(Robust) 추정**이 된다. (자유도 $df=1$인 특수 경우가 바로 [05장](05-다변량_혼합_ML_분포.md)의 코시 분포다.)"""@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p17> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p19> a dds:Component ;
+    dds:hasContent "표준정규변수 $k$개를 제곱해 더하면 자유도 $k$인 카이제곱 분포 $\\chi^2(k)$가 된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p20> a dds:Component ;
+    dds:hasContent """$$
+\\chi^2 = \\sum_{i=1}^{k} Z_i^2 \\quad \\ge 0
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p21> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “기대와 얼마나 어긋났는지 제곱해서 쌓은 점수”**
+> - 오차 $Z_i$를 **제곱**했기 때문에 `+` 어긋남과 `-` 어긋남이 서로 상쇄되지 않고 항상 `0` 이상으로 누적된다.
+> - 제곱항을 $k$개 더할수록 자연스럽게 점수가 커지므로, 자유도 $k$가 클수록 분포 자체가 오른쪽으로 이동한다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p24> a dds:Component ;
+    dds:hasContent "(0에서 0.50으로 내려오는 선: $df=2$ / `x=2` 봉우리: $df=4$ / `x=6` 완만한 봉우리: $df=8$ — 자유도가 커질수록 오른쪽으로 이동한다.)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p27> a dds:Component ;
+    dds:hasContent "두 독립적인 카이제곱 분포를 각각의 자유도로 나눈 **비율**이 $F$ 분포다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p28> a dds:Component ;
+    dds:hasContent """$$
+F = \\frac{\\text{그룹 간 분산 (신호)}}{\\text{그룹 내 분산 (노이즈)}}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p29> a dds:Component ;
+    dds:hasContent """> **수식 뜯어보기 — “그룹끼리 다른 정도 ÷ 그룹 안에서 원래 흔들리는 정도”**
+> - 그룹 간 진짜 차이가 없다면 분자와 분모가 모두 단순 노이즈라서 $F \\approx 1$ 근처에 머문다.
+> - 그룹 간 평균 차이가 뚜렷할수록 분자(신호)가 커져 $F$가 `1`보다 훨씬 큰 오른쪽 꼬리로 밀려난다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 1. 확률분포 · **소요 시간:** 약 20분 · **이전:** [02-연속 확률분포와 베이즈 켤레쌍](02-연속_분포와_베이즈_켤레쌍.md) · **다음:** [04-생존 · 대기시간 · 롱테일 분포](04-생존_대기시간_롱테일_분포.md) · **연결:** [Track 2. 빈도주의 기초통계 검정](../02-statistics/README.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p32> a dds:Component ;
+    dds:hasContent "> A/B 테스트에서 표본이 **각 그룹 5명**뿐인 파일럿 실험의 95% 신뢰구간을 구할 때, 대표본처럼 $\\pm 1.96 \\times SE$를 그대로 곱하면 어떻게 될까?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p33> a dds:Component ;
+    dds:hasContent """<details>
+<summary><b>[확인 & 해설] 펼쳐서 확인하기</b></summary>"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p34> a dds:Component ;
+    dds:hasContent """자유도 $df = 4$인 $t$-분포의 양측 95% 임계값은 `1.96`이 아니라 `2.78`이다.
+소표본에서 `1.96`을 그대로 쓰면 신뢰구간이 실제보다 약 **30%나 좁게** 계산되어, 우연한 차이를 “통계적으로 유의하다”고 오판할 위험이 크게 높아진다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p35> a dds:Component ;
+    dds:hasContent "</details>"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p36> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p6> a dds:Component ;
+    dds:hasContent "Track 2(빈도주의 가설검정)에서 p-value를 계산할 때 등장하는 $z, t, \\chi^2, F$ 분포는 따로 외울 별개 공식이 아니다. 모두 **표준정규분포 $Z \\sim \\mathcal{N}(0, 1)$를 변형·제곱·나눗셈해서 만든 파생 분포**다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t01-03/s18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/code23>,
+        <https://example.org/data/component/da-t01-03/l22>,
+        <https://example.org/data/component/da-t01-03/p19>,
+        <https://example.org/data/component/da-t01-03/p20>,
+        <https://example.org/data/component/da-t01-03/p21>,
+        <https://example.org/data/component/da-t01-03/p24>,
+        <https://example.org/data/component/da-t01-03/p25>,
+        <https://example.org/data/component/da-t01-03/s18-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s18-h> a dds:Component ;
+    dds:hasContent "3.3 카이제곱($\\chi^2$) 분포: 자유도에 따른 모양 변화"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/p3>,
+        <https://example.org/data/component/da-t01-03/p4>,
+        <https://example.org/data/component/da-t01-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s2-h> a dds:Component ;
+    dds:hasContent "03. 검정 통계량 분포 — z · t · 카이제곱 · F"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l30>,
+        <https://example.org/data/component/da-t01-03/p27>,
+        <https://example.org/data/component/da-t01-03/p28>,
+        <https://example.org/data/component/da-t01-03/p29>,
+        <https://example.org/data/component/da-t01-03/s26-h>,
+        <https://example.org/data/component/da-t01-03/s31> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s26-h> a dds:Component ;
+    dds:hasContent "3.4 $F$ 분포: “분산 대 분산의 비율”"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/p32>,
+        <https://example.org/data/component/da-t01-03/p33>,
+        <https://example.org/data/component/da-t01-03/p34>,
+        <https://example.org/data/component/da-t01-03/p35>,
+        <https://example.org/data/component/da-t01-03/p36>,
+        <https://example.org/data/component/da-t01-03/s31-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s31-h> a dds:Component ;
+    dds:hasContent "[먼저 예측해보기]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/l38>,
+        <https://example.org/data/component/da-t01-03/s37-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s37-h> a dds:Component ;
+    dds:hasContent "3.5 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/p6>,
+        <https://example.org/data/component/da-t01-03/p8>,
+        <https://example.org/data/component/da-t01-03/s5-h>,
+        <https://example.org/data/component/da-t01-03/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s5-h> a dds:Component ;
+    dds:hasContent "3.1 가설검정의 4대 분포는 전부 “정규분포에서 파생”된다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/code14>,
+        <https://example.org/data/component/da-t01-03/l11>,
+        <https://example.org/data/component/da-t01-03/p10>,
+        <https://example.org/data/component/da-t01-03/p12>,
+        <https://example.org/data/component/da-t01-03/p13>,
+        <https://example.org/data/component/da-t01-03/p15>,
+        <https://example.org/data/component/da-t01-03/p16>,
+        <https://example.org/data/component/da-t01-03/p17>,
+        <https://example.org/data/component/da-t01-03/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t01-03/s9-h> a dds:Component ;
+    dds:hasContent "3.2 스튜던트 $t$-분포: 표본이 작을수록 꼬리가 두꺼운 이유"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t01-03/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r1>,
+        <https://example.org/data/component/da-t01-03/t7-r2>,
+        <https://example.org/data/component/da-t01-03/t7-r3>,
+        <https://example.org/data/component/da-t01-03/t7-r4>,
+        <https://example.org/data/component/da-t01-03/t7-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t01-03/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r1-c1>,
+        <https://example.org/data/component/da-t01-03/t7-r1-c2>,
+        <https://example.org/data/component/da-t01-03/t7-r1-c3>,
+        <https://example.org/data/component/da-t01-03/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-03/t7-r1-c1> a dds:Component ;
+    dds:hasContent "분포"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r1-c2> a dds:Component ;
+    dds:hasContent "만드는 법 (직관)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r1-c3> a dds:Component ;
+    dds:hasContent "모양"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r1-c4> a dds:Component ;
+    dds:hasContent "어디에 쓰나?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r2-c1>,
+        <https://example.org/data/component/da-t01-03/t7-r2-c2>,
+        <https://example.org/data/component/da-t01-03/t7-r2-c3>,
+        <https://example.org/data/component/da-t01-03/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-03/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**표준정규 ($z$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r2-c2> a dds:Component ;
+    dds:hasContent "모표준편차 $\\sigma$를 알 때의 평균 차이"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r2-c3> a dds:Component ;
+    dds:hasContent "좌우 대칭 종 모양"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r2-c4> a dds:Component ;
+    dds:hasContent "대표본 비율 검정, $z$-검정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r3-c1>,
+        <https://example.org/data/component/da-t01-03/t7-r3-c2>,
+        <https://example.org/data/component/da-t01-03/t7-r3-c3>,
+        <https://example.org/data/component/da-t01-03/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-03/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**스튜던트 $t$**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r3-c2> a dds:Component ;
+    dds:hasContent "$\\sigma$ 대신 **표본표준편차** $s$를 쓸 때"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r3-c3> a dds:Component ;
+    dds:hasContent "정규보다 **양쪽 꼬리가 두꺼움**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r3-c4> a dds:Component ;
+    dds:hasContent "1표본·2표본 평균 비교 ($t$-검정)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r4-c1>,
+        <https://example.org/data/component/da-t01-03/t7-r4-c2>,
+        <https://example.org/data/component/da-t01-03/t7-r4-c3>,
+        <https://example.org/data/component/da-t01-03/t7-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-03/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**카이제곱 ($\\chi^2$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r4-c2> a dds:Component ;
+    dds:hasContent "표준정규 $Z$를 **$k$개 제곱해 더함**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r4-c3> a dds:Component ;
+    dds:hasContent "0 이상, 오른쪽 꼬리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r4-c4> a dds:Component ;
+    dds:hasContent "범주 빈도·독립성 검정 (Track 2-04)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-03/t7-r5-c1>,
+        <https://example.org/data/component/da-t01-03/t7-r5-c2>,
+        <https://example.org/data/component/da-t01-03/t7-r5-c3>,
+        <https://example.org/data/component/da-t01-03/t7-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-03/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**$F$ 분포**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r5-c2> a dds:Component ;
+    dds:hasContent "두 카이제곱(분산)의 **비율**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r5-c3> a dds:Component ;
+    dds:hasContent "0 이상, 오른쪽 꼬리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-03/t7-r5-c4> a dds:Component ;
+    dds:hasContent "3그룹 이상 평균 비교 (ANOVA, Track 2-03)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

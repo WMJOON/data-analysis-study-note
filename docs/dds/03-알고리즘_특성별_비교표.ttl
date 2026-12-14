@@ -573,7 +573,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t10-r2-c6> a dds:Component ;
-    dds:hasContent "[Track 5-02](../notes/01-concepts/05-causality/02-AB테스트_설계와_실패_패턴.md)"@ko ;
+    dds:hasContent "[Track 5-02](../notes/01-concepts/04-causality/02-AB테스트_설계와_실패_패턴.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -613,7 +613,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t10-r3-c6> a dds:Component ;
-    dds:hasContent "[Track 10-03](../notes/01-concepts/10-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
+    dds:hasContent "[Track 10-03](../notes/01-concepts/08-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -653,7 +653,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t10-r4-c6> a dds:Component ;
-    dds:hasContent "[Track 5-03](../notes/01-concepts/05-causality/03-준실험_직관_DID와_매칭.md)"@ko ;
+    dds:hasContent "[Track 5-03](../notes/01-concepts/04-causality/03-준실험_직관_DID와_매칭.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -693,7 +693,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t10-r5-c6> a dds:Component ;
-    dds:hasContent "[Track 5-03](../notes/01-concepts/05-causality/03-준실험_직관_DID와_매칭.md)"@ko ;
+    dds:hasContent "[Track 5-03](../notes/01-concepts/04-causality/03-준실험_직관_DID와_매칭.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -733,7 +733,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t10-r6-c6> a dds:Component ;
-    dds:hasContent "[Track 10-03](../notes/01-concepts/10-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
+    dds:hasContent "[Track 10-03](../notes/01-concepts/08-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -834,7 +834,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t14-r2-c7> a dds:Component ;
-    dds:hasContent "[Track 6-02](../notes/01-concepts/06-multivariate/02-주성분_분석_PCA.md)"@ko ;
+    dds:hasContent "[Track 6-02](../notes/01-concepts/05-multivariate/02-주성분_분석_PCA.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -880,7 +880,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t14-r3-c7> a dds:Component ;
-    dds:hasContent "[Track 6-02](../notes/01-concepts/06-multivariate/02-주성분_분석_PCA.md)"@ko ;
+    dds:hasContent "[Track 6-02](../notes/01-concepts/05-multivariate/02-주성분_분석_PCA.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -926,7 +926,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t14-r4-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -972,7 +972,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t14-r5-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -1073,7 +1073,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t18-r2-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -1119,7 +1119,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t18-r3-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -1165,7 +1165,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t18-r4-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -1211,7 +1211,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t18-r5-c7> a dds:Component ;
-    dds:hasContent "[Track 6-04](../notes/01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
+    dds:hasContent "[Track 6-04](../notes/01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
@@ -1326,7 +1326,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r2-c8> a dds:Component ;
-    dds:hasContent "[Track 7-02](../notes/01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
+    dds:hasContent "[Track 7-02](../notes/01-concepts/06-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1378,7 +1378,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r3-c8> a dds:Component ;
-    dds:hasContent "[Track 6-03](../notes/01-concepts/06-multivariate/03-다중회귀와_다중공선성_정규화.md)"@ko ;
+    dds:hasContent "[Track 6-03](../notes/01-concepts/05-multivariate/03-다중회귀와_다중공선성_정규화.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1430,7 +1430,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r4-c8> a dds:Component ;
-    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
+    dds:hasContent "[Track 7-03](../notes/01-concepts/06-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1482,7 +1482,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r5-c8> a dds:Component ;
-    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
+    dds:hasContent "[Track 7-03](../notes/01-concepts/06-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1534,7 +1534,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r6-c8> a dds:Component ;
-    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
+    dds:hasContent "[Track 7-03](../notes/01-concepts/06-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1586,7 +1586,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t22-r7-c8> a dds:Component ;
-    dds:hasContent "[Track 7-03](../notes/01-concepts/07-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
+    dds:hasContent "[Track 7-03](../notes/01-concepts/06-machine_learning/03-트리_모델과_앙상블_랜덤포레스트_부스팅.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -1677,7 +1677,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r2-c6> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1717,7 +1717,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r3-c6> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1757,7 +1757,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r4-c6> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1797,7 +1797,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r5-c6> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1837,7 +1837,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r6-c6> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1877,7 +1877,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t26-r7-c6> a dds:Component ;
-    dds:hasContent "[Track 10-04](../notes/01-concepts/10-advanced/04-생존_분석_카플란마이어_콕스회귀.md)"@ko ;
+    dds:hasContent "[Track 10-04](../notes/01-concepts/08-advanced/04-생존_분석_카플란마이어_콕스회귀.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -1968,7 +1968,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r2-c6> a dds:Component ;
-    dds:hasContent "[Track 8-01](../notes/01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
+    dds:hasContent "[Track 8-01](../notes/01-concepts/07-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2008,7 +2008,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r3-c6> a dds:Component ;
-    dds:hasContent "[Track 8-01](../notes/01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
+    dds:hasContent "[Track 8-01](../notes/01-concepts/07-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2048,7 +2048,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r4-c6> a dds:Component ;
-    dds:hasContent "[Track 8-01](../notes/01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
+    dds:hasContent "[Track 8-01](../notes/01-concepts/07-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2088,7 +2088,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r5-c6> a dds:Component ;
-    dds:hasContent "[Track 8-01](../notes/01-concepts/08-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
+    dds:hasContent "[Track 8-01](../notes/01-concepts/07-graph_analysis/01-그래프_기초와_중심성_지표.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2128,7 +2128,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r6-c6> a dds:Component ;
-    dds:hasContent "[Track 8-02](../notes/01-concepts/08-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"@ko ;
+    dds:hasContent "[Track 8-02](../notes/01-concepts/07-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2168,7 +2168,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t30-r7-c6> a dds:Component ;
-    dds:hasContent "[Track 8-02](../notes/01-concepts/08-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"@ko ;
+    dds:hasContent "[Track 8-02](../notes/01-concepts/07-graph_analysis/02-커뮤니티_탐지와_경로_분석.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -2285,7 +2285,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r2-c8> a dds:Component ;
-    dds:hasContent "[Track 11-01](../notes/01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasContent "[Track 11-01](../notes/01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2337,7 +2337,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r3-c8> a dds:Component ;
-    dds:hasContent "[Track 11-01](../notes/01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasContent "[Track 11-01](../notes/01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2389,7 +2389,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r4-c8> a dds:Component ;
-    dds:hasContent "[Track 11-01](../notes/01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasContent "[Track 11-01](../notes/01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2441,7 +2441,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r5-c8> a dds:Component ;
-    dds:hasContent "[Track 11-01](../notes/01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasContent "[Track 11-01](../notes/01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2493,7 +2493,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r6-c8> a dds:Component ;
-    dds:hasContent "[Track 11-02](../notes/01-concepts/11-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
+    dds:hasContent "[Track 11-02](../notes/01-concepts/09-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2545,7 +2545,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r7-c8> a dds:Component ;
-    dds:hasContent "[Track 11-02](../notes/01-concepts/11-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
+    dds:hasContent "[Track 11-02](../notes/01-concepts/09-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2597,7 +2597,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r8-c8> a dds:Component ;
-    dds:hasContent "[Track 11-02](../notes/01-concepts/11-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
+    dds:hasContent "[Track 11-02](../notes/01-concepts/09-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2649,7 +2649,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t34-r9-c8> a dds:Component ;
-    dds:hasContent "[Track 11-02](../notes/01-concepts/11-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
+    dds:hasContent "[Track 11-02](../notes/01-concepts/09-kg_ml/02-그래프_신경망_GNN_직관.md)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
@@ -2726,7 +2726,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t39-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-03](../notes/02-examples/12-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2760,7 +2760,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t39-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-03](../notes/02-examples/12-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2794,7 +2794,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t39-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-03](../notes/02-examples/12-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2828,7 +2828,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t39-r5-c5> a dds:Component ;
-    dds:hasContent "[Track 1-03](../notes/01-concepts/01-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-03](../notes/02-examples/12-metrics/03-평균의_함정과_분포_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2904,7 +2904,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t41-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 2-02](../notes/01-concepts/02-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
+    dds:hasContent "[Track 2-02](../notes/02-examples/13-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2938,7 +2938,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t41-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 2-02](../notes/01-concepts/02-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
+    dds:hasContent "[Track 2-02](../notes/02-examples/13-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -2972,7 +2972,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t41-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 2-02](../notes/01-concepts/02-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
+    dds:hasContent "[Track 2-02](../notes/02-examples/13-metric_design/02-퍼널과_리텐션_구조.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3052,7 +3052,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3086,7 +3086,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3120,7 +3120,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3154,7 +3154,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r5-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3188,7 +3188,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r6-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3222,7 +3222,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r7-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3256,7 +3256,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t46-r8-c5> a dds:Component ;
-    dds:hasContent "[Track 1-04](../notes/01-concepts/01-metrics/04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[Track 1-04](../notes/02-examples/12-metrics/04-시계열과_추세_읽기.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3335,7 +3335,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 6-01](../notes/01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
+    dds:hasContent "[Track 6-01](../notes/01-concepts/05-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3369,7 +3369,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 6-01](../notes/01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
+    dds:hasContent "[Track 6-01](../notes/01-concepts/05-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3403,7 +3403,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 6-01](../notes/01-concepts/06-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
+    dds:hasContent "[Track 6-01](../notes/01-concepts/05-multivariate/01-공분산_상관행렬과_표준화.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3437,7 +3437,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r5-c5> a dds:Component ;
-    dds:hasContent "[Track 7-05](../notes/01-concepts/07-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
+    dds:hasContent "[Track 7-05](../notes/01-concepts/06-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3471,7 +3471,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r6-c5> a dds:Component ;
-    dds:hasContent "[Track 7-05](../notes/01-concepts/07-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
+    dds:hasContent "[Track 7-05](../notes/01-concepts/06-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3505,7 +3505,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t48-r7-c5> a dds:Component ;
-    dds:hasContent "[Track 7-05](../notes/01-concepts/07-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
+    dds:hasContent "[Track 7-05](../notes/01-concepts/06-machine_learning/05-피처_엔지니어링과_전처리.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3585,7 +3585,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 7-01](../notes/01-concepts/07-machine_learning/01-지도학습_뼈대와_손실함수_경사하강법.md)"@ko ;
+    dds:hasContent "[Track 7-01](../notes/01-concepts/06-machine_learning/01-지도학습_뼈대와_손실함수_경사하강법.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3619,7 +3619,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 10-02](../notes/01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
+    dds:hasContent "[Track 10-02](../notes/01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3653,7 +3653,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r4-c5> a dds:Component ;
-    dds:hasContent "[Track 7-02](../notes/01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
+    dds:hasContent "[Track 7-02](../notes/01-concepts/06-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3687,7 +3687,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r5-c5> a dds:Component ;
-    dds:hasContent "[Track 7-02](../notes/01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
+    dds:hasContent "[Track 7-02](../notes/01-concepts/06-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3721,7 +3721,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r6-c5> a dds:Component ;
-    dds:hasContent "[Track 10-01](../notes/01-concepts/10-advanced/01-검색_추천_랭킹_평가지표.md)"@ko ;
+    dds:hasContent "[Track 10-01](../notes/01-concepts/08-advanced/01-검색_추천_랭킹_평가지표.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3755,7 +3755,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r7-c5> a dds:Component ;
-    dds:hasContent "[Track 10-03](../notes/01-concepts/10-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
+    dds:hasContent "[Track 10-03](../notes/01-concepts/08-advanced/03-확률보정_업리프트_밴딧.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3789,7 +3789,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t52-r8-c5> a dds:Component ;
-    dds:hasContent "[Track 12-02](../notes/01-concepts/12-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md)"@ko ;
+    dds:hasContent "[Track 12-02](../notes/01-concepts/10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -3877,7 +3877,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t57-r2-c6> a dds:Component ;
-    dds:hasContent "[Track 7-06](../notes/01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
+    dds:hasContent "[Track 7-06](../notes/01-concepts/06-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -3917,7 +3917,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t57-r3-c6> a dds:Component ;
-    dds:hasContent "[Track 7-06](../notes/01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
+    dds:hasContent "[Track 7-06](../notes/01-concepts/06-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -3957,7 +3957,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t57-r4-c6> a dds:Component ;
-    dds:hasContent "[Track 7-06](../notes/01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
+    dds:hasContent "[Track 7-06](../notes/01-concepts/06-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4032,7 +4032,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t59-r2-c5> a dds:Component ;
-    dds:hasContent "[Track 4-01](../notes/01-concepts/04-bayesian/01-빈도주의_vs_베이즈와_베이즈_정리.md)"@ko ;
+    dds:hasContent "[Track 4-01](../notes/01-concepts/03-bayesian/01-빈도주의_vs_베이즈와_베이즈_정리.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -4066,7 +4066,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t59-r3-c5> a dds:Component ;
-    dds:hasContent "[Track 11-01](../notes/01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
+    dds:hasContent "[Track 11-01](../notes/01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -4160,7 +4160,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r10-c6> a dds:Component ;
-    dds:hasContent "[Track 4-03](../notes/01-concepts/04-bayesian/03-신용구간과_베이즈_AB테스트.md)"@ko ;
+    dds:hasContent "[Track 4-03](../notes/01-concepts/03-bayesian/03-신용구간과_베이즈_AB테스트.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4200,7 +4200,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r2-c6> a dds:Component ;
-    dds:hasContent "[Track 3-03](../notes/01-concepts/03-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
+    dds:hasContent "[Track 3-03](../notes/01-concepts/02-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4240,7 +4240,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r3-c6> a dds:Component ;
-    dds:hasContent "[Track 3-03](../notes/01-concepts/03-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
+    dds:hasContent "[Track 3-03](../notes/01-concepts/02-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4280,7 +4280,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r4-c6> a dds:Component ;
-    dds:hasContent "[Track 3-03](../notes/01-concepts/03-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
+    dds:hasContent "[Track 3-03](../notes/01-concepts/02-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4320,7 +4320,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r5-c6> a dds:Component ;
-    dds:hasContent "[Track 3-03](../notes/01-concepts/03-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
+    dds:hasContent "[Track 3-03](../notes/01-concepts/02-statistics/03-평균_비교_t검정과_ANOVA.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4360,7 +4360,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r6-c6> a dds:Component ;
-    dds:hasContent "[Track 3-04](../notes/01-concepts/03-statistics/04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
+    dds:hasContent "[Track 3-04](../notes/01-concepts/02-statistics/04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4400,7 +4400,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r7-c6> a dds:Component ;
-    dds:hasContent "[Track 3-04](../notes/01-concepts/03-statistics/04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
+    dds:hasContent "[Track 3-04](../notes/01-concepts/02-statistics/04-범주와_비율_비교_카이제곱_검정.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4440,7 +4440,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r8-c6> a dds:Component ;
-    dds:hasContent "[Track 12-01](../notes/01-concepts/12-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)"@ko ;
+    dds:hasContent "[Track 12-01](../notes/01-concepts/10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4480,7 +4480,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t6-r9-c6> a dds:Component ;
-    dds:hasContent "[Track 12-01](../notes/01-concepts/12-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)"@ko ;
+    dds:hasContent "[Track 12-01](../notes/01-concepts/10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -4660,7 +4660,7 @@ tags: [학습자료, 데이터분석, 머신러닝, 그래프분석, 알고리�
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-03/t64-r5-c5> a dds:Component ;
-    dds:hasContent "[Track 10-01](../notes/01-concepts/10-advanced/01-검색_추천_랭킹_평가지표.md)"@ko ;
+    dds:hasContent "[Track 10-01](../notes/01-concepts/08-advanced/01-검색_추천_랭킹_평가지표.md)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 

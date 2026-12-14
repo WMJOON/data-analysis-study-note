@@ -6,27 +6,51 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:da-t01-readme a dds:Document ;
-    skos:prefLabel "Track 1. 지표를 보는 법 (`01-metrics/`)"@ko ;
+    skos:prefLabel "Track 1. 확률분포 (`01-distributions/`)"@ko ;
     dds:hasComponent <https://example.org/data/component/da-t01-readme/p1>,
         <https://example.org/data/component/da-t01-readme/s2>,
         <https://example.org/data/component/da-t01-readme/s4> ;
     dds:usesDesignSystem design:PlanningSystem .
 
 <https://example.org/data/component/da-t01-readme/l5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t01-readme/l5-i1> ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/l5-i1>,
+        <https://example.org/data/component/da-t01-readme/l5-i2>,
+        <https://example.org/data/component/da-t01-readme/l5-i3>,
+        <https://example.org/data/component/da-t01-readme/l5-i4>,
+        <https://example.org/data/component/da-t01-readme/l5-i5> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
 <https://example.org/data/component/da-t01-readme/l5-i1> a dds:Component ;
-    dds:hasContent "[특성별 비교표 — 9. 지표·리텐션·수익화](../../../docs/03-알고리즘_특성별_비교표.md#9-지표--리텐션--수익화-비교)"@ko ;
+    dds:hasContent "[Track 2 — 빈도주의 기초통계 검정](../02-statistics/README.md) *(z · t · χ² · F · 초기하 활용)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
+<https://example.org/data/component/da-t01-readme/l5-i2> a dds:Component ;
+    dds:hasContent "[Track 3 — 베이즈 통계](../03-bayesian/README.md) *(베타 · 디리클레 · 감마 · 역감마 · Half-Cauchy 활용)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-readme/l5-i3> a dds:Component ;
+    dds:hasContent "[Track 5 — 다변량 분석과 차원 축소](../05-multivariate/README.md) *(MVN · GMM · 라플라스 L1 vs 정규 L2)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-readme/l5-i4> a dds:Component ;
+    dds:hasContent "[Track 8-04 — 생존 분석 (Kaplan-Meier · Cox 회귀)](../08-advanced/04-생존_분석_카플란마이어_콕스회귀.md) *(지수 · 와이블 · 로그-로지스틱 위험률 직결)*"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t01-readme/l5-i5> a dds:Component ;
+    dds:hasContent "[실습 11 — 시계열 · 생존 분석](../../02-examples/11-time_series_and_survival/README.md)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
 <https://example.org/data/component/da-t01-readme/p1> a dds:Component ;
-    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **다음:** [Track 2. 지표 체계 설계](../02-metric_design/README.md)
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **다음:** [Track 2. 빈도주의 기초통계 검정](../02-statistics/README.md)
 >
-> 숫자 하나를 곧이곧대로 믿지 않고, 분자·분모·분포·시계열·코호트 관점에서 지표의 착시를 걸러내는 기초 트랙입니다."""@ko ;
+> 통계 검정(Track 2), 베이즈 추론(Track 3), 다변량·ML(Track 5~6), 생존 분석(Track 8)의 바닥을 이루는 핵심 확률분포 25종을 이산·연속/켤레·검정통계량·생존/극단값·다변량/ML 5갈래와 선택 지도로 정리합니다."""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -48,7 +72,7 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-t01-readme/s4-h> a dds:Component ;
-    dds:hasContent "연결 실습 · 사례 · 비교표"@ko ;
+    dds:hasContent "연결 트랙 · 실습"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -58,7 +82,8 @@ doc:da-t01-readme a dds:Document ;
         <https://example.org/data/component/da-t01-readme/t3-r3>,
         <https://example.org/data/component/da-t01-readme/t3-r4>,
         <https://example.org/data/component/da-t01-readme/t3-r5>,
-        <https://example.org/data/component/da-t01-readme/t3-r6> ;
+        <https://example.org/data/component/da-t01-readme/t3-r6>,
+        <https://example.org/data/component/da-t01-readme/t3-r7> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -97,12 +122,12 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r2-c2> a dds:Component ;
-    dds:hasContent "[01. 지표란 무엇인가](01-지표란_무엇인가.md)"@ko ;
+    dds:hasContent "[01. 이산 확률분포 — 성공 · 범주 · 빈도 · 순위](01-이산_분포_성공_범주_빈도.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r2-c3> a dds:Component ;
-    dds:hasContent "허영 지표 vs 실행 가능 지표, 분자·분모 정의, 집계 단위"@ko ;
+    dds:hasContent "베르누이 · 이항 · 기하 · 초기하(피셔 검정) · 범주형 · 다항 · 포아송 · 음이항 · 지프(Zipf)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -119,12 +144,12 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r3-c2> a dds:Component ;
-    dds:hasContent "[02. 비율과 변화율의 함정](02-비율과_변화율의_함정.md)"@ko ;
+    dds:hasContent "[02. 연속 확률분포와 베이즈 켤레쌍](02-연속_분포와_베이즈_켤레쌍.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r3-c3> a dds:Component ;
-    dds:hasContent "`%` vs `%p`, 기저효과, 심슨의 역설, 가중평균 vs 단순평균"@ko ;
+    dds:hasContent "균등 · 정규 · 베타 · 디리클레 · 감마 · 역감마와 5대 베이즈 켤레 짝꿍"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -141,12 +166,12 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r4-c2> a dds:Component ;
-    dds:hasContent "[03. 평균의 함정과 분포 읽기](03-평균의_함정과_분포_읽기.md)"@ko ;
+    dds:hasContent "[03. 검정 통계량 분포 — z · t · 카이제곱 · F](03-검정_통계량_분포.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r4-c3> a dds:Component ;
-    dds:hasContent "평균·중앙값·백분위수(P50/P90/P99), 왜도·이상치·롱테일"@ko ;
+    dds:hasContent "표준정규($z$), 스튜던트 $t$, 카이제곱($\\chi^2$), $F$ 분포와 자유도(df)별 모양 변화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -163,12 +188,12 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r5-c2> a dds:Component ;
-    dds:hasContent "[04. 시계열과 추세 읽기](04-시계열과_추세_읽기.md)"@ko ;
+    dds:hasContent "[04. 생존 · 대기시간 · 롱테일 · 극단값 분포](04-생존_대기시간_롱테일_분포.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r5-c3> a dds:Component ;
-    dds:hasContent "추세·계절성·노이즈, 이동평균, YoY/MoM/WoW/QoQ/TTM/YTD"@ko ;
+    dds:hasContent "지수 · 와이블 · 로그-로지스틱(비단조 위험률) · 로그정규 · 파레토 · 검벨(Gumbel)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -185,12 +210,34 @@ doc:da-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r6-c2> a dds:Component ;
-    dds:hasContent "[05. 지표 분해와 코호트](05-지표_분해와_코호트.md)"@ko ;
+    dds:hasContent "[05. 다변량 · 혼합 · ML 정규화 분포](05-다변량_혼합_ML_분포.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-t01-readme/t3-r6-c3> a dds:Component ;
-    dds:hasContent "KPI 트리(곱셈·덧셈 분해), 세그먼트 드릴다운, 코호트 분석"@ko ;
+    dds:hasContent "다변량 정규(MVN) · 가우시안 혼합(GMM) · 라플라스(Lasso L1) · 코시(Half-Cauchy)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t01-readme/t3-r7-c1>,
+        <https://example.org/data/component/da-t01-readme/t3-r7-c2>,
+        <https://example.org/data/component/da-t01-readme/t3-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t01-readme/t3-r7-c1> a dds:Component ;
+    dds:hasContent "6"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r7-c2> a dds:Component ;
+    dds:hasContent "[06. 분포 관계도와 실무 선택 가이드](06-분포_관계도와_선택_가이드.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t01-readme/t3-r7-c3> a dds:Component ;
+    dds:hasContent "데이터 형태별 분포 선택 결정 트리, 5대 가족 계보도, 트랙별 연결 지도"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

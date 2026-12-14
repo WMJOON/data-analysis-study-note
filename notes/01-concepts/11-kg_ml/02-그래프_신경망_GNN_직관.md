@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|---|
 | **GCN** *(Kipf & Welling, 2017)* | 이웃 차수(Degree)로 대칭 정규화한 **고정 가중 평균** | 구조가 간결하고 이론의 기준점 | 전체 인접행렬 필요 → 신규 노드 실시간 추론(Inductive) 약함 |
 | **GraphSAGE** *(Hamilton et al., 2017)* | 이웃을 **고정 개수만 샘플링** 후 자기 벡터와 이어붙임(`CONCAT`) | **초대규모 그래프 + 신규 노드 추론(Inductive)** 실무 최강 | 이웃 샘플링 분산 존재 |
-| **GAT** *(Veličković et al., 2018)* | 이웃마다 **어텐션 가중치 $\alpha_{vu}$**를 동적으로 학습해 가중합 | 중요한 이웃(예: 사기 의심 이웃)을 자동 선별 | GCN·GraphSAGE보다 연산량 큼 |
+| **GAT** *(Veličković et al., 2018)* | 이웃마다 **어텐션 가중치** $\alpha_{vu}$를 동적으로 학습해 가중합 | 중요한 이웃(예: 사기 의심 이웃)을 자동 선별 | GCN·GraphSAGE보다 연산량 큼 |
 | **R-GCN** *(Schlichtkrull et al., 2018)* | **관계 유형 $r$마다 별도 가중치 행렬 $W_r$** 적용 | **온톨로지·지식그래프**(다중 관계 RDF)에 직접 적용 가능 | 관계 수가 수백 개면 파라미터 급증 → 기저 분해(Basis) 필요 |
 
 ### ① GCN (Graph Convolutional Network) — [arXiv:1609.02907](https://arxiv.org/abs/1609.02907)

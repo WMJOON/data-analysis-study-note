@@ -29,7 +29,7 @@ tags: [학습자료, 데이터분석, 베이즈통계, 켤레사전분포, 베�
 
 ## 2.2 베타 분포 $\text{Beta}(\alpha, \beta)$와 켤레 사전분포의 마법
 
-전환율·클릭률처럼 `0 ~ 1` 사이의 확률 $\theta$를 표현하는 가장 대표적인 분포가 **$\text{Beta}(\alpha, \beta)$**다.
+전환율·클릭률처럼 `0 ~ 1` 사이의 확률 $\theta$를 표현하는 가장 대표적인 분포가 $\text{Beta}(\alpha, \beta)$다.
 
 - **직관적 해석:**
   - $\alpha$: 미리 관찰해 둔 **가상의 성공(클릭) 횟수**
@@ -44,7 +44,7 @@ $$
 \mathbb{E}[\theta] = \frac{\alpha}{\alpha + \beta}, \qquad \text{Var}(\theta) = \frac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)}
 $$
 
-*(분모에 $(\alpha + \beta)^2$가 있으므로, 데이터가 쌓여 $\alpha + \beta$가 커질수록 분산이 빠르게 줄어들며 분포가 뾰족해진다.)*
+(분모에 $(\alpha + \beta)^2$가 있으므로, 데이터가 쌓여 $\alpha + \beta$가 커질수록 분산이 빠르게 줄어들며 분포가 뾰족해진다.)
 
 ### 켤레(Conjugate) 업데이트 공식 — 덧셈 한 줄!
 사전분포가 $\text{Beta}(\alpha, \beta)$일 때, 실제 데이터에서 **$s$번 성공, $f$번 실패**를 관측하면 사후분포는 **그대로 베타 분포**가 된다:

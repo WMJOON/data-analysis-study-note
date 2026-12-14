@@ -63,7 +63,7 @@ KG ML 비용은 “**메모리(VRAM)는 엔티티 수($N$) × 차원($d$), 학�
 
 - **KGE 학습 VRAM 공식 (`float32` + Adam 상태 ≈ 파라미터당 16 byte):**
   - 실수 모델(`TransE`/`DistMult`): $16 \times (N + R) \times d$ 바이트
-  - 복소수 모델(`ComplEx`/`RotatE`): 실수부+허수부 2배 → $32 \times (N + R) \times d$ 바이트 *(예: $N=100$만, $d=256$이면 임베딩+Adam만 약 8.2 GB; $N=1,000$만이면 약 82 GB로 단일 GPU 불가)*
+  - 복소수 모델(`ComplEx`/`RotatE`): 실수부+허수부 2배 → $32 \times (N + R) \times d$ 바이트 (예: $N=100$만, $d=256$이면 임베딩+Adam만 약 8.2 GB; $N=1,000$만이면 약 82 GB로 단일 GPU 불가)
 - **KGE 학습 시간 공식:** 정답 트리플 1개당 가짜 음성 샘플 $k = 64 \sim 256$개를 함께 채점하므로 1에폭 연산량은 $O(T \times k \times d)$에 비례한다.
 
 | 트리플 규모 ($T$) | 대략 엔티티 ($N$) | KGE (ComplEx / RotatE) | GNN (R-GCN / GraphSAGE) | 온톨로지(Oxigraph) + LightGBM |

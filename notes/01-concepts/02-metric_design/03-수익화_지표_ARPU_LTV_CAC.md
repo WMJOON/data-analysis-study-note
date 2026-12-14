@@ -36,7 +36,7 @@ $$
 \text{LTV} = \frac{\text{월 ARPU} \times \text{매출총이익률(GM)}}{\text{월 이탈률(Churn)}}, \qquad \text{Payback Period} = \frac{\text{CAC}}{\text{월 ARPU} \times \text{매출총이익률(GM)}}
 $$
 
-*(왜 이탈률 $c$로 나누는가? 매달 $1-c$ 비율만 살아남으면 기대 수명은 무한 등비급수 $\sum_{t=0}^{\infty}(1-c)^t = \frac{1}{c}$개월이 되기 때문이다.)*
+(왜 이탈률 $c$로 나누는가? 매달 $1-c$ 비율만 살아남으면 기대 수명은 무한 등비급수 $\sum_{t=0}^{\infty}(1-c)^t = \frac{1}{c}$개월이 되기 때문이다.)
 
 ---
 

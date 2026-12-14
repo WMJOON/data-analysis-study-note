@@ -12,20 +12,6 @@
 
 이 노트는 “**원리**(수학·통계·모델)”와 “**현장 적용**(비즈니스 지표·코드 실습·통합 사례)”이 섞이지 않도록 3단 계층으로 구성했습니다.
 
-```mermaid
-flowchart LR
-    classDef theory fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    classDef ex fill:#ecfdf5,stroke:#059669,color:#065f46
-    classDef cs fill:#fef3c7,stroke:#d97706,color:#92400e
-
-    C["01-concepts/<br>순수 이론 · 원리 (10트랙 38편)<br>Track 1 확률분포 → 통계 · 베이즈 · 인과<br>→ 다변량 · ML · 그래프 · 생존/심화 · KG · Eval"]:::theory
-    E["02-examples/<br>적용 예제 · 실습 (14개 폴더)<br>01~11 Python 코드 실습 15종<br>12~14 비즈니스 지표 · 설계 · 리뷰 9편"]:::ex
-    S["03-cases/<br>실무 통합 사례집 (4종)<br>A/B 의사결정 · 온톨로지 리스크 ML<br>RAG Eval · KGE/GNN 벤치마크"]:::cs
-
-    C -- "원리를 코드·지표에 적용" --> E
-    E -- "단위 기법을 실무 문제로 통합" --> S
-```
-
 | 계층 | 역할 | 무엇이 들어 있나? |
 |---|---|---|
 | **`notes/01-concepts/`** | **순수 이론 · 원리 축** | **Track 1 확률분포**를 바닥에 두고, 빈도주의 검정 → 베이즈 → 인과추론 → 다변량 → 머신러닝 → 그래프 → 심화(생존분석·시계열·밴딧) → KG ML → LLM Eval까지 **수학·통계·알고리즘 원리만** 순서대로 쌓습니다. |

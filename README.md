@@ -8,7 +8,47 @@
 
 ---
 
-## 폴더 구조
+## 1. 저장소 설계 원칙: 이론(`01-concepts`)과 예제·실무(`02-examples`)의 분리
+
+이 노트는 “**원리**(수학·통계·모델)”와 “**현장 적용**(비즈니스 지표·코드 실습·통합 사례)”이 섞이지 않도록 3단 계층으로 구성했습니다.
+
+```mermaid
+flowchart LR
+    classDef theory fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef ex fill:#ecfdf5,stroke:#059669,color:#065f46
+    classDef cs fill:#fef3c7,stroke:#d97706,color:#92400e
+
+    C["01-concepts/<br>순수 이론 · 원리 (10트랙 38편)<br>Track 1 확률분포 → 통계 · 베이즈 · 인과<br>→ 다변량 · ML · 그래프 · 생존/심화 · KG · Eval"]:::theory
+    E["02-examples/<br>적용 예제 · 실습 (14개 폴더)<br>01~11 Python 코드 실습 15종<br>12~14 비즈니스 지표 · 설계 · 리뷰 9편"]:::ex
+    S["03-cases/<br>실무 통합 사례집 (4종)<br>A/B 의사결정 · 온톨로지 리스크 ML<br>RAG Eval · KGE/GNN 벤치마크"]:::cs
+
+    C -- "원리를 코드·지표에 적용" --> E
+    E -- "단위 기법을 실무 문제로 통합" --> S
+```
+
+| 계층 | 역할 | 무엇이 들어 있나? |
+|---|---|---|
+| **`notes/01-concepts/`** | **순수 이론 · 원리 축** | **Track 1 확률분포**를 바닥에 두고, 빈도주의 검정 → 베이즈 → 인과추론 → 다변량 → 머신러닝 → 그래프 → 심화(생존분석·시계열·밴딧) → KG ML → LLM Eval까지 **수학·통계·알고리즘 원리만** 순서대로 쌓습니다. |
+| **`notes/02-examples/`** | **적용 예제 · 실습 축** | 원리를 실제로 써보는 두 갈래를 묶습니다: **(1) `01~11` Python 실행 코드 + 결과 해설(15종)**, **(2) `12~14` 비즈니스 지표 읽기·지표 체계 설계·SQL/파이썬 리뷰 체크리스트(9편)**. |
+| **`notes/03-cases/`** | **실무 통합 사례 축** | 여러 기법을 한 문제에 결합해 의사결정까지 끝내는 4개 통합 케이스(글 + 원문 링크 + 실행 스크립트). |
+
+---
+
+## 2. `v0.5` 구조 개편 안내 (이론·예제 재배치 지도)
+
+기존 `v0.4`까지는 비즈니스 지표(`metrics`, `metric_design`)와 분석 리뷰(`review`)가 이론 트랙(`01-concepts/`)에 함께 섞여 있었고, 모든 통계·베이즈·생존분석의 토대인 **확률분포**가 독립 트랙으로 서 있지 못했습니다. `v0.5`에서 이를 전면 재배치했습니다.
+
+| 구분 | 개편 전 (`v0.4`) | 개편 후 (`v0.5`) | 재배치 이유 |
+|---|---|---|---|
+| **확률분포** | `03-statistics/00-핵심_확률분포_가이드.md` *(1편)* | **`01-concepts/01-distributions/`** *(Track 1, 5편 신설)* | 이산·연속/켤레·검정통계량($t,\chi^2,F$)·생존/롱테일(지수·와이블·로그정규·파레토)을 모든 트랙의 출발점으로 격상 |
+| **이론 트랙** | `03-statistics` ~ `12-eval_statistics` | **`01-concepts/02-statistics` ~ `10-eval_statistics`** | 순수 이론·알고리즘 10트랙(38편)으로 번호 재정렬 |
+| **지표 읽기** | `01-concepts/01-metrics/` | **`02-examples/12-metrics/`** *(5편)* | 지표 정의·심슨의 역설·평균의 함정 등 비즈니스 실무 예제로 분리 |
+| **지표 설계** | `01-concepts/02-metric_design/` | **`02-examples/13-metric_design/`** *(3편)* | NSM·퍼널·리텐션·LTV/CAC 등 프로덕트 설계 실무로 분리 |
+| **분석 리뷰** | `01-concepts/09-review/` | **`02-examples/14-review/`** *(1편)* | SQL·파이썬 쿼리 리뷰 체크리스트를 실무 예제 축으로 통합 |
+
+---
+
+## 3. 폴더 구조
 
 ```text
 data-analysis-study-note/
@@ -20,13 +60,27 @@ data-analysis-study-note/
 │   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과
 └── notes/
     ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 10 평가통계 · 38편)
-    ├── 02-examples/          # 실습·실무 예제 (Python 코드 실습 01~11 · 지표/설계/리뷰 12~14)
+    │   ├── 01-distributions/ #   Track 1. 확률분포 (이산 · 연속/켤레 · 검정 · 생존/롱테일 · 선택 지도)
+    │   ├── 02-statistics/    #   Track 2. 빈도주의 기초통계 검정
+    │   ├── 03-bayesian/      #   Track 3. 베이즈 통계
+    │   ├── 04-causality/     #   Track 4. 실험(A/B)과 인과 추론
+    │   ├── 05-multivariate/  #   Track 5. 다변량 분석과 차원 축소
+    │   ├── 06-machine_learning/ # Track 6. 머신러닝 핵심
+    │   ├── 07-graph_analysis/   # Track 7. 그래프(네트워크) 분석
+    │   ├── 08-advanced/      #   Track 8. 실전 심화 (랭킹 · 시계열 · 밴딧 · 생존분석)
+    │   ├── 09-kg_ml/         #   Track 9. 지식그래프 ML (KGE · GNN · TTL→ML)
+    │   └── 10-eval_statistics/  # Track 10. LLM · 에이전트 평가 통계
+    ├── 02-examples/          # 적용 예제 · 실습 (14개 폴더)
+    │   ├── 01 ~ 11           #   Python 코드 실습 번들 (15종 해설 MD + 실행 스크립트)
+    │   ├── 12-metrics/       #   비즈니스 지표 읽기 예제 (5편)
+    │   ├── 13-metric_design/ #   프로덕트 지표 체계 설계 (3편)
+    │   └── 14-review/        #   SQL · 파이썬 분석 결과 리뷰 체크리스트 (1편)
     └── 03-cases/             # 실무 통합 사례집 (4종 · 글 + 원문 링크 + 실행 스크립트)
 ```
 
 ---
 
-## 빠른 바로가기
+## 4. 빠른 바로가기
 
 | 영역 | 바로가기 | 요약 |
 |---|---|---|

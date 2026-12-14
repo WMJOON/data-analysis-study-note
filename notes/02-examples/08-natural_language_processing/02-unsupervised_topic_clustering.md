@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, NLP, 비지도학습, 군집화, K-Means, 
 
 > **상위 목차:** [02-examples/README.md](../README.md) · [08-natural_language_processing/README.md](README.md) · **실행 스크립트:** [`02_unsupervised_topic_clustering.py`](02_unsupervised_topic_clustering.py)
 >
-> **대응 노트:** [군집화와 비선형 시각화 (t-SNE · UMAP · HDBSCAN)](../../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)
+> **대응 노트:** [군집화와 비선형 시각화 (t-SNE · UMAP · HDBSCAN)](../../01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md)
 
 ---
 

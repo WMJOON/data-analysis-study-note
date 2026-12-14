@@ -1,6 +1,6 @@
 # Track 5. 실험(A/B 테스트)과 인과 추론 (`05-causality/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 4. 베이즈 통계](../04-bayesian/README.md) · **다음:** [Track 6. 다변량 분석과 차원 축소](../06-multivariate/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 4. 베이즈 통계](../03-bayesian/README.md) · **다음:** [Track 6. 다변량 분석과 차원 축소](../05-multivariate/README.md)
 >
 > 상관관계를 인과관계로 착각하지 않도록 DAG·온톨로지 인과 구조, A/B 테스트 설계, 준실험(DID·매칭)을 다루는 트랙입니다.
 

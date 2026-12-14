@@ -1,6 +1,6 @@
 # Track 6. 다변량 분석과 차원 축소 (`06-multivariate/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 5. 실험(A/B 테스트)과 인과 추론](../05-causality/README.md) · **다음:** [Track 7. 머신러닝 핵심](../07-machine_learning/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 5. 실험(A/B 테스트)과 인과 추론](../04-causality/README.md) · **다음:** [Track 7. 머신러닝 핵심](../06-machine_learning/README.md)
 >
 > 여러 변수가 동시에 얽힌 데이터를 표준화·PCA·정규화 회귀·군집화·비선형 시각화(t-SNE/UMAP)로 해부하는 트랙입니다.
 

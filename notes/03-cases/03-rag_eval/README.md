@@ -14,7 +14,7 @@ tags: [학습자료, 데이터분석, 사례, RAG, 임베딩, NDCG, 맥니마검
 
 > **질문:** 임베딩 차원을 1/3로 줄이고 프롬프트를 개편해 100문항 Eval 정답률이 `78% → 86%`가 됐다. 이 개선과 자동 LLM 심판을 믿어도 될까?
 > **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/03-rag_eval/run_case.py`, 표준 라이브러리만 사용)
-> **연결 개념:** [PCA·MRL 임베딩](../../01-concepts/06-multivariate/02-주성분_분석_PCA.md) · [UMAP 활용](../../01-concepts/06-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) · [랭킹 평가지표](../../01-concepts/10-advanced/01-검색_추천_랭킹_평가지표.md) · [맥니마·부트스트랩](../../01-concepts/12-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [Cohen's Kappa](../../01-concepts/12-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md)
+> **연결 개념:** [PCA·MRL 임베딩](../../01-concepts/05-multivariate/02-주성분_분석_PCA.md) · [UMAP 활용](../../01-concepts/05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) · [랭킹 평가지표](../../01-concepts/08-advanced/01-검색_추천_랭킹_평가지표.md) · [맥니마·부트스트랩](../../01-concepts/10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [Cohen's Kappa](../../01-concepts/10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md)
 
 ---
 

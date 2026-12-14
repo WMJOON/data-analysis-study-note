@@ -1,6 +1,6 @@
 # Track 10. 실전 심화 주제 (`10-advanced/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 9. 분석 결과 · 쿼리 리뷰](../09-review/README.md) · **다음:** [Track 11. 지식그래프 ML](../11-kg_ml/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 9. 분석 결과 · 쿼리 리뷰](../../02-examples/14-review/README.md) · **다음:** [Track 11. 지식그래프 ML](../09-kg_ml/README.md)
 >
 > 검색·RAG 랭킹 평가지표, 시계열 예측·이상 탐지, 확률 보정·업리프트·밴딧, 생존 분석까지 실무 확장 기법을 다루는 트랙입니다.
 

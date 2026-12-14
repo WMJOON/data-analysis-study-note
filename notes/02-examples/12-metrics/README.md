@@ -1,6 +1,6 @@
 # Track 1. 지표를 보는 법 (`01-metrics/`)
 
-> [개념 노트 전체 목차](../README.md) · **다음:** [Track 2. 지표 체계 설계](../02-metric_design/README.md)
+> [개념 노트 전체 목차](../../01-concepts/README.md) · **다음:** [Track 2. 지표 체계 설계](../13-metric_design/README.md)
 >
 > 숫자 하나를 곧이곧대로 믿지 않고, 분자·분모·분포·시계열·코호트 관점에서 지표의 착시를 걸러내는 기초 트랙입니다.
 

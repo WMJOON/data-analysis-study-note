@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, 시계열, 계절성, 이상탐지, Z-scor
 
 > **상위 목차:** [02-examples/README.md](../README.md) · [11-time_series_and_survival/README.md](README.md) · **실행 스크립트:** [`01_time_series_anomaly.py`](01_time_series_anomaly.py)
 >
-> **대응 노트:** [시계열 예측과 이상 탐지](../../01-concepts/10-advanced/02-시계열_예측과_이상_탐지.md)
+> **대응 노트:** [시계열 예측과 이상 탐지](../../01-concepts/08-advanced/02-시계열_예측과_이상_탐지.md)
 
 ---
 

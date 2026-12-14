@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, 머신러닝, Pipeline, PR-AUC, Permutatio
 
 > **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`03_ml_pipeline_and_shap.py`](03_ml_pipeline_and_shap.py)
 >
-> **대응 노트:** [로지스틱 회귀와 분류 평가지표](../../01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md) · [교차검증과 데이터 누수](../../01-concepts/07-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP과 실전 ML 워크플로우](../../01-concepts/07-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)
+> **대응 노트:** [로지스틱 회귀와 분류 평가지표](../../01-concepts/06-machine_learning/02-로지스틱_회귀와_분류_평가지표.md) · [교차검증과 데이터 누수](../../01-concepts/06-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) · [SHAP과 실전 ML 워크플로우](../../01-concepts/06-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md)
 
 ---
 

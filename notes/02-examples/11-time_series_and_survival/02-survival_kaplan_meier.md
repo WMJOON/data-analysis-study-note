@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, 생존분석, Kaplan-Meier, 중도절단, 
 
 > **상위 목차:** [02-examples/README.md](../README.md) · [11-time_series_and_survival/README.md](README.md) · **실행 스크립트:** [`02_survival_kaplan_meier.py`](02_survival_kaplan_meier.py)
 >
-> **대응 노트:** [생존 분석: 카플란-마이어와 콕스 회귀](../../01-concepts/10-advanced/04-생존_분석_카플란마이어_콕스회귀.md)
+> **대응 노트:** [생존 분석: 카플란-마이어와 콕스 회귀](../../01-concepts/08-advanced/04-생존_분석_카플란마이어_콕스회귀.md)
 
 ---
 

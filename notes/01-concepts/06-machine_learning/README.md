@@ -1,6 +1,6 @@
 # Track 7. 머신러닝 핵심 (`07-machine_learning/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 6. 다변량 분석과 차원 축소](../06-multivariate/README.md) · **다음:** [Track 8. 그래프(네트워크) 분석](../08-graph_analysis/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 6. 다변량 분석과 차원 축소](../05-multivariate/README.md) · **다음:** [Track 8. 그래프(네트워크) 분석](../07-graph_analysis/README.md)
 >
 > 손실함수·경사하강법부터 분류 지표, 트리 앙상블(× 온톨로지), 누수 없는 교차검증, 피처 엔지니어링, SHAP 해석까지 실전 ML 뼈대를 다루는 트랙입니다.
 

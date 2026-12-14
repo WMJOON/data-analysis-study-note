@@ -1,6 +1,6 @@
 # Track 12. LLM · 에이전트 평가(Evals)의 통계학 (`12-eval_statistics/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 11. 지식그래프 ML](../11-kg_ml/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 11. 지식그래프 ML](../09-kg_ml/README.md)
 >
 > 동일 문항에서 두 모델/프롬프트의 차이를 통계적으로 검정(McNemar·Paired Bootstrap)하고, LLM 심판의 신뢰도(Cohen's Kappa·Krippendorff's Alpha)를 측정하는 트랙입니다.
 

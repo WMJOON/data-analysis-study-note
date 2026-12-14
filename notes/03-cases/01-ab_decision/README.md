@@ -13,7 +13,7 @@ tags: [학습자료, 데이터분석, 사례, 심슨의역설, SRM, 카이제곱
 
 > **질문:** 결제 화면 개편(B안) 후 전체 전환율이 `26% → 16%`로 떨어졌다. 롤백해야 할까?
 > **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/01-ab_decision/run_case.py`, 표준 라이브러리만 사용)
-> **연결 개념:** [비율·심슨의 역설](../../01-concepts/01-metrics/02-비율과_변화율의_함정.md) · [카이제곱 검정](../../01-concepts/03-statistics/04-범주와_비율_비교_카이제곱_검정.md) · [베이즈 A/B](../../01-concepts/04-bayesian/03-신용구간과_베이즈_AB테스트.md) · [A/B 실패 패턴](../../01-concepts/05-causality/02-AB테스트_설계와_실패_패턴.md)
+> **연결 개념:** [비율·심슨의 역설](../../02-examples/12-metrics/02-비율과_변화율의_함정.md) · [카이제곱 검정](../../01-concepts/02-statistics/04-범주와_비율_비교_카이제곱_검정.md) · [베이즈 A/B](../../01-concepts/03-bayesian/03-신용구간과_베이즈_AB테스트.md) · [A/B 실패 패턴](../../01-concepts/04-causality/02-AB테스트_설계와_실패_패턴.md)
 
 ---
 

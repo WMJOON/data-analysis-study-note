@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, 문서분류, DocumentAI, OCR, ErrorSlicin
 
 > **상위 목차:** [02-examples/README.md](../README.md) · [10-document_ai/README.md](README.md) · **실행 스크립트:** [`01_ocr_slicing_confident_learning.py`](01_ocr_slicing_confident_learning.py)
 >
-> **대응 노트:** [로지스틱 회귀와 분류 평가지표 (2.5)](../../01-concepts/07-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)
+> **대응 노트:** [로지스틱 회귀와 분류 평가지표 (2.5)](../../01-concepts/06-machine_learning/02-로지스틱_회귀와_분류_평가지표.md)
 
 ---
 

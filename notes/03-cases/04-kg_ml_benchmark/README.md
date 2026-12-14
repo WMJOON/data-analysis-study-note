@@ -13,7 +13,7 @@ tags: [학습자료, 데이터분석, 사례, KGE, GNN, 벤치마크, FB15k-237,
 
 > **질문:** TransE · DistMult · ComplEx · RotatE · GNN 수식은 다 우아해 보이는데, 실제 벤치마크 정확도와 속도·메모리는 어느 정도이고 실무에서는 무엇을 골라야 할까?
 > **동봉 스크립트:** [`run_case.py`](run_case.py) (`python3 notes/03-cases/04-kg_ml_benchmark/run_case.py`, 표준 라이브러리만 사용)
-> **연결 개념:** [지식그래프 임베딩(KGE)](../../01-concepts/11-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md) · [그래프 신경망(GNN)](../../01-concepts/11-kg_ml/02-그래프_신경망_GNN_직관.md) · [온톨로지×ML 파이프라인](../../01-concepts/11-kg_ml/03-온톨로지_ML_하이브리드_파이프라인.md)
+> **연결 개념:** [지식그래프 임베딩(KGE)](../../01-concepts/09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md) · [그래프 신경망(GNN)](../../01-concepts/09-kg_ml/02-그래프_신경망_GNN_직관.md) · [온톨로지×ML 파이프라인](../../01-concepts/09-kg_ml/03-온톨로지_ML_하이브리드_파이프라인.md)
 
 ---
 

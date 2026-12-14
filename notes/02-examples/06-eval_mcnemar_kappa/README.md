@@ -11,7 +11,7 @@ tags: [학습자료, 데이터분석, LLM평가, McNemar, PairedBootstrap, Cohen
 
 > **상위 목차:** [02-examples/README.md](../README.md) · **실행 스크립트:** [`06_eval_mcnemar_and_kappa.py`](06_eval_mcnemar_and_kappa.py)
 >
-> **대응 노트:** [모델 비교와 맥니마 검정·부트스트랩](../../01-concepts/12-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [LLM 심판과 평가자 일치도 카파](../../01-concepts/12-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md) · **관련 사례:** [사례 03 — RAG 평가](../../03-cases/03-rag_eval/README.md)
+> **대응 노트:** [모델 비교와 맥니마 검정·부트스트랩](../../01-concepts/10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) · [LLM 심판과 평가자 일치도 카파](../../01-concepts/10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md) · **관련 사례:** [사례 03 — RAG 평가](../../03-cases/03-rag_eval/README.md)
 
 ---
 

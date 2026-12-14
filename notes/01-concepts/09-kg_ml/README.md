@@ -1,6 +1,6 @@
 # Track 11. 지식그래프 ML (`11-kg_ml/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 10. 실전 심화 주제](../10-advanced/README.md) · **다음:** [Track 12. LLM · 에이전트 평가(Evals)의 통계학](../12-eval_statistics/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 10. 실전 심화 주제](../08-advanced/README.md) · **다음:** [Track 12. LLM · 에이전트 평가(Evals)의 통계학](../10-eval_statistics/README.md)
 >
 > 지식그래프 임베딩(KGE), 그래프 신경망(GNN), 그리고 온톨로지(SHACL/OWL)와 머신러닝을 결합하는 하이브리드 파이프라인을 다루는 트랙입니다.
 

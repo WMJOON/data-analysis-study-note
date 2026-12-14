@@ -1,6 +1,6 @@
 # Track 4. 베이즈 통계 (`04-bayesian/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 3. 빈도주의 기초통계 검정](../03-statistics/README.md) · **다음:** [Track 5. 실험(A/B 테스트)과 인과 추론](../05-causality/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 3. 빈도주의 기초통계 검정](../02-statistics/README.md) · **다음:** [Track 5. 실험(A/B 테스트)과 인과 추론](../04-causality/README.md)
 >
 > 사전 믿음에 새 데이터를 결합해 사후 확률을 갱신하고, A/B 승리 확률과 기대 손실로 의사결정하는 베이즈 추론 트랙입니다.
 

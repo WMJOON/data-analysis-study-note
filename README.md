@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.5` · **구성:** 개념 노트 10트랙 39편 · 실습·지표 예제 14개 폴더(Python 15종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.5` · **구성:** 개념 노트 10트랙 39편 · 실습·지표 예제 15개 폴더(Python 16종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
 
@@ -15,7 +15,7 @@
 | 계층 | 역할 | 무엇이 들어 있나? |
 |---|---|---|
 | **`notes/01-concepts/`** | **순수 이론 · 원리 축** | **Track 1 확률분포**를 바닥에 두고, 빈도주의 검정 → 베이즈 → 인과추론 → 다변량 → 머신러닝 → 그래프 → 심화(생존분석·시계열·밴딧) → KG ML → LLM Eval까지 **수학·통계·알고리즘 원리만** 순서대로 쌓습니다. |
-| **`notes/02-examples/`** | **적용 예제 · 실습 축** | 원리를 실제로 써보는 두 갈래를 묶습니다: **(1) `01~11` Python 실행 코드 + 결과 해설(15종)**, **(2) `12~14` 비즈니스 지표 읽기·지표 체계 설계·SQL/파이썬 리뷰 체크리스트(9편)**. |
+| **`notes/02-examples/`** | **적용 예제 · 실습 축** | 원리를 실제로 써보는 두 갈래를 묶습니다: **(1) `01~11`·`15` Python 실행 코드 + 결과 해설(16종)**, **(2) `12~14` 비즈니스 지표 읽기·지표 체계 설계·SQL/파이썬 리뷰 체크리스트(9편)**. |
 | **`notes/03-cases/`** | **실무 통합 사례 축** | 여러 기법을 한 문제에 결합해 의사결정까지 끝내는 4개 통합 케이스(글 + 원문 링크 + 실행 스크립트). |
 
 ---
@@ -43,7 +43,7 @@ data-analysis-study-note/
 │   ├── 02-분석기법_용어사전.md
 │   ├── 03-알고리즘_특성별_비교표.md
 │   ├── 04-알고리즘_파라미터_가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (93/93 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (94/94 PASS)
 └── notes/
     ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 10 평가통계 · 39편)
     │   ├── 01-distributions/ #   Track 1. 확률분포 (25종: 이산 · 연속/켤레 · 검정 · 생존/극단값 · 다변량/ML · 선택 지도)
@@ -56,8 +56,8 @@ data-analysis-study-note/
     │   ├── 08-advanced/      #   Track 8. 실전 심화 (랭킹 · 시계열 · 밴딧 · 생존분석)
     │   ├── 09-kg_ml/         #   Track 9. 지식그래프 ML (KGE · GNN · TTL→ML)
     │   └── 10-eval_statistics/  # Track 10. LLM · 에이전트 평가 통계
-    ├── 02-examples/          # 적용 예제 · 실습 (14개 폴더)
-    │   ├── 01 ~ 11           #   Python 코드 실습 번들 (15종 해설 MD + 실행 스크립트)
+    ├── 02-examples/          # 적용 예제 · 실습 (15개 폴더)
+    │   ├── 01 ~ 11 · 15      #   Python 코드 실습 번들 (16종 해설 MD + 실행 스크립트)
     │   ├── 12-metrics/       #   비즈니스 지표 읽기 예제 (5편)
     │   ├── 13-metric_design/ #   프로덕트 지표 체계 설계 (3편)
     │   └── 14-review/        #   SQL · 파이썬 분석 결과 리뷰 체크리스트 (1편)
@@ -71,10 +71,10 @@ data-analysis-study-note/
 | 영역 | 바로가기 | 요약 |
 |---|---|---|
 | **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~10 전체 39편 상세 목차 (확률분포 → 통계 → 베이즈 → 인과 → 다변량 → ML → 그래프 → 심화 → KG ML → LLM Eval) |
-| **실습·지표 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | Python 실행 실습 11개 폴더(15종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편) |
+| **실습·지표 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | Python 실행 실습 12개 폴더(16종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편) |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
 | **레퍼런스** | [로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md) | 전체 학습 순서, 기법 용어, 13영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
-| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`93/93 PASS`) |
+| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`94/94 PASS`) |
 
 ---
 

@@ -1,6 +1,6 @@
 {
-  "total": 93,
-  "passed": 93,
+  "total": 94,
+  "passed": 94,
   "failed": 0,
   "design_system": "PlanningSystem",
   "lang": "ko",
@@ -519,6 +519,12 @@
       "source": "notes/02-examples/14-review/README.md",
       "ttl": "docs/dds/example-14-review_README.ttl",
       "doc_id": "da-example-14-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/02-examples/15-monte_carlo/README.md",
+      "ttl": "docs/dds/example-15-monte_carlo_README.ttl",
+      "doc_id": "da-example-15-readme",
       "shacl": "PASS"
     },
     {

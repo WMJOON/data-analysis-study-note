@@ -16,11 +16,12 @@ doc:da-examples-readme a dds:Document ;
 
 <https://example.org/data/component/da-examples-readme/code10> a dds:Component ;
     dds:codeLanguage "bash" ;
-    dds:hasContent """# 표준 라이브러리만 쓰는 1, 5, 6, 7번은 패키지 설치 없이 바로 실행 가능
+    dds:hasContent """# 표준 라이브러리만 쓰는 1, 5, 6, 7, 15번은 패키지 설치 없이 바로 실행 가능
 python3 notes/02-examples/01-chi_square_bayesian/01_chi_square_and_bayesian.py
 python3 notes/02-examples/05-ttl_to_ml_pipeline/05_ttl_to_ml_pipeline.py
 python3 notes/02-examples/06-eval_mcnemar_kappa/06_eval_mcnemar_and_kappa.py
 python3 notes/02-examples/07-parameter_effects/07_parameter_effects_demo.py
+python3 notes/02-examples/15-monte_carlo/15_monte_carlo_business.py
 
 # 나머지 실습에 필요한 패키지 설치 (가상환경 권장)
 pip install numpy scikit-learn networkx shap
@@ -39,7 +40,7 @@ python3 notes/02-examples/11-time_series_and_survival/02_survival_kaplan_meier.p
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-examples-readme/p1> a dds:Component ;
-    dds:hasContent "개념 노트(`notes/01-concepts/`)에서 다룬 원리를 **Python 실행 코드 + 결과 해설**(`01~11`)과 **비즈니스 지표·설계·리뷰 실무 예제**(`12~14`) 두 축으로 묶어 둔 적용 예제 모음입니다."@ko ;
+    dds:hasContent "개념 노트(`notes/01-concepts/`)에서 다룬 원리를 **Python 실행 코드 + 결과 해설**(`01~11`, `15`)과 **비즈니스 지표·설계·리뷰 실무 예제**(`12~14`) 두 축으로 묶어 둔 적용 예제 모음입니다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -66,7 +67,7 @@ python3 notes/02-examples/11-time_series_and_survival/02_survival_kaplan_meier.p
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-examples-readme/s3-h> a dds:Component ;
-    dds:hasContent "Part 1. Python 코드 실습 번들 (`01 ~ 11`, 15종)"@ko ;
+    dds:hasContent "Part 1. Python 코드 실습 번들 (`01 ~ 11`, `15`, 16종)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -98,6 +99,7 @@ python3 notes/02-examples/11-time_series_and_survival/02_survival_kaplan_meier.p
         <https://example.org/data/component/da-examples-readme/t4-r10>,
         <https://example.org/data/component/da-examples-readme/t4-r11>,
         <https://example.org/data/component/da-examples-readme/t4-r12>,
+        <https://example.org/data/component/da-examples-readme/t4-r13>,
         <https://example.org/data/component/da-examples-readme/t4-r2>,
         <https://example.org/data/component/da-examples-readme/t4-r3>,
         <https://example.org/data/component/da-examples-readme/t4-r4>,
@@ -218,6 +220,34 @@ python3 notes/02-examples/11-time_series_and_survival/02_survival_kaplan_meier.p
 
 <https://example.org/data/component/da-examples-readme/t4-r12-c4> a dds:Component ;
     dds:hasContent "Track 1-04, Track 8-02, 04"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t4-r13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-examples-readme/t4-r13-c1>,
+        <https://example.org/data/component/da-examples-readme/t4-r13-c2>,
+        <https://example.org/data/component/da-examples-readme/t4-r13-c3>,
+        <https://example.org/data/component/da-examples-readme/t4-r13-c4> ;
+    dds:hasOrder 13 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-examples-readme/t4-r13-c1> a dds:Component ;
+    dds:hasContent "[15. 몬테카를로 · 사업 수익성](15-monte_carlo/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t4-r13-c2> a dds:Component ;
+    dds:hasContent "[`15_monte_carlo_business.py`](15-monte_carlo/15_monte_carlo_business.py)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t4-r13-c3> a dds:Component ;
+    dds:hasContent "영업이익 확률분포, 적자 확률·분위수, 분산 민감도, 대수의 법칙 수렴, 변수 상관"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-examples-readme/t4-r13-c4> a dds:Component ;
+    dds:hasContent "Track 1 확률분포, Track 3"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

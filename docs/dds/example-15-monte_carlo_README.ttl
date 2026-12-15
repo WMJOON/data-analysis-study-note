@@ -52,7 +52,7 @@ doc:da-example-15-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-15-readme/l15-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** 점추정으로는 `+1,250만원`(평균 입력값 계산)의 흑자 사업이지만, 불확실성을 넣으면 **적자 확률이 31%**다. 평균만 보면 이 위험이 보이지 않는다."@ko ;
+    dds:hasContent "**핵심 교훈:** 점추정으로는 `+1,250만원`(평균 입력값 계산)의 흑자 사업이지만, 불확실성을 넣으면 **적자 확률이 31%** 에 달한다. 평균만 보면 이 위험이 보이지 않는다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -211,7 +211,9 @@ tags: [학습자료, 데이터분석, 몬테카를로, 시뮬레이션, 비즈�
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-example-15-readme/p4> a dds:Component ;
-    dds:hasContent "$$\\text{영업이익} = \\text{판매량} \\times (\\text{판매단가} - \\text{단위원가}) - \\text{고정비}$$"@ko ;
+    dds:hasContent """$$
+\\text{영업이익} = \\text{판매량} \\times (\\text{판매단가} - \\text{단위원가}) - \\text{고정비}
+$$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

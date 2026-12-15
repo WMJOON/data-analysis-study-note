@@ -152,6 +152,7 @@ track: Track 10 (실전 심화 주제)
 order: 4
 parent: "../../../docs/01-학습_로드맵.md"
 prev: "[03-확률 보정 · 업리프트 모델링 · 밴딧](03-확률보정_업리프트_밴딧.md)"
+next: "[05-추천 시스템 알고리즘 지도](05-추천_시스템_알고리즘_지도.md)"
 estimated_time: 20분
 status: active
 updated: 2026-12-11

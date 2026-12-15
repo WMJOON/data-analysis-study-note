@@ -2,7 +2,7 @@
 
 > **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습_로드맵.md) · [분석기법 용어 사전](../../docs/02-분석기법_용어사전.md) · [알고리즘 특성별 비교표](../../docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](../../docs/04-알고리즘_파라미터_가이드.md)
 >
-> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **39편** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 순서대로 정리했습니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
+> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **40편** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 순서대로 정리했습니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
 
 ---
 
@@ -71,7 +71,7 @@
 | 1 | [01-그래프 기초와 중심성 지표](07-graph_analysis/01-그래프_기초와_중심성_지표.md) | Degree · Betweenness · Closeness · PageRank |
 | 2 | [02-커뮤니티 탐지와 경로 분석](07-graph_analysis/02-커뮤니티_탐지와_경로_분석.md) | 연결 요소, 모듈성(Louvain/Leiden), 최단 경로·전파 분석 |
 
-## Track 8. 실전 심화 주제 (`08-advanced/`, 4편)
+## Track 8. 실전 심화 주제 (`08-advanced/`, 5편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
@@ -79,6 +79,7 @@
 | 2 | [02-시계열 예측과 이상 탐지](08-advanced/02-시계열_예측과_이상_탐지.md) | STL · ARIMA · Prophet · Isolation Forest |
 | 3 | [03-확률 보정 · 업리프트 모델링 · 밴딧](08-advanced/03-확률보정_업리프트_밴딧.md) | Calibration(ECE/Brier), Uplift Modeling, Thompson Sampling |
 | 4 | [04-생존 분석 (Kaplan-Meier · Cox 회귀)](08-advanced/04-생존_분석_카플란마이어_콕스회귀.md) | 중도절단(Censoring), Kaplan-Meier, Cox 비례위험모형 *(Track 1-04 지수·와이블 연결)* |
+| 5 | [05-추천 시스템 알고리즘 지도](08-advanced/05-추천_시스템_알고리즘_지도.md) | 협업 필터링·행렬 분해·Learning to Rank·Two-Tower·밴딧, 후보 생성→랭킹→리랭킹 |
 
 ## Track 9. 지식그래프 ML (`09-kg_ml/`, 3편)
 

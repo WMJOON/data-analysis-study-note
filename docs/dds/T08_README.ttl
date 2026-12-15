@@ -32,7 +32,7 @@ doc:da-t08-readme a dds:Document ;
 <https://example.org/data/component/da-t08-readme/p1> a dds:Component ;
     dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 9. 분석 결과 · 쿼리 리뷰](../../02-examples/14-review/README.md) · **다음:** [Track 11. 지식그래프 ML](../09-kg_ml/README.md)
 >
-> 검색·RAG 랭킹 평가지표, 시계열 예측·이상 탐지, 확률 보정·업리프트·밴딧, 생존 분석까지 실무 확장 기법을 다루는 트랙입니다."""@ko ;
+> 검색·RAG 랭킹 평가지표, 시계열 예측·이상 탐지, 확률 보정·업리프트·밴딧, 생존 분석, 추천 시스템 알고리즘 지도까지 실무 확장 기법을 다루는 트랙입니다."""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -63,7 +63,8 @@ doc:da-t08-readme a dds:Document ;
         <https://example.org/data/component/da-t08-readme/t3-r2>,
         <https://example.org/data/component/da-t08-readme/t3-r3>,
         <https://example.org/data/component/da-t08-readme/t3-r4>,
-        <https://example.org/data/component/da-t08-readme/t3-r5> ;
+        <https://example.org/data/component/da-t08-readme/t3-r5>,
+        <https://example.org/data/component/da-t08-readme/t3-r6> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -174,6 +175,28 @@ doc:da-t08-readme a dds:Document ;
 
 <https://example.org/data/component/da-t08-readme/t3-r5-c3> a dds:Component ;
     dds:hasContent "우측 중도절단(Right Censoring), Kaplan-Meier 곡선, Cox 비례위험모형"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t08-readme/t3-r6-c1>,
+        <https://example.org/data/component/da-t08-readme/t3-r6-c2>,
+        <https://example.org/data/component/da-t08-readme/t3-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t08-readme/t3-r6-c1> a dds:Component ;
+    dds:hasContent "5"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r6-c2> a dds:Component ;
+    dds:hasContent "[05. 추천 시스템 알고리즘 지도](05-추천_시스템_알고리즘_지도.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t08-readme/t3-r6-c3> a dds:Component ;
+    dds:hasContent "협업·콘텐츠 기반 필터링, 행렬 분해·FM, Learning to Rank, Two-Tower, 밴딧, 후보 생성→랭킹→리랭킹"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

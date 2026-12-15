@@ -202,7 +202,7 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s23-h> a dds:Component ;
-    dds:hasContent "Track 8. 실전 심화 주제 (`notes/01-concepts/08-advanced/`) — *완료 (4/4)*"@ko ;
+    dds:hasContent "Track 8. 실전 심화 주제 (`notes/01-concepts/08-advanced/`) — *완료 (5/5)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -291,7 +291,7 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s8-h> a dds:Component ;
-    dds:hasContent "2. 개념 커리큘럼 (`notes/01-concepts/` · Track 1 → Track 10 · 총 39편)"@ko ;
+    dds:hasContent "2. 개념 커리큘럼 (`notes/01-concepts/` · Track 1 → Track 10 · 총 40편)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -1412,7 +1412,8 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
         <https://example.org/data/component/da-doc-01/t24-r2>,
         <https://example.org/data/component/da-doc-01/t24-r3>,
         <https://example.org/data/component/da-doc-01/t24-r4>,
-        <https://example.org/data/component/da-doc-01/t24-r5> ;
+        <https://example.org/data/component/da-doc-01/t24-r5>,
+        <https://example.org/data/component/da-doc-01/t24-r6> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -1552,6 +1553,34 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-01/t24-r5-c4> a dds:Component ;
+    dds:hasContent "완료"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t24-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-01/t24-r6-c1>,
+        <https://example.org/data/component/da-doc-01/t24-r6-c2>,
+        <https://example.org/data/component/da-doc-01/t24-r6-c3>,
+        <https://example.org/data/component/da-doc-01/t24-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-01/t24-r6-c1> a dds:Component ;
+    dds:hasContent "**05**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t24-r6-c2> a dds:Component ;
+    dds:hasContent "[추천 시스템 알고리즘 지도 (협업 필터링 · Learning to Rank · Two-Tower · 밴딧)](../notes/01-concepts/08-advanced/05-추천_시스템_알고리즘_지도.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t24-r6-c3> a dds:Component ;
+    dds:hasContent "후보 생성·랭킹·리랭킹을 어떤 알고리즘으로 조합하고, 어떤 순서로 공부하나?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t24-r6-c4> a dds:Component ;
     dds:hasContent "완료"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

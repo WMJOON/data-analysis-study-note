@@ -1,6 +1,6 @@
 {
-  "total": 94,
-  "passed": 94,
+  "total": 95,
+  "passed": 95,
   "failed": 0,
   "design_system": "PlanningSystem",
   "lang": "ko",
@@ -279,6 +279,12 @@
       "source": "notes/01-concepts/08-advanced/04-생존_분석_카플란마이어_콕스회귀.md",
       "ttl": "docs/dds/T08-04-생존_분석_카플란마이어_콕스회귀.ttl",
       "doc_id": "da-t08-04",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/08-advanced/05-추천_시스템_알고리즘_지도.md",
+      "ttl": "docs/dds/T08-05-추천_시스템_알고리즘_지도.ttl",
+      "doc_id": "da-t08-05",
       "shacl": "PASS"
     },
     {

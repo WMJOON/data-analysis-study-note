@@ -425,7 +425,7 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-t08-05/p26> a dds:Component ;
     dds:hasContent """$$
-\\hat y = w_0 + \\sum_i w_i x_i + \\sum_{i<j} \\langle \\mathbf{v}_i, \\mathbf{v}_j \\rangle x_i x_j
+\\hat y = w_0 + \\sum_i w_i x_i + \\sum_{i \\lt j} \\langle \\mathbf{v}_i, \\mathbf{v}_j \\rangle x_i x_j
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .

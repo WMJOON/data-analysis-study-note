@@ -24,7 +24,7 @@ doc:da-readme a dds:Document ;
 │   ├── 02-분석기법_용어사전.md
 │   ├── 03-알고리즘_특성별_비교표.md
 │   ├── 04-알고리즘_파라미터_가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (97/97 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (98/98 PASS)
 └── notes/
     ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 10 평가통계 · 41편)
     │   ├── 01-distributions/ #   Track 1. 확률분포 (25종: 이산 · 연속/켤레 · 검정 · 생존/극단값 · 다변량/ML · 선택 지도)
@@ -47,7 +47,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-readme/p1> a dds:Component ;
-    dds:hasContent """> **버전:** `v0.7` · **구성:** 개념 노트 10트랙 41편 · 실습·지표 예제 16개 폴더(Python 17종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+    dds:hasContent """> **버전:** `v0.7` · **구성:** 개념 노트 10트랙 41편 · 실습·지표 예제 17개 폴더(Python 18종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)"""@ko ;
     dds:hasOrder 1 ;
@@ -406,7 +406,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t16-r3-c3> a dds:Component ;
-    dds:hasContent "Python 실행 실습 13개 폴더(17종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편)"@ko ;
+    dds:hasContent "Python 실행 실습 14개 폴더(18종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -472,7 +472,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t16-r6-c3> a dds:Component ;
-    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`97/97 PASS`)"@ko ;
+    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`98/98 PASS`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

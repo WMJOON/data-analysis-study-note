@@ -1,6 +1,6 @@
 {
-  "total": 97,
-  "passed": 97,
+  "total": 98,
+  "passed": 98,
   "failed": 0,
   "design_system": "PlanningSystem",
   "lang": "ko",
@@ -543,6 +543,12 @@
       "source": "notes/02-examples/16-two_sided_market/README.md",
       "ttl": "docs/dds/example-16-two_sided_market_README.ttl",
       "doc_id": "da-example-16-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/02-examples/17-service_resource_allocation/README.md",
+      "ttl": "docs/dds/example-17-service_resource_allocation_README.ttl",
+      "doc_id": "da-example-17-readme",
       "shacl": "PASS"
     },
     {

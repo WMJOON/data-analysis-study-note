@@ -23,7 +23,7 @@ doc:da-doc-01 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-doc-01/l32-i1> a dds:Component ;
-    dds:hasContent "**Python 코드 실습 번들 (`01 ~ 11`, `15 ~ 16`, 17종):** [02-examples/README.md](../notes/02-examples/README.md) — 카이제곱·베이즈·톰슨 샘플링, PCA·K-Means, ML Pipeline, NetworkX 중심성·Louvain, TTL→ML 하이브리드, McNemar·Bootstrap·Kappa, 파라미터 변화 체감, NLP(08), CV(09), Document AI(10), 시계열·생존분석(11), 몬테카를로 사업 수익성(15), 양면시장 경제학·가격 구조(16)"@ko ;
+    dds:hasContent "**Python 코드 실습 번들 (`01 ~ 11`, `15 ~ 17`, 18종):** [02-examples/README.md](../notes/02-examples/README.md) — 카이제곱·베이즈·톰슨 샘플링, PCA·K-Means, ML Pipeline, NetworkX 중심성·Louvain, TTL→ML 하이브리드, McNemar·Bootstrap·Kappa, 파라미터 변화 체감, NLP(08), CV(09), Document AI(10), 시계열·생존분석(11), 몬테카를로 사업 수익성(15), 양면시장 경제학·가격 구조(16), 서비스 자원 배분·경영과학(17)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -248,7 +248,7 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s31-h> a dds:Component ;
-    dds:hasContent "실습 · 실무 예제 모음 (`notes/02-examples/` · 16개 폴더)"@ko ;
+    dds:hasContent "실습 · 실무 예제 모음 (`notes/02-examples/` · 17개 폴더)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 

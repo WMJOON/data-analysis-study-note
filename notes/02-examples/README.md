@@ -1,10 +1,10 @@
 # 실습 · 실무 예제 모음 (`notes/02-examples/`)
 
-개념 노트(`notes/01-concepts/`)에서 다룬 원리를 **Python 실행 코드 + 결과 해설**(`01~11`, `15~16`)과 **비즈니스 지표·설계·리뷰 실무 예제**(`12~14`) 두 축으로 묶어 둔 적용 예제 모음입니다.
+개념 노트(`notes/01-concepts/`)에서 다룬 원리를 **Python 실행 코드 + 결과 해설**(`01~11`, `15~17`)과 **비즈니스 지표·설계·리뷰 실무 예제**(`12~14`) 두 축으로 묶어 둔 적용 예제 모음입니다.
 
 ---
 
-## Part 1. Python 코드 실습 번들 (`01 ~ 11`, `15 ~ 16`, 17종)
+## Part 1. Python 코드 실습 번들 (`01 ~ 11`, `15 ~ 17`, 18종)
 
 | 예제 폴더 (바로 읽기) | 실행 코드 | 다루는 개념 | 대응 노트 |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | [11. 시계열 · 생존 분석](11-time_series_and_survival/README.md) | `01-time_series_anomaly` · `02-survival_kaplan_meier` | 요일 계절성 제거 잔차 이상 탐지, 중도절단 포함 Kaplan-Meier 생존 곡선 | Track 1-04, Track 8-02, 04 |
 | [15. 몬테카를로 · 사업 수익성](15-monte_carlo/README.md) | [`15_monte_carlo_business.py`](15-monte_carlo/15_monte_carlo_business.py) | 영업이익 확률분포, 적자 확률·분위수, 분산 민감도, 대수의 법칙 수렴, 변수 상관 | Track 1 확률분포, Track 3 |
 | [16. 양면시장 경제학 · 가격 구조](16-two_sided_market/README.md) | [`16_two_sided_market_sim.py`](16-two_sided_market/16_two_sided_market_sim.py) | 교차 네트워크 효과, 가격 구조·교차 보조, 부정적 교차 효과(광고 피로), 임계 질량, Agent 멀티호밍 | 13-지표설계, 15-몬테카를로 |
+| [17. 서비스 자원 배분 · 경영과학(OR)](17-service_resource_allocation/README.md) | [`17_service_resource_allocation.py`](17-service_resource_allocation/17_service_resource_allocation.py) | 균등 vs 한계효용 최적 배분, 병목·TOC, 다목적 파레토 프런티어, 동적 재배분, Agent 3계층 오케스트레이션 | 13-지표설계, 16-양면시장 |
 
 ---
 
@@ -37,13 +38,14 @@
 ## 직접 실행 예시
 
 ```bash
-# 표준 라이브러리만 쓰는 1, 5, 6, 7, 15, 16번은 패키지 설치 없이 바로 실행 가능
+# 표준 라이브러리만 쓰는 1, 5, 6, 7, 15, 16, 17번은 패키지 설치 없이 바로 실행 가능
 python3 notes/02-examples/01-chi_square_bayesian/01_chi_square_and_bayesian.py
 python3 notes/02-examples/05-ttl_to_ml_pipeline/05_ttl_to_ml_pipeline.py
 python3 notes/02-examples/06-eval_mcnemar_kappa/06_eval_mcnemar_and_kappa.py
 python3 notes/02-examples/07-parameter_effects/07_parameter_effects_demo.py
 python3 notes/02-examples/15-monte_carlo/15_monte_carlo_business.py
 python3 notes/02-examples/16-two_sided_market/16_two_sided_market_sim.py
+python3 notes/02-examples/17-service_resource_allocation/17_service_resource_allocation.py
 
 # 나머지 실습에 필요한 패키지 설치 (가상환경 권장)
 pip install numpy scikit-learn networkx shap

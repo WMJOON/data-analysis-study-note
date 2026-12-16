@@ -24,7 +24,7 @@ doc:da-readme a dds:Document ;
 │   ├── 02-분석기법_용어사전.md
 │   ├── 03-알고리즘_특성별_비교표.md
 │   ├── 04-알고리즘_파라미터_가이드.md
-│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (96/96 PASS)
+│   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (97/97 PASS)
 └── notes/
     ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 10 평가통계 · 41편)
     │   ├── 01-distributions/ #   Track 1. 확률분포 (25종: 이산 · 연속/켤레 · 검정 · 생존/극단값 · 다변량/ML · 선택 지도)
@@ -47,7 +47,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-readme/p1> a dds:Component ;
-    dds:hasContent """> **버전:** `v0.6` · **구성:** 개념 노트 10트랙 41편 · 실습·지표 예제 15개 폴더(Python 16종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+    dds:hasContent """> **버전:** `v0.7` · **구성:** 개념 노트 10트랙 41편 · 실습·지표 예제 16개 폴더(Python 17종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)"""@ko ;
     dds:hasOrder 1 ;
@@ -70,6 +70,7 @@ doc:da-readme a dds:Document ;
 
 <https://example.org/data/component/da-readme/p18> a dds:Component ;
     dds:hasContent """> **릴리스 이력:**
+> - `v0.7` (2026-12-16) — Track 2-02(`p-value`) 직관(놀람 지수)·이항/Z-검정 손계산·조합 기호($\\binom{n}{k} = {}_n\\text{C}_k$)·`xychart-beta` 2종 보강, Track 10-01(`모델 비교`) 다중 클래스($K$개) 확장(Stuart-Maxwell·Macro-F1 Bootstrap·2대 함정) 추가, Track 10-03(`데이터셋 분포 검증과 평가셋 크기 설계`: MDE·KS·PSI·적대적 검증) 신설, 실습 예제 `16-two_sided_market`(양면시장 경제학 · 가격 구조 · 광고 피로 · 임계 질량 · Agent 멀티호밍 · CUSUM 위기 조기 감지 시뮬레이션 5종) 신설, DDS/SHACL `97/97 PASS`.
 > - `v0.6` (2026-12-15) — Track 8에 **추천 시스템 알고리즘 지도**(`08-advanced/05`) 신설(협업·콘텐츠 기반 필터링, 행렬 분해·FM, Learning to Rank, Two-Tower, 순차 추천, 문맥 밴딧, 후보 생성→랭킹→리랭킹 구조, **리랭킹 상세(MMR 계산 예제·하드/소프트 제약·평가)**, 공부 순서), 실습 예제 `15-monte_carlo`(몬테카를로 사업 수익성 시뮬레이션) 추가, DDS/SHACL `95/95 PASS`.
 > - `v0.5` (2026-12-14) — `01-concepts/`를 순수 원리·이론 10트랙(39편)으로 전면 재편: **Track 1 확률분포(`01-distributions/`, 6편 · 25종: 이산·연속/켤레·검정통계량·생존/극단값·다변량/혼합/ML 정규화·선택 지도 + 파라미터 비교 차트·POE)** 신설, 실무 지표·설계·리뷰(`12-metrics`, `13-metric_design`, `14-review`)를 `02-examples/`로 이관, `README.md` 3단 설계·재배치 지도 명시 및 전 문서 상대 링크 일괄 갱신(201편 0건 통과).
 > - `v0.4` (2026-12-14) — 핵심 확률분포 가이드 신설, 베이즈 켤레 사전분포(`02`) 4대 켤레 짝꿍표 및 베타 분포 모양·사후분포 수축 곡선(`xychart-beta`) 추가, GitHub GFM·MathJax 전수 렌더링 보정.
@@ -405,7 +406,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t16-r3-c3> a dds:Component ;
-    dds:hasContent "Python 실행 실습 12개 폴더(16종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편)"@ko ;
+    dds:hasContent "Python 실행 실습 13개 폴더(17종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -471,7 +472,7 @@ doc:da-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-readme/t16-r6-c3> a dds:Component ;
-    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`96/96 PASS`)"@ko ;
+    dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`97/97 PASS`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

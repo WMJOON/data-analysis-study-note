@@ -139,7 +139,7 @@ xychart-beta
 | **`(35명, 35곳)`** | `(100.0, 100.0)` | `(100.0, 100.0)` | **`(100.0, 100.0)`** | **임계 질량 돌파 → 자생 성장** |
 | `(45명, 45곳)` | `(100.0, 100.0)` | `(100.0, 100.0)` | `(100.0, 100.0)` | 자생 성장 |
 
-- **핵심 교훈:** 임계 질량(약 30~35)을 넘지 못하면 어떤 보조금을 뿌려도 결국 0으로 수렴한다. 초기 GTM은 전체 시장에 얇게 뿌리기보다 **좁은 버티컬·지역에서 임계 질량을 먼저 돌파**하는 전략이 유리하다.
+- **핵심 교훈:** 이 시뮬레이션의 고정 가격·마찰 조건($p_A = 0, p_B = 2{,}000$) 아래에서는 초기 시드가 임계 질량(약 30~35) 미만일 때 자생 성장하지 못하고 저균형으로 수렴한다. 반대로 초기 보조금(음수 가격·쿠폰 등)이나 **좁은 버티컬·지역 집중 GTM**으로 시드를 임계 질량 위로 밀어 올리면 자생 성장 궤도에 진입할 수 있다.
 
 ---
 
@@ -153,7 +153,7 @@ xychart-beta
 | 멀티호밍 확산 (중간 전환비용) | `17,000` | `57.0` | `814,684` | `-18.0%` |
 | **Personal Agent 매개 (낮은 전환비용)** | **`12,500`** | **`67.8`** | **`671,097`** | **`-32.5%`** |
 
-- **핵심 교훈:** Agent가 전환 비용을 낮춰 **상위 계층의 중개자**(Meta-intermediary) 역할을 하면, 기존 플랫폼의 수수료 마진은 구조적으로 압축된다.
+- **핵심 교훈:** Agent가 전환 비용을 낮춰 **상위 계층의 중개자**(Meta-intermediary) 역할을 하면, 기존 플랫폼의 수수료 마진은 구조적으로 압축될 수 있다. *(단, 위 `-32.5%` 수치는 설정된 전환 비용·네트워크 효과 파라미터 가정에 따른 시나리오 가설 결과이며, 실제 시장 예측치가 아니다.)*
 
 ---
 
@@ -243,6 +243,17 @@ xychart-beta
 4. **Evans & Schmalensee (2005)** — *The Industrial Organization of Markets with Two-Sided Platforms*, NBER Working Paper ([NBER](https://www.nber.org/papers/w11603))
 5. **OECD (2018)** — *Rethinking Antitrust Tools for Multi-Sided Platforms* ([보고서 PDF](https://www.oecd.org/content/dam/oecd/en/publications/reports/2018/04/rethinking-antitrust-tools-for-multi-sided-platforms_2a887a98/a013f740-en.pdf))
 6. **Kaiser & Wright (2006)** — *Price Structure in Two-Sided Markets: Evidence from the Magazine Industry*, IJIO ([논문 원문](https://www.sciencedirect.com/science/article/pii/S0167718705001013))
+
+### 다음 학습 주제로 이어지는 6대 연결 지도
+
+| 분야 | 핵심 질문 |
+|---|---|
+| **Platform Economics** | 시장의 수익 구조는 어떻게 형성되는가? |
+| **Mechanism Design** | 서로 다른 목적함수를 가진 참여자의 행동을 어떻게 유도하는가? |
+| **Game Theory** | 서로 다른 목적함수는 어떻게 전략적으로 상호작용하는가? |
+| **Dynamical Systems** | 시장은 언제 자생 성장하고 언제 붕괴하는가? |
+| **Change Point Detection** | 구조적 변화·변곡점을 어떻게 조기에 감지하는가? |
+| **Causal Inference** | 우리의 가격·보조금 개입이 실제로 효과가 있었는가? |
 
 ### 함께 연결하면 좋은 경제학 이론
 - **Mechanism Design (메커니즘 디자인):** 서로 다른 목적함수를 가진 참여자들이 원하는 행동을 하도록 규칙·보상 체계를 역설계하는 분야 (Agent Orchestration·서비스 기획과 직결)

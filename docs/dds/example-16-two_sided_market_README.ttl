@@ -12,7 +12,7 @@ doc:da-example-16-readme a dds:Document ;
         <https://example.org/data/component/da-example-16-readme/s5>,
         <https://example.org/data/component/da-example-16-readme/s55>,
         <https://example.org/data/component/da-example-16-readme/s64>,
-        <https://example.org/data/component/da-example-16-readme/s70> ;
+        <https://example.org/data/component/da-example-16-readme/s72> ;
     dds:usesDesignSystem design:PlanningSystem .
 
 <https://example.org/data/component/da-example-16-readme/code22> a dds:Component ;
@@ -118,7 +118,7 @@ doc:da-example-16-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-16-readme/l38-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** 임계 질량(약 30~35)을 넘지 못하면 어떤 보조금을 뿌려도 결국 0으로 수렴한다. 초기 GTM은 전체 시장에 얇게 뿌리기보다 **좁은 버티컬·지역에서 임계 질량을 먼저 돌파**하는 전략이 유리하다."@ko ;
+    dds:hasContent "**핵심 교훈:** 이 시뮬레이션의 고정 가격·마찰 조건($p_A = 0, p_B = 2{,}000$) 아래에서는 초기 시드가 임계 질량(약 30~35) 미만일 때 자생 성장하지 못하고 저균형으로 수렴한다. 반대로 초기 보조금(음수 가격·쿠폰 등)이나 **좁은 버티컬·지역 집중 GTM**으로 시드를 임계 질량 위로 밀어 올리면 자생 성장 궤도에 진입할 수 있다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -129,7 +129,7 @@ doc:da-example-16-readme a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/da-example-16-readme/l43-i1> a dds:Component ;
-    dds:hasContent "**핵심 교훈:** Agent가 전환 비용을 낮춰 **상위 계층의 중개자**(Meta-intermediary) 역할을 하면, 기존 플랫폼의 수수료 마진은 구조적으로 압축된다."@ko ;
+    dds:hasContent "**핵심 교훈:** Agent가 전환 비용을 낮춰 **상위 계층의 중개자**(Meta-intermediary) 역할을 하면, 기존 플랫폼의 수수료 마진은 구조적으로 압축될 수 있다. *(단, 위 `-32.5%` 수치는 설정된 전환 비용·네트워크 효과 파라미터 가정에 따른 시나리오 가설 결과이며, 실제 시장 예측치가 아니다.)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -219,48 +219,48 @@ doc:da-example-16-readme a dds:Document ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l68> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-example-16-readme/l68-i1>,
-        <https://example.org/data/component/da-example-16-readme/l68-i2>,
-        <https://example.org/data/component/da-example-16-readme/l68-i3> ;
+<https://example.org/data/component/da-example-16-readme/l70> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/l70-i1>,
+        <https://example.org/data/component/da-example-16-readme/l70-i2>,
+        <https://example.org/data/component/da-example-16-readme/l70-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-example-16-readme/l68-i1> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l70-i1> a dds:Component ;
     dds:hasContent "**Mechanism Design (메커니즘 디자인):** 서로 다른 목적함수를 가진 참여자들이 원하는 행동을 하도록 규칙·보상 체계를 역설계하는 분야 (Agent Orchestration·서비스 기획과 직결)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l68-i2> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l70-i2> a dds:Component ;
     dds:hasContent "**Game Theory · Market Design · Principal-Agent Theory:** 전략적 상호작용, 매칭 시장 설계, 위임 관계의 이해관계 충돌"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l68-i3> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l70-i3> a dds:Component ;
     dds:hasContent "**Industrial Organization · Attention Economy · Transaction Cost Economics:** 산업 경쟁 구조, 인지 자원 희소성, 중개 거래 비용"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l71> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-example-16-readme/l71-i1>,
-        <https://example.org/data/component/da-example-16-readme/l71-i2>,
-        <https://example.org/data/component/da-example-16-readme/l71-i3> ;
+<https://example.org/data/component/da-example-16-readme/l73> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/l73-i1>,
+        <https://example.org/data/component/da-example-16-readme/l73-i2>,
+        <https://example.org/data/component/da-example-16-readme/l73-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-example-16-readme/l71-i1> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l73-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** 양면시장은 서로 다른 집단($n_A, n_B$)이 교차 네트워크 효과($\\alpha_A, \\alpha_B$)로 묶여 있어, 총가격이 아니라 **가격 배분 구조**($p_A$ vs $p_B$)와 **임계 질량 돌파**가 시장의 성패를 가르는 구조다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l71-i2> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l73-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 두 집단의 가격 민감도와 교차 효과 방향(양/음)을 파악해 **Subsidy Side**(무료·저가)와 **Money Side**(과금)를 설계하고, 부정적 교차 효과(광고 피로)나 멀티호밍(전환비용 하락)에 따른 최적 균형을 시뮬레이션으로 점검한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-example-16-readme/l71-i3> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/l73-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** 단순 B2B2C 공급 구조를 양면시장으로 착각해 무료 보조금만 뿌리면 교차 네트워크 효과 없이 적자만 쌓이며, 반대로 양면시장에서 양쪽을 독립적으로 과금하면 시장 자체가 붕괴할 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -409,7 +409,7 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/da-example-16-readme/p69> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/p71> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
@@ -617,7 +617,8 @@ $$"""@ko ;
 <https://example.org/data/component/da-example-16-readme/s64> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-example-16-readme/s64-h>,
         <https://example.org/data/component/da-example-16-readme/s65>,
-        <https://example.org/data/component/da-example-16-readme/s67> ;
+        <https://example.org/data/component/da-example-16-readme/s67>,
+        <https://example.org/data/component/da-example-16-readme/s69> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
@@ -638,24 +639,35 @@ $$"""@ko ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/da-example-16-readme/s67> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-example-16-readme/l68>,
-        <https://example.org/data/component/da-example-16-readme/p69>,
-        <https://example.org/data/component/da-example-16-readme/s67-h> ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/s67-h>,
+        <https://example.org/data/component/da-example-16-readme/t68> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-example-16-readme/s67-h> a dds:Component ;
+    dds:hasContent "다음 학습 주제로 이어지는 6대 연결 지도"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-example-16-readme/s69> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/l70>,
+        <https://example.org/data/component/da-example-16-readme/p71>,
+        <https://example.org/data/component/da-example-16-readme/s69-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-example-16-readme/s69-h> a dds:Component ;
     dds:hasContent "함께 연결하면 좋은 경제학 이론"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/da-example-16-readme/s70> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-example-16-readme/l71>,
-        <https://example.org/data/component/da-example-16-readme/s70-h> ;
+<https://example.org/data/component/da-example-16-readme/s72> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/l73>,
+        <https://example.org/data/component/da-example-16-readme/s72-h> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/da-example-16-readme/s70-h> a dds:Component ;
+<https://example.org/data/component/da-example-16-readme/s72-h> a dds:Component ;
     dds:hasContent "6. [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -2524,6 +2536,129 @@ $$"""@ko ;
 
 <https://example.org/data/component/da-example-16-readme/t62-r7-c2> a dds:Component ;
     dds:hasContent "오케스트레이션 및 실행 수수료"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r2>,
+        <https://example.org/data/component/da-example-16-readme/t68-r3>,
+        <https://example.org/data/component/da-example-16-readme/t68-r4>,
+        <https://example.org/data/component/da-example-16-readme/t68-r5>,
+        <https://example.org/data/component/da-example-16-readme/t68-r6>,
+        <https://example.org/data/component/da-example-16-readme/t68-r7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-example-16-readme/t68-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r1-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r1-c1> a dds:Component ;
+    dds:hasContent "분야"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r1-c2> a dds:Component ;
+    dds:hasContent "핵심 질문"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r2-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r2-c1> a dds:Component ;
+    dds:hasContent "**Platform Economics**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r2-c2> a dds:Component ;
+    dds:hasContent "시장의 수익 구조는 어떻게 형성되는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r3-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r3-c1> a dds:Component ;
+    dds:hasContent "**Mechanism Design**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r3-c2> a dds:Component ;
+    dds:hasContent "서로 다른 목적함수를 가진 참여자의 행동을 어떻게 유도하는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r4-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r4-c1> a dds:Component ;
+    dds:hasContent "**Game Theory**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r4-c2> a dds:Component ;
+    dds:hasContent "서로 다른 목적함수는 어떻게 전략적으로 상호작용하는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r5-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r5-c1> a dds:Component ;
+    dds:hasContent "**Dynamical Systems**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r5-c2> a dds:Component ;
+    dds:hasContent "시장은 언제 자생 성장하고 언제 붕괴하는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r6-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r6-c2> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r6-c1> a dds:Component ;
+    dds:hasContent "**Change Point Detection**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r6-c2> a dds:Component ;
+    dds:hasContent "구조적 변화·변곡점을 어떻게 조기에 감지하는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-example-16-readme/t68-r7-c1>,
+        <https://example.org/data/component/da-example-16-readme/t68-r7-c2> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-example-16-readme/t68-r7-c1> a dds:Component ;
+    dds:hasContent "**Causal Inference**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-example-16-readme/t68-r7-c2> a dds:Component ;
+    dds:hasContent "우리의 가격·보조금 개입이 실제로 효과가 있었는가?"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

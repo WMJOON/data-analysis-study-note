@@ -225,7 +225,7 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s27-h> a dds:Component ;
-    dds:hasContent "Track 10. LLM · 에이전트 평가 통계 (`notes/01-concepts/10-eval_statistics/`) — *완료 (2/2)*"@ko ;
+    dds:hasContent "Track 10. LLM · 에이전트 평가 통계 (`notes/01-concepts/10-eval_statistics/`) — *완료 (3/3)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -1708,7 +1708,8 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
 <https://example.org/data/component/da-doc-01/t28> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-doc-01/t28-r1>,
         <https://example.org/data/component/da-doc-01/t28-r2>,
-        <https://example.org/data/component/da-doc-01/t28-r3> ;
+        <https://example.org/data/component/da-doc-01/t28-r3>,
+        <https://example.org/data/component/da-doc-01/t28-r4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -1792,6 +1793,34 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-01/t28-r3-c4> a dds:Component ;
+    dds:hasContent "완료"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t28-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-01/t28-r4-c1>,
+        <https://example.org/data/component/da-doc-01/t28-r4-c2>,
+        <https://example.org/data/component/da-doc-01/t28-r4-c3>,
+        <https://example.org/data/component/da-doc-01/t28-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-01/t28-r4-c1> a dds:Component ;
+    dds:hasContent "**03**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t28-r4-c2> a dds:Component ;
+    dds:hasContent "[데이터셋 분포 검증과 평가셋 크기 설계](../notes/01-concepts/10-eval_statistics/03-데이터셋_분포_검증과_평가셋_크기_설계.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t28-r4-c3> a dds:Component ;
+    dds:hasContent "테스트셋은 최소 몇 문항이 필요하고, 학습·운영 데이터셋 분포 이탈은 어떻게 검증하나?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t28-r4-c4> a dds:Component ;
     dds:hasContent "완료"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

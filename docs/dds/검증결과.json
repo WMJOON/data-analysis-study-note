@@ -1,6 +1,6 @@
 {
-  "total": 95,
-  "passed": 95,
+  "total": 96,
+  "passed": 96,
   "failed": 0,
   "design_system": "PlanningSystem",
   "lang": "ko",
@@ -327,6 +327,12 @@
       "source": "notes/01-concepts/10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md",
       "ttl": "docs/dds/T10-02-LLM_심판과_평가자_일치도_카파.ttl",
       "doc_id": "da-t10-02",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/10-eval_statistics/03-데이터셋_분포_검증과_평가셋_크기_설계.md",
+      "ttl": "docs/dds/T10-03-데이터셋_분포_검증과_평가셋_크기_설계.ttl",
+      "doc_id": "da-t10-03",
       "shacl": "PASS"
     },
     {

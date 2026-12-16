@@ -89,9 +89,10 @@
 | 2 | [02-그래프 신경망 (GNN) 직관](09-kg_ml/02-그래프_신경망_GNN_직관.md) | 메시지 패싱, GCN · GraphSAGE · GAT, Over-smoothing |
 | 3 | [03-온톨로지 × ML 하이브리드 파이프라인](09-kg_ml/03-온톨로지_ML_하이브리드_파이프라인.md) | OWL 추론·OWA 피처화, SHACL 정책 가드레일 결합 |
 
-## Track 10. LLM · 에이전트 평가 통계 (`10-eval_statistics/`, 2편)
+## Track 10. LLM · 에이전트 평가 통계 (`10-eval_statistics/`, 3편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
 | 1 | [01-모델 비교와 맥니마 검정 · 부트스트랩](10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) | 짝지은 문항 McNemar 검정, Paired Bootstrap 95% 신뢰구간 |
 | 2 | [02-LLM 심판과 평가자 일치도 (카파)](10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md) | Cohen's Kappa, Krippendorff's Alpha, LLM-as-a-Judge 편향 보정 |
+| 3 | [03-데이터셋 분포 검증과 평가셋 크기 설계](10-eval_statistics/03-데이터셋_분포_검증과_평가셋_크기_설계.md) | 검정력 분석(MDE·최소 문항 수), KS-검정, PSI 드리프트, 적대적 검증(AUC) |

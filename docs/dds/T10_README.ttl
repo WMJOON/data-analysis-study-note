@@ -61,7 +61,8 @@ doc:da-t10-readme a dds:Document ;
 <https://example.org/data/component/da-t10-readme/t3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r1>,
         <https://example.org/data/component/da-t10-readme/t3-r2>,
-        <https://example.org/data/component/da-t10-readme/t3-r3> ;
+        <https://example.org/data/component/da-t10-readme/t3-r3>,
+        <https://example.org/data/component/da-t10-readme/t3-r4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -128,6 +129,28 @@ doc:da-t10-readme a dds:Document ;
 
 <https://example.org/data/component/da-t10-readme/t3-r3-c3> a dds:Component ;
     dds:hasContent "불균형 데이터 단순 일치율 함정, Cohen's Kappa, Krippendorff's Alpha"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t10-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t10-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "[03. 데이터셋 분포 검증과 평가셋 크기 설계](03-데이터셋_분포_검증과_평가셋_크기_설계.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "검정력 분석(MDE·최소 문항 수), KS-검정, PSI 드리프트, 적대적 검증(AUC)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

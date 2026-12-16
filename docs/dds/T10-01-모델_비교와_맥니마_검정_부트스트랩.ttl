@@ -9,6 +9,7 @@ doc:da-t10-01 a dds:Document ;
         <https://example.org/data/component/da-t10-01/s18>,
         <https://example.org/data/component/da-t10-01/s2>,
         <https://example.org/data/component/da-t10-01/s26>,
+        <https://example.org/data/component/da-t10-01/s37>,
         <https://example.org/data/component/da-t10-01/s5>,
         <https://example.org/data/component/da-t10-01/s9> ;
     dds:usesDesignSystem design:PlanningSystem .
@@ -22,6 +23,17 @@ doc:da-t10-01 a dds:Document ;
     bar [0.141, 0.039, 0.021]
     line [0.05, 0.05, 0.05]"""@ko ;
     dds:hasOrder 7 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t10-01/code35> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "클래스 수(K)별 개별 검정 시 우연한 거짓 양성(p < 0.05) 1건 이상 발생 확률"
+    x-axis ["1개", "5개", "10개", "20개", "30개", "50개"]
+    y-axis "거짓 양성 확률 (%)" 0 --> 100
+    bar [5.0, 22.6, 40.1, 64.2, 78.5, 92.3]
+    line [5.0, 22.6, 40.1, 64.2, 78.5, 92.3]"""@ko ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/da-t10-01/l14> a dds:Component ;
@@ -75,25 +87,53 @@ doc:da-t10-01 a dds:Document ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t10-01/l27> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t10-01/l27-i1>,
-        <https://example.org/data/component/da-t10-01/l27-i2>,
-        <https://example.org/data/component/da-t10-01/l27-i3> ;
+<https://example.org/data/component/da-t10-01/l29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/l29-i1> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/da-t10-01/l27-i1> a dds:Component ;
+<https://example.org/data/component/da-t10-01/l29-i1> a dds:Component ;
+    dds:hasContent "2개 클래스의 이항계수 $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$는 $K$개 클래스의 **다항계수**(Multinomial Coefficient)로 일반화된다 (→ [01-이산_분포_성공_범주_빈도.md](../01-distributions/01-이산_분포_성공_범주_빈도.md))."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-01/l34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/l34-i1>,
+        <https://example.org/data/component/da-t10-01/l34-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t10-01/l34-i1> a dds:Component ;
+    dds:hasContent "**다중 비교 함정 (거짓 양성 폭발):** 클래스가 20개일 때 클래스마다 따로 `p-value`를 20번 재면, 아무 차이가 없어도 우연히 `p < 0.05`가 1개 이상 뜰 확률이 $1 - (1 - 0.05)^{20} \\approx \\mathbf{64\\%}$에 달한다. 개별 클래스 검정에는 반드시 **Bonferroni($\\alpha / K$)** 또는 **FDR(Benjamini-Hochberg)** 보정을 적용한다 (→ [05-상관_회귀_기초와_다중비교.md](../02-statistics/05-상관_회귀_기초와_다중비교.md))."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-01/l34-i2> a dds:Component ;
+    dds:hasContent "**희소 클래스 검정력 붕괴:** 전체 평가셋이 1,000문항이어도 클래스가 50개면 롱테일 클래스는 2~3문항뿐이다. 기대빈도 5 미만 셀이 늘어나 카이제곱 근사가 깨지고 개별 클래스 MDE가 30~50%p까지 벌어진다. 전체 요약은 **Macro-F1 Paired Bootstrap**으로 잡고, 희소 클래스는 상위 계층으로 묶어 집계하거나 표본을 보강해 검증한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t10-01/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/l38-i1>,
+        <https://example.org/data/component/da-t10-01/l38-i2>,
+        <https://example.org/data/component/da-t10-01/l38-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t10-01/l38-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** 같은 평가셋에서 두 모델/프롬프트를 비교할 때는 **대응표본 검정**(McNemar's Test / Paired Bootstrap)을 써야 문항 난이도 노이즈를 상쇄해 검정력을 높일 수 있다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t10-01/l27-i2> a dds:Component ;
+<https://example.org/data/component/da-t10-01/l38-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 0/1 정오답은 **맥니마 검정($b+c<25$면 정확 이항검정)**, 연속 점수·NDCG·1~5점 척도는 **페어드 부트스트랩 95% CI**로 판정한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/da-t10-01/l27-i3> a dds:Component ;
+<https://example.org/data/component/da-t10-01/l38-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** 50문항짜리 평가셋에서 정답률 `+4%p`(2문항 차이)만으로 “성능 향상”이라 보고하면 대부분 노이즈다. 항상 부트스트랩 구간 폭을 함께 표기한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -107,7 +147,7 @@ parent: "../../../docs/01-학습_로드맵.md"
 next: "[02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md)"
 estimated_time: 20분
 status: active
-updated: 2026-12-11
+updated: 2026-12-16
 tags: [학습자료, 데이터분석, LLM평가, Evals, 맥니마검정, McNemar, 부트스트랩, Bootstrap]
 ---"""@ko ;
     dds:hasOrder 1 ;
@@ -163,9 +203,26 @@ $$"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
+<https://example.org/data/component/da-t10-01/p27> a dds:Component ;
+    dds:hasContent "분류 대상이 2개(정답/오답)에서 $K$개(예: 10~100개 의도 분류·카테고리 분류)로 늘어나면 분포·검정 도구·실무 함정이 함께 확장된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
 <https://example.org/data/component/da-t10-01/p3> a dds:Component ;
     dds:hasContent "> **트랙:** Track 12. LLM · 에이전트 평가의 통계학 · **소요 시간:** 약 20분 · **다음:** [02-LLM 심판과 평가자 일치도: Cohen's Kappa · Krippendorff's Alpha](02-LLM_심판과_평가자_일치도_카파.md) · **실습 예제:** [06-평가통계 예제](../../02-examples/06-eval_mcnemar_kappa/README.md) · **연결 사례:** [사례 03. RAG · 에이전트 Eval 검증 사례](../../03-cases/03-rag_eval/README.md) · **비교표:** [1. 통계 검정 (빈도주의 · 베이즈 · LLM Eval)](../../../docs/03-알고리즘_특성별_비교표.md#1-통계-검정-빈도주의--베이즈--llm-eval)"@ko ;
     dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-01/p30> a dds:Component ;
+    dds:hasContent """$$
+\\binom{n}{x_1, x_2, \\dots, x_K} = \\frac{n!}{x_1! x_2! \\cdots x_K!} \\qquad (x_1 + x_2 + \\cdots + x_K = n)
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t10-01/p36> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t10-01/p4> a dds:Component ;
@@ -231,13 +288,63 @@ $$"""@ko ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/da-t10-01/s26> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/da-t10-01/l27>,
-        <https://example.org/data/component/da-t10-01/s26-h> ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/p27>,
+        <https://example.org/data/component/da-t10-01/s26-h>,
+        <https://example.org/data/component/da-t10-01/s28>,
+        <https://example.org/data/component/da-t10-01/s31>,
+        <https://example.org/data/component/da-t10-01/s33> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-t10-01/s26-h> a dds:Component ;
-    dds:hasContent "1.4 [3축 지식 정리]"@ko ;
+    dds:hasContent "1.4 클래스가 많아질 때($K$개 다중 클래스)의 모델 비교와 2대 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-01/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/l29>,
+        <https://example.org/data/component/da-t10-01/p30>,
+        <https://example.org/data/component/da-t10-01/s28-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-01/s28-h> a dds:Component ;
+    dds:hasContent "① 조합·분포의 확장: 이항 → 다항"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-01/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/s31-h>,
+        <https://example.org/data/component/da-t10-01/t32> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-01/s31-h> a dds:Component ;
+    dds:hasContent "② 다중 클래스에서 모델 A vs B 비교 3가지 전략"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-01/s33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/code35>,
+        <https://example.org/data/component/da-t10-01/l34>,
+        <https://example.org/data/component/da-t10-01/p36>,
+        <https://example.org/data/component/da-t10-01/s33-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-01/s33-h> a dds:Component ;
+    dds:hasContent "③ 클래스가 많을 때 반드시 막아야 할 2대 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t10-01/s37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/l38>,
+        <https://example.org/data/component/da-t10-01/s37-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t10-01/s37-h> a dds:Component ;
+    dds:hasContent "1.5 [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -390,5 +497,101 @@ $$"""@ko ;
 <https://example.org/data/component/da-t10-01/t11-r4-c4> a dds:Component ;
     dds:hasContent "**100**"@ko ;
     dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/t32-r1>,
+        <https://example.org/data/component/da-t10-01/t32-r2>,
+        <https://example.org/data/component/da-t10-01/t32-r3>,
+        <https://example.org/data/component/da-t10-01/t32-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t10-01/t32-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/t32-r1-c1>,
+        <https://example.org/data/component/da-t10-01/t32-r1-c2>,
+        <https://example.org/data/component/da-t10-01/t32-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-01/t32-r1-c1> a dds:Component ;
+    dds:hasContent "전략"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r1-c2> a dds:Component ;
+    dds:hasContent "방법"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r1-c3> a dds:Component ;
+    dds:hasContent "언제 쓰나"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/t32-r2-c1>,
+        <https://example.org/data/component/da-t10-01/t32-r2-c2>,
+        <https://example.org/data/component/da-t10-01/t32-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-01/t32-r2-c1> a dds:Component ;
+    dds:hasContent "**1. 정오답(Top-1) 축소**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r2-c2> a dds:Component ;
+    dds:hasContent "각 문항을 “정답(1) / 오답(0)”으로 바꿔 **맥니마 검정** 그대로 적용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r2-c3> a dds:Component ;
+    dds:hasContent "전체 정확도(Accuracy) 개선 여부만 빠르게 판정할 때"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/t32-r3-c1>,
+        <https://example.org/data/component/da-t10-01/t32-r3-c2>,
+        <https://example.org/data/component/da-t10-01/t32-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-01/t32-r3-c1> a dds:Component ;
+    dds:hasContent "**2. Stuart-Maxwell 검정**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r3-c2> a dds:Component ;
+    dds:hasContent "맥니마 검정의 $K \\times K$ 확장 — 두 모델의 **클래스별 예측 분포 전체**가 달라졌는지 검정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r3-c3> a dds:Component ;
+    dds:hasContent "정확도는 비슷한데 특정 클래스로 예측이 쏠렸는지 확인할 때"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t10-01/t32-r4-c1>,
+        <https://example.org/data/component/da-t10-01/t32-r4-c2>,
+        <https://example.org/data/component/da-t10-01/t32-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t10-01/t32-r4-c1> a dds:Component ;
+    dds:hasContent "**3. Macro-F1 Paired Bootstrap**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r4-c2> a dds:Component ;
+    dds:hasContent "테스트셋을 복원추출해 `Macro-F1(B) - Macro-F1(A)`의 95% 신뢰구간 산출"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t10-01/t32-r4-c3> a dds:Component ;
+    dds:hasContent "클래스 불균형이 심하거나 희소 클래스 성능까지 공정하게 볼 때 **(실무 최다 사용)**"@ko ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

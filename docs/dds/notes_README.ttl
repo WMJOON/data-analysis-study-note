@@ -77,7 +77,7 @@ doc:da-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-notes-readme/t3-r2-c2> a dds:Component ;
-    dds:hasContent "14개 트랙 · 48편 (Track 11·13·14 작성 예정 21편)"@ko ;
+    dds:hasContent "11개 트랙 · 48편"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

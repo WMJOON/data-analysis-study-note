@@ -1,8 +1,8 @@
-# Track 12. 관리회계와 재무 모델링 (`12-managerial_accounting/`)
+# Track 11. 관리회계와 재무 모델링 (`11-managerial_accounting/`)
 
-> [개념 노트 전체 목차](../README.md) · **이전:** [Track 11. 미시경제학](../11-microeconomics/README.md) · **다음:** [Track 13. 경영과학과 운영연구](../13-operations_research/README.md)
+> [개념 노트 전체 목차](../README.md) · **이전:** [Track 10. LLM · 에이전트 평가 통계](../10-eval_statistics/README.md)
 >
-> 제품 성과를 기업의 매출·비용·이익·현금으로 변환하는 트랙입니다. 비즈니스 모델링 4트랙(11~14) 중 **가장 먼저** 공부하기를 권합니다.
+> 제품 성과를 기업의 매출·비용·이익·현금으로 변환하는 트랙입니다. 미시경제학·경영과학·사업 전략은 별도 트랙 대신 실습 예제(16·17, 22~26) 안에서 문제와 함께 다룹니다.
 
 ## 수록 노트
 

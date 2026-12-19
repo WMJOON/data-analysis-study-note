@@ -1,0 +1,225 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t11-readme a dds:Document ;
+    skos:prefLabel "Track 11. 미시경제학 (`11-microeconomics/`) — *작성 예정 (0/6)*"@ko ;
+    dds:hasComponent <https://example.org/data/component/da-t11-readme/p1>,
+        <https://example.org/data/component/da-t11-readme/s2>,
+        <https://example.org/data/component/da-t11-readme/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t11-readme/l5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/l5-i1>,
+        <https://example.org/data/component/da-t11-readme/l5-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t11-readme/l5-i1> a dds:Component ;
+    dds:hasContent "[예제 16 — 양면시장 시뮬레이션](../../02-examples/16-two_sided_market/README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t11-readme/l5-i2> a dds:Component ;
+    dds:hasContent "예정 실습: 22 Pricing Optimization(가격탄력성 추정, 최적 가격 산출)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t11-readme/p1> a dds:Component ;
+    dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 10. LLM · 에이전트 평가 통계](../10-eval_statistics/README.md) · **다음:** [Track 12. 관리회계와 재무 모델링](../12-managerial_accounting/README.md)
+>
+> 사업 모델을 지탱하는 고객·공급자·기업의 경제적 행동을 이해하는 트랙입니다. 학습 우선순위 2."""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t11-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/s2-h>,
+        <https://example.org/data/component/da-t11-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t11-readme/s2-h> a dds:Component ;
+    dds:hasContent "작성 예정 노트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t11-readme/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/l5>,
+        <https://example.org/data/component/da-t11-readme/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t11-readme/s4-h> a dds:Component ;
+    dds:hasContent "연결 실습"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t11-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r1>,
+        <https://example.org/data/component/da-t11-readme/t3-r2>,
+        <https://example.org/data/component/da-t11-readme/t3-r3>,
+        <https://example.org/data/component/da-t11-readme/t3-r4>,
+        <https://example.org/data/component/da-t11-readme/t3-r5>,
+        <https://example.org/data/component/da-t11-readme/t3-r6>,
+        <https://example.org/data/component/da-t11-readme/t3-r7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t11-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r1-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r1-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "번호"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "노트"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "다룰 핵심 내용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r2-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r2-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "01. 효용과 소비자 선택"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "한계효용, 무차별곡선, 예산제약"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r3-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r3-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "02. 수요와 공급"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "시장균형, 가격탄력성, 교차탄력성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r4-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r4-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "3"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "03. 생산과 비용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "한계비용, 평균비용, 규모의 경제"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r5-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r5-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r5-c1> a dds:Component ;
+    dds:hasContent "4"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r5-c2> a dds:Component ;
+    dds:hasContent "04. 시장구조"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r5-c3> a dds:Component ;
+    dds:hasContent "완전경쟁, 독점, 과점, HHI"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r6-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r6-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r6-c1> a dds:Component ;
+    dds:hasContent "5"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r6-c2> a dds:Component ;
+    dds:hasContent "05. 가격 전략"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r6-c3> a dds:Component ;
+    dds:hasContent "소비자잉여, 가격차별, WTP"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t11-readme/t3-r7-c1>,
+        <https://example.org/data/component/da-t11-readme/t3-r7-c2>,
+        <https://example.org/data/component/da-t11-readme/t3-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t11-readme/t3-r7-c1> a dds:Component ;
+    dds:hasContent "6"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r7-c2> a dds:Component ;
+    dds:hasContent "06. 플랫폼 경제학"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t11-readme/t3-r7-c3> a dds:Component ;
+    dds:hasContent "네트워크 효과, 교차보조, 임계 질량"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

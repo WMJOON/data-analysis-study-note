@@ -1,6 +1,6 @@
 {
-  "total": 98,
-  "passed": 98,
+  "total": 109,
+  "passed": 109,
   "failed": 0,
   "design_system": "PlanningSystem",
   "lang": "ko",
@@ -591,6 +591,72 @@
       "source": "notes/README.md",
       "ttl": "docs/dds/notes_README.ttl",
       "doc_id": "da-notes-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/01-재무제표의_구조.md",
+      "ttl": "docs/dds/T12-01-재무제표의_구조.ttl",
+      "doc_id": "da-t12-01",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/02-원가_구조.md",
+      "ttl": "docs/dds/T12-02-원가_구조.ttl",
+      "doc_id": "da-t12-02",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/03-CVP_분석.md",
+      "ttl": "docs/dds/T12-03-CVP_분석.ttl",
+      "doc_id": "da-t12-03",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/04-원가_배분과_ABC.md",
+      "ttl": "docs/dds/T12-04-원가_배분과_ABC.ttl",
+      "doc_id": "da-t12-04",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/05-단위경제성.md",
+      "ttl": "docs/dds/T12-05-단위경제성.ttl",
+      "doc_id": "da-t12-05",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/06-투자_타당성.md",
+      "ttl": "docs/dds/T12-06-투자_타당성.ttl",
+      "doc_id": "da-t12-06",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/07-재무_예측.md",
+      "ttl": "docs/dds/T12-07-재무_예측.ttl",
+      "doc_id": "da-t12-07",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/11-microeconomics/README.md",
+      "ttl": "docs/dds/T11_README.ttl",
+      "doc_id": "da-t11-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/12-managerial_accounting/README.md",
+      "ttl": "docs/dds/T12_README.ttl",
+      "doc_id": "da-t12-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/13-operations_research/README.md",
+      "ttl": "docs/dds/T13_README.ttl",
+      "doc_id": "da-t13-readme",
+      "shacl": "PASS"
+    },
+    {
+      "source": "notes/01-concepts/14-business_strategy/README.md",
+      "ttl": "docs/dds/T14_README.ttl",
+      "doc_id": "da-t14-readme",
       "shacl": "PASS"
     }
   ]

@@ -2,7 +2,7 @@
 
 > **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습_로드맵.md) · [분석기법 용어 사전](../../docs/02-분석기법_용어사전.md) · [알고리즘 특성별 비교표](../../docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](../../docs/04-알고리즘_파라미터_가이드.md)
 >
-> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **40편** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 순서대로 정리했습니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
+> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **41편** + `Track 11 ~ Track 14` 비즈니스 모델링 이론 **7편 작성 / 28편 계획** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 쌓은 뒤, 미시경제학·관리회계·경영과학·사업 전략으로 **통계적 근거를 사업적 의사결정으로 전환**합니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
 
 ---
 
@@ -96,3 +96,44 @@
 | 1 | [01-모델 비교와 맥니마 검정 · 부트스트랩](10-eval_statistics/01-모델_비교와_맥니마_검정_부트스트랩.md) | 짝지은 문항 McNemar 검정, Paired Bootstrap 95% 신뢰구간 |
 | 2 | [02-LLM 심판과 평가자 일치도 (카파)](10-eval_statistics/02-LLM_심판과_평가자_일치도_카파.md) | Cohen's Kappa, Krippendorff's Alpha, LLM-as-a-Judge 편향 보정 |
 | 3 | [03-데이터셋 분포 검증과 평가셋 크기 설계](10-eval_statistics/03-데이터셋_분포_검증과_평가셋_크기_설계.md) | 검정력 분석(MDE·최소 문항 수), KS-검정, PSI 드리프트, 적대적 검증(AUC) |
+
+---
+
+# 비즈니스 모델링 트랙 (Track 11 ~ 14)
+
+> 통계·ML 트랙이 "무엇이 일어났고 무엇이 일어날까"에 답한다면, 이 4개 트랙은 "그래서 얼마를 벌고, 무엇을 선택해야 하나"에 답합니다. 학습 순서는 **Track 12 → 11 → 13 → 14**를 권합니다.
+
+```mermaid
+flowchart LR
+    S["데이터·통계<br/>Track 1~5<br/>관측·추정·인과 검증"] --> D
+    M["머신러닝·AI<br/>Track 6~10<br/>예측·분류·평가"] --> D
+    E["미시경제학<br/>Track 11<br/>수요·공급·가격"] --> D
+    A["관리회계·재무<br/>Track 12<br/>원가·수익성·투자"] --> D
+    O["경영과학<br/>Track 13<br/>최적화·자원 배분"] --> D
+    B["사업 전략<br/>Track 14<br/>시장·경쟁·가치 이동"] --> D
+    D["Business Decision Making<br/>통계적 근거 → 사업적 의사결정"]
+```
+
+## Track 11. 미시경제학 (`11-microeconomics/`, 작성 예정 0/6)
+
+[트랙 안내](11-microeconomics/README.md) — 효용과 소비자 선택 · 수요와 공급(가격·교차탄력성) · 생산과 비용 · 시장구조(HHI) · 가격 전략(WTP·가격차별) · 플랫폼 경제학 *(연결 실습: [예제 16 양면시장](../02-examples/16-two_sided_market/README.md))*
+
+## Track 12. 관리회계와 재무 모델링 (`12-managerial_accounting/`, 7편) — 최우선
+
+| 번호 | 노트 | 다루는 핵심 내용 |
+|---|---|---|
+| 1 | [01-재무제표의 구조](12-managerial_accounting/01-재무제표의_구조.md) | 손익계산서·재무상태표·현금흐름표, 발생주의 vs 현금주의, 선수수익 |
+| 2 | [02-원가 구조](12-managerial_accounting/02-원가_구조.md) | 고정비·변동비·계단식 고정비, 직접비·간접비, 관련원가·매몰원가·기회비용 |
+| 3 | [03-CVP 분석](12-managerial_accounting/03-CVP_분석.md) | 공헌이익, 손익분기점, 안전한계, 영업레버리지(DOL) |
+| 4 | [04-원가 배분과 ABC](12-managerial_accounting/04-원가_배분과_ABC.md) | 활동기준원가계산, Cost Driver, 요금제별 수익성 왜곡 |
+| 5 | [05-단위경제성](12-managerial_accounting/05-단위경제성.md) | 공헌이익 기준 LTV, 할인 LTV, LTV/CAC, CAC 회수기간 |
+| 6 | [06-투자 타당성](12-managerial_accounting/06-투자_타당성.md) | ROI·NPV·IRR·회수기간, NPV vs IRR 충돌 |
+| 7 | [07-재무 예측](12-managerial_accounting/07-재무_예측.md) | Driver-based Modeling, 민감도·시나리오 분석 |
+
+## Track 13. 경영과학과 운영연구 (`13-operations_research/`, 작성 예정 0/8)
+
+[트랙 안내](13-operations_research/README.md) — 최적화 문제의 구조 · 선형계획법(쌍대성·잠재가격) · 정수계획법(MILP) · 비선형 최적화(KKT) · 다목적 최적화(파레토) · 대기행렬(Little's Law·M/M/c) · 의사결정 이론(EVPI·EVSI) · 시스템 다이내믹스 *(연결 실습: [예제 17 서비스 자원 배분](../02-examples/17-service_resource_allocation/README.md))*
+
+## Track 14. 사업 전략과 경제적 가치 (`14-business_strategy/`, 작성 예정 0/7)
+
+[트랙 안내](14-business_strategy/README.md) — 가치 창출과 가치 획득 · 비즈니스 모델 분류 · 가치사슬과 이익 풀 · 가치 이동 · 경쟁우위 · TAM·SAM·SOM · 유인 구조(주인-대리인·메커니즘 디자인)

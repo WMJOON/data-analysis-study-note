@@ -1,4 +1,4 @@
-# 꼬리 질문 · 개념 점검 (`notes/04-follow_up_questions/`)
+# 꼬리 질문 · 개념 점검 (`notes/04-questions/`)
 
 > **상위 목차:** [notes/README.md](../README.md) · [루트 README.md](../../README.md) · [개념 노트](../01-concepts/README.md)
 

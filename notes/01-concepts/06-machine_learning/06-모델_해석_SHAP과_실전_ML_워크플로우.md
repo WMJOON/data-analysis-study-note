@@ -43,8 +43,13 @@ $$
 각 피처 $j$의 기여도 $\phi_j$(섀플리 값)는 **가능한 모든 피처 부분집합 $S$에 피처 $j$를 새로 넣었을 때 예측이 얼마나 변하는지**를 가중 평균한 값이다:
 
 $$
-\phi_j = \sum_{S \subseteq F \setminus \lbrace j\rbrace } \frac{|S|! (|F| - |S| - 1)!}{|F|!}\left[f(S \cup \lbrace j\rbrace ) - f(S)\right]
+\phi_j = \sum_{S \subseteq F \setminus \lbrace j \rbrace} \frac{|S|! (|F| - |S| - 1)!}{|F|!} \left[f(S \cup \lbrace j \rbrace) - f(S)\right]
 $$
+
+- $F$, $|F|$: 전체 피처 집합과 그 개수 ($|F| = p$)
+- $S \subseteq F \setminus \lbrace j \rbrace$: 전체 피처 집합 $F$에서 **피처 $j$를 제외한(차집합 $\setminus$)** 나머지 피처들의 모든 부분집합 (빈 집합 $\emptyset$ 포함)
+- $f(S \cup \lbrace j \rbrace) - f(S)$: 부분집합 $S$에 피처 $j$를 새로 합류($\cup$)시켰을 때의 **한계 기여도** (예측값 변화량)
+- $\frac{|S|! (|F| - |S| - 1)!}{|F|!}$: 전체 피처 투입 순서($|F|!$) 중 조합 $S$ 다음에 $j$가 등장할 비율 (조합 가중치)
 
 ### 개별 고객 1명의 SHAP 분해 예시 (이탈 확률 예측)
 - 전체 고객 평균 이탈률(기준선 $\phi_0$): **20%**

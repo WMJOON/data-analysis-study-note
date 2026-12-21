@@ -1,4 +1,4 @@
-# 학습 의문 · 개념 점검 (`notes/04-questions/`)
+# 꼬리 질문 · 개념 점검 (`notes/04-follow_up_questions/`)
 
 > **상위 목차:** [notes/README.md](../README.md) · [루트 README.md](../../README.md) · [개념 노트](../01-concepts/README.md)
 
@@ -11,6 +11,7 @@
 | 번호 | 의문 · 점검 주제 | 연결 본문 |
 |---|---|---|
 | 1 | [01. Delta Adjustment는 $\varepsilon$-$\delta$ 논법과 비슷한가?](01-델타_조정_vs_엡실론_델타.md) | [Track 6-07 결측치 메커니즘과 보완 기술](../01-concepts/06-machine_learning/07-결측치_메커니즘과_보완_기술.md) |
+| 2 | [02. 카디널리티(Cardinality)와 고카디널리티 변수 편향](02-카디널리티와_고카디널리티_변수_편향.md) | [Track 6-05 피처 엔지니어링과 전처리](../01-concepts/06-machine_learning/05-피처_엔지니어링과_전처리.md) |
 
 ---
 

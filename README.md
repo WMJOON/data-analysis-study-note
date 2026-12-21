@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.9.0` · **구성:** 개념 노트 14트랙 49편 (통계·ML 10트랙 42편 + 비즈니스 모델링 4트랙 중 Track 12 7편) · 실습·지표 예제 17개 폴더(Python 18종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · 학습 의문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.9.0` · **구성:** 개념 노트 14트랙 49편 (통계·ML 10트랙 42편 + 비즈니스 모델링 4트랙 중 Track 12 7편) · 실습·지표 예제 17개 폴더(Python 18종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · 꼬리 질문 `04-follow_up_questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
 
@@ -66,7 +66,7 @@ data-analysis-study-note/
     │   ├── 13-metric_design/ #   프로덕트 지표 체계 설계 (3편)
     │   └── 14-review/        #   SQL · 파이썬 분석 결과 리뷰 체크리스트 (1편)
     ├── 03-cases/             # 실무 통합 사례집 (4종 · 글 + 원문 링크 + 실행 스크립트)
-    └── 04-questions/         # 학습 의문 · 개념 경계 비교 · 꼬리 질문 Q&A
+    └── 04-follow_up_questions/ # 꼬리 질문 · 개념 경계 비교 · 직관 점검 Q&A
 ```
 
 ---
@@ -78,14 +78,14 @@ data-analysis-study-note/
 | **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~14 전체 49편 상세 목차 (확률분포 → 통계 → … → LLM Eval → 미시경제학 · 관리회계 · 경영과학 · 사업 전략) |
 | **실습·지표 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | Python 실행 실습 14개 폴더(18종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편) |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
-| **학습 의문** | [notes/04-questions/README.md](notes/04-questions/README.md) | 공부 중 떠오른 꼬리 질문 · 개념 경계 비교 · 직관 점검 Q&A |
+| **꼬리 질문** | [notes/04-follow_up_questions/README.md](notes/04-follow_up_questions/README.md) | 공부 중 떠오른 꼬리 질문 · 개념 경계 비교 · 직관 점검 Q&A |
 | **레퍼런스** | [로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md) | 전체 학습 순서, 기법 용어, 13영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |
 | **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`109/109 PASS`) |
 
 ---
 
 > **릴리스 이력:**
-> - `v0.9.0` (2026-12-21) — Track 6-07(**결측치 메커니즘과 보완 기술**: MCAR·MAR·MNAR 진단 한계, MICE·다중 대치·Rubin's Rules 구분, 구조적 결측 `N/A` vs OWA, 결측 패턴 분석, Delta Adjustment MNAR 민감도 분석, GBDT 라이브러리별 Native 처리 차이, 비상장기업 재무데이터 시장 규모 추정 사례) 신설 및 [알고리즘 특성별 비교표](docs/03-알고리즘_특성별_비교표.md) 보강, 학습 의문·개념 점검 계층 **`notes/04-questions/`** 신설(`01-델타_조정_vs_엡실론_델타.md`).
+> - `v0.9.0` (2026-12-21) — Track 6-07(**결측치 메커니즘과 보완 기술**: MCAR·MAR·MNAR 진단 한계, MICE·다중 대치·Rubin's Rules 구분, 구조적 결측 `N/A` vs OWA, 결측 패턴 분석, Delta Adjustment MNAR 민감도 분석, GBDT 라이브러리별 Native 처리 차이, 비상장기업 재무데이터 시장 규모 추정 사례) 신설 및 [알고리즘 특성별 비교표](docs/03-알고리즘_특성별_비교표.md) 보강, 꼬리 질문·개념 점검 계층 **`notes/04-follow_up_questions/`** 신설(`01-델타_조정_vs_엡실론_델타.md`).
 > - `v0.8` (2026-12-20) — 비즈니스 모델링 4트랙(Track 11 미시경제학 · 12 관리회계와 재무 모델링 · 13 경영과학 · 14 사업 전략, 28편) 구조 신설 및 **Track 12 7편 작성**(재무제표 · 원가 구조 · CVP · ABC · 단위경제성 · 투자 타당성 · 재무 예측), 기존 통계 트랙 보강 계획과 프로덕트 분석 실습 18~24 계획을 로드맵에 반영, 개념 노트 수 표기 불일치(40·41·42편) 정정, DDS/SHACL `109/109 PASS`.
 > - `v0.7` (2026-12-16) — Track 2-02(`p-value`) 직관(놀람 지수)·이항/Z-검정 손계산·조합 기호($\binom{n}{k} = {}_n\text{C}_k$)·`xychart-beta` 2종 보강, Track 10-01(`모델 비교`) 다중 클래스($K$개) 확장(Stuart-Maxwell·Macro-F1 Bootstrap·2대 함정) 추가, Track 10-03(`데이터셋 분포 검증과 평가셋 크기 설계`: MDE·KS·PSI·적대적 검증) 신설, 실습 예제 `16-two_sided_market`(양면시장 경제학 · 가격 구조 · 광고 피로 · 임계 질량 · Agent 멀티호밍 · CUSUM 위기 조기 감지 시뮬레이션 5종) 신설, DDS/SHACL `97/97 PASS`.
 > - `v0.6` (2026-12-15) — Track 8에 **추천 시스템 알고리즘 지도**(`08-advanced/05`) 신설(협업·콘텐츠 기반 필터링, 행렬 분해·FM, Learning to Rank, Two-Tower, 순차 추천, 문맥 밴딧, 후보 생성→랭킹→리랭킹 구조, **리랭킹 상세(MMR 계산 예제·하드/소프트 제약·평가)**, 공부 순서), 실습 예제 `15-monte_carlo`(몬테카를로 사업 수익성 시뮬레이션) 추가, DDS/SHACL `95/95 PASS`.

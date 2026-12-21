@@ -1,0 +1,2316 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-t06-07 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-t06-07/p1>,
+        <https://example.org/data/component/da-t06-07/s11>,
+        <https://example.org/data/component/da-t06-07/s19>,
+        <https://example.org/data/component/da-t06-07/s2>,
+        <https://example.org/data/component/da-t06-07/s5>,
+        <https://example.org/data/component/da-t06-07/s50>,
+        <https://example.org/data/component/da-t06-07/s60>,
+        <https://example.org/data/component/da-t06-07/s66>,
+        <https://example.org/data/component/da-t06-07/s84>,
+        <https://example.org/data/component/da-t06-07/s87>,
+        <https://example.org/data/component/da-t06-07/s92> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-t06-07/code17> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    S["결측치 발견"] --> Q0{"1. 데이터 정합성 점검<br>수집 버그 · 구조적 비해당(N/A)인가?"}
+    Q0 -->|"수집 버그"| A0["원천 파이프라인 복구"]
+    Q0 -->|"구조적 비해당 (N/A)"| A1["대치 대상 제외<br>(별도 상태·설계로 분리)"]
+    Q0 -->|"자연 결측 (미확인)"| Q1{"2. 분석 목적 구분"}
+
+    Q1 -->|"예측 (ML)"| Q2{"사용 모델 특성"}
+    Q2 -->|"GBDT 트리 계열"| A2["Native NaN 처리 우선 검증<br>(라이브러리별 방식 확인)<br>+ 필요 시 is_missing 플래그"]
+    Q2 -->|"선형 · 신경망 · 거리 기반"| A3["is_missing 플래그 검토<br>+ CV Pipeline 내부 대치"]
+
+    Q1 -->|"통계 추론 (검정 · 회귀 · 인과)"| A4["① MCAR 가능성 검토<br>(패턴 · 공변량 균형 점검)"]
+    A4 --> A5["② MAR 가정하에 주 분석<br>(다중 대치 MI + Rubin's Rules<br>또는 FIML · IPW)"]
+    A5 --> A6["③ MNAR 가능성 민감도 분석<br>(Delta Adjustment 등으로<br>결론 강건성 확인)"]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/da-t06-07/l16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l16-i1>,
+        <https://example.org/data/component/da-t06-07/l16-i2>,
+        <https://example.org/data/component/da-t06-07/l16-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l16-i1> a dds:Component ;
+    dds:hasContent "**Little's MCAR 검정의 한계:** MCAR 가설을 기각하거나 기각하지 못하는 결과만 제공할 뿐, MCAR가 기각되었다고 해서 MAR가 자동으로 증명되는 것은 아니다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l16-i2> a dds:Component ;
+    dds:hasContent "**결측 예측 모델의 한계:** 결측 플래그 $M_j \\in \\{0, 1\\}$를 다른 관측 변수들로 예측해 보았을 때 예측력이 높으면 MCAR에 반하는 증거가 될 수 있다. *(단, 특정 AUC 기준값 같은 보편적 통계 판정선은 존재하지 않는다.)*"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l16-i3> a dds:Component ;
+    dds:hasContent "**MAR vs MNAR 판별 불가:** 비어 있는 진짜 값 $X_{\\text{mis}}$를 관측하지 못하므로, **관측 데이터만으로는 MAR와 MNAR를 구분할 수 없다.** 따라서 MAR는 “증명된 사실”이 아니라 **분석을 위한 작동 가정(working assumption)** 이며, 수집 프로세스·도메인 지식과 **MNAR 민감도 분석**을 반드시 함께 두어야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l22-i1>,
+        <https://example.org/data/component/da-t06-07/l22-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l22-i1> a dds:Component ;
+    dds:hasContent "**Listwise Deletion (완전 사례 분석):** 결측이 있는 행을 제거한다. **MCAR 가정하에서는 결측률이 높더라도 추정치의 불편성(unbiasedness) 자체는 유지**될 수 있다. 다만 결측률이 커질수록 표본 손실과 추정 효율(검정력) 저하가 심해지고, MAR·MNAR에서는 선택 편향이 발생한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l22-i2> a dds:Component ;
+    dds:hasContent "**Pairwise Deletion (쌍별 삭제):** 분석에 쓰는 변수 쌍만 관측된 행을 사용한다. 행 손실은 줄지만 변수 쌍마다 표본 크기가 달라져 공분산 행렬이 양정치(Positive Definite) 조건을 깨뜨릴 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l24-i1>,
+        <https://example.org/data/component/da-t06-07/l24-i2>,
+        <https://example.org/data/component/da-t06-07/l24-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l24-i1> a dds:Component ;
+    dds:hasContent "**수치형:** 평균, 중앙값(꼬리가 긴 분포), 또는 도메인 상수."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l24-i2> a dds:Component ;
+    dds:hasContent "**범주형:** 최빈값(Mode) 또는 **`\"Unknown\"` / `\"Missing\"` 별도 범주 신설** *(범주형에서는 최빈값 덮어쓰기보다 별도 범주 신설이 정보 손실이 적은 경우가 많다)*."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l24-i3> a dds:Component ;
+    dds:hasContent "**결측 지시자 (`is_missing = 1/0`):** 결측 여부 이진 컬럼을 함께 추가해 모델이 “관측된 중앙값”과 “대치된 중앙값”을 구분하도록 돕는다. *(예측 모델에서 유용하지만, 결측 플래그만으로 MNAR 편향이 해결되지는 않는다.)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l29-i1>,
+        <https://example.org/data/component/da-t06-07/l29-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l29-i1> a dds:Component ;
+    dds:hasContent "MICE는 원래 **다중 대치(MI)** 를 수행하는 대표적 방법이지만, 연쇄방정식 절차로 결측값을 **한 번만 채우는 단일 대치 구현**도 가능하다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l29-i2> a dds:Component ;
+    dds:hasContent "예를 들어 `scikit-learn`의 `IterativeImputer`는 **기본적으로 단일 대치**를 수행한다. `sample_posterior=True`와 서로 다른 난수 시드를 사용해 여러 개의 대치 데이터셋을 생성할 수는 있지만, 각 데이터셋의 분석 결과를 **Rubin's Rules로 통합하는 과정은 별도로 수행**해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l35-i1>,
+        <https://example.org/data/component/da-t06-07/l35-i2>,
+        <https://example.org/data/component/da-t06-07/l35-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t06-07/l35-i1> a dds:Component ;
+    dds:hasContent "**대치 (Impute):** 파라미터 불확실성과 잔차 변동성을 포함해 서로 다른 **$m$개의 완전 데이터셋**을 생성한다. 대치 횟수 $m$은 고정 공식이 아니라 **결측 정보량(FMI, Fraction of Missing Information)과 요구되는 추정 정밀도**에 따라 결정한다 *(결측 비율·정보 손실이 크거나 안정적인 p-value·신뢰구간이 필요하면 5~20회를 넘어 더 많은 대치 횟수가 필요할 수 있다)*."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l35-i2> a dds:Component ;
+    dds:hasContent "**분석 (Analyze):** $m$개 데이터셋 각각에 동일한 통계 모형을 적합해 추정치 $\\hat{Q}_1, \\dots, \\hat{Q}_m$과 각 분산 $U_1, \\dots, U_m$을 구한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l35-i3> a dds:Component ;
+    dds:hasContent "**통합 (Pool — Rubin's Rules):** $m$개의 결과를 아래 공식으로 합친다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l39-i1>,
+        <https://example.org/data/component/da-t06-07/l39-i2>,
+        <https://example.org/data/component/da-t06-07/l39-i3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l39-i1> a dds:Component ;
+    dds:hasContent "$\\bar{U}$ (**대치 내 분산**, Within-imputation variance): 원래 표본 오차에 따른 불확실성"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l39-i2> a dds:Component ;
+    dds:hasContent "$B$ (**대치 간 분산**, Between-imputation variance): 결측값을 정확히 알지 못해서 생기는 추가 불확실성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l39-i3> a dds:Component ;
+    dds:hasContent "$T$ (**총 분산**): 두 불확실성을 합친 최종 분산. 결측의 불확실성이 클수록 $B$가 커져 신뢰구간이 정직하게 넓어진다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l45> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l45-i1>,
+        <https://example.org/data/component/da-t06-07/l45-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l45-i1> a dds:Component ;
+    dds:hasContent "**XGBoost · LightGBM:** 각 분할 노드에서 `NaN` 샘플을 왼쪽·오른쪽 자식으로 보낼 때의 손실 감소량(Gain)을 비교해 더 유리한 쪽을 **기본 분기 방향(Default Direction)** 으로 학습한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l45-i2> a dds:Component ;
+    dds:hasContent "**CatBoost:** 수치형 결측값을 별도 기본 방향으로 학습하기보다 설정(`nan_mode`: `Min` 또는 `Max`)에 따라 **최솟값 또는 최댓값으로 취급**해 분할 경계의 한쪽 끝으로 보낸다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l48> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l48-i1>,
+        <https://example.org/data/component/da-t06-07/l48-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l48-i1> a dds:Component ;
+    dds:hasContent "**GAIN**(GAN 기반), **MIWAE**(VAE 기반), **CSDI**(Diffusion 기반 시계열 대치) 등은 복잡한 다변량 비선형 분포를 학습해 결측을 생성한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l48-i2> a dds:Component ;
+    dds:hasContent "다만 일반 정형 테이블에서는 튜닝 비용과 재현성 문제 때문에 GBDT Native 처리나 MICE·MissForest가 실무 가성비에서 앞서는 경우가 많고, 대규모 고빈도 다변량 센서·멀티모달 데이터처럼 전통 기법이 한계에 부딪힐 때 검토한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l56> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l56-i1>,
+        <https://example.org/data/component/da-t06-07/l56-i2>,
+        <https://example.org/data/component/da-t06-07/l56-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l56-i1> a dds:Component ;
+    dds:hasContent "**의미론적 유사성:** 온톨로지(OWL)의 **열린 세계 가정(OWA)** 은 “명시되지 않은 사실을 거짓(또는 0)으로 단정하지 않는다”는 점에서, 데이터 분석에서 `NULL`(미확인)을 `0`으로 뭉개지 않는 태도와 맞닿아 있다. 또한 **SHACL** 제약으로 “필수 정책 위반(수집 오류)”과 “자연 미확인”, “구조적 비해당”을 사전에 분리할 수 있다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l56-i2> a dds:Component ;
+    dds:hasContent "**통계적 차이:** 그러나 **OWA는 지식 표현의 논리·의미론적 원칙**이고, **MCAR·MAR·MNAR는 표본에서 결측이 발생하는 확률적·통계적 메커니즘**이다. 두 개념은 동일한 것이 아니므로, 온톨로지 검증으로 결측의 *의미*를 정리한 뒤에도 통계적 *편향과 불확실성*은 별도의 통계 절차(MI·민감도 분석)로 다뤄야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l56-i3> a dds:Component ;
+    dds:hasContent "*(참고: 표형 데이터의 빈 셀 보완이 Imputation이라면, 지식그래프에서 누락된 관계 트리플을 추정하는 기술은 링크 예측 — [Track 9-01 지식그래프 임베딩](../09-kg_ml/01-지식그래프_임베딩_TransE_RotatE.md) — 이다.)*"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l64> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l64-i1>,
+        <https://example.org/data/component/da-t06-07/l64-i2>,
+        <https://example.org/data/component/da-t06-07/l64-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t06-07/l64-i1> a dds:Component ;
+    dds:hasContent "**Missingness Matrix (결측 행렬):** 행(개체) × 열(변수)의 결측 여부를 $0/1$ 행렬로 시각화해 블록 단위 누락이나 특정 시점 이후의 파이프라인 단절을 한눈에 포착한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l64-i2> a dds:Component ;
+    dds:hasContent "**Missingness Correlation (결측 상관관계):** 변수 $j$와 변수 $k$의 결측 지시자 $(M_j, M_k)$ 사이 상관계수를 계산한다. 상관이 `+1`에 가까우면 같은 원천 소스·공시 단위에서 함께 누락되는 구조다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l64-i3> a dds:Component ;
+    dds:hasContent "**Missingness Pattern (공동 결측 패턴):** 어떤 변수 조합이 동시에 비어 있는지 빈도표로 묶는다(예: 단조 결측 Monotone vs 비단조 결측). 단조 결측(설문 중도 이탈 등)은 일반 비단조 결측보다 훨씬 단순한 조건부 모형으로 다룰 수 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l69> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l69-i1>,
+        <https://example.org/data/component/da-t06-07/l69-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l69-i1> a dds:Component ;
+    dds:hasContent "관측값에서 **무작위로** 값을 지우면 검증 환경 자체가 **MCAR**에 가까워진다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l69-i2> a dds:Component ;
+    dds:hasContent "실제 데이터가 **MNAR**이라면(예: 연봉 1억 원 이상 고소득층이 응답을 회피해 관측 표본에 거의 없다면), 관측 표본 안에서 무작위 20%를 아무리 잘 복원해도 **원래 빠진 고소득층의 편향은 전혀 검증되지 않는다.**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l7-i1>,
+        <https://example.org/data/component/da-t06-07/l7-i2>,
+        <https://example.org/data/component/da-t06-07/l7-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t06-07/l7-i1> a dds:Component ;
+    dds:hasContent "**분산 축소와 가짜 유의성:** 모든 결측을 평균으로 채우면 데이터 분산이 실제보다 줄어든다. 회귀·검정에서는 표준오차(SE)가 과소추정되어 실제로는 없는 효과가 통계적으로 유의한 것처럼(`p < 0.05`) 둔갑한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l7-i2> a dds:Component ;
+    dds:hasContent "**“실제 0”, “미확인”, “해당 없음”의 혼동:** 기업의 매출이 비어 있다고 `0`으로 채우면 “매출이 0원인 기업”이 되고, 구매 이력이 없는 고객의 “마지막 구매 만족도”를 평균으로 채우면 존재하지 않는 경험에 점수를 부여하게 된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l7-i3> a dds:Component ;
+    dds:hasContent "**핵심 신호 삭제와 편향 누적:** 고소득자가 소득 응답을 회피하거나 공시 의무가 없는 소규모 비상장기업의 매출이 비어 있는 것처럼 **결측 자체가 데이터 생성 과정과 직결될 때**, 무작정 채워 버리면 추정치 편향과 예측 신호 손실이 동시에 일어난다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l85> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l85-i1>,
+        <https://example.org/data/component/da-t06-07/l85-i2>,
+        <https://example.org/data/component/da-t06-07/l85-i3>,
+        <https://example.org/data/component/da-t06-07/l85-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t06-07/l85-i1> a dds:Component ;
+    dds:hasContent "**전처리 누수 (Data Leakage):** Train/Test 분할 전에 전체 데이터로 `SimpleImputer`나 `IterativeImputer`를 `fit`하면 테스트셋 분포가 학습에 스며든다. 반드시 `Pipeline`과 `ColumnTransformer` 안에 넣어 **각 CV 학습 폴드 내부에서만 `fit`** 한다. ([04편 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) 참고)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l85-i2> a dds:Component ;
+    dds:hasContent "**시간 누수 (Look-ahead Bias):** 시계열 예측 피처에 `bfill`, 전체 기간 평균, 양방향 보간을 쓰면 미래 정보를 훔쳐 보게 된다. 예측 시점 $t$ 이전 정보만 쓰는 `ffill`·이동평균·칼만 필터를 사용한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l85-i3> a dds:Component ;
+    dds:hasContent "**결측률 극단 컬럼의 무리한 복원:** 결측률이 매우 높은 컬럼(예: 80~95%)을 복잡한 모델로 억지 복원하면 노이즈만 증폭된다. 수집 원인을 점검한 뒤 존재 여부 플래그(`has_value`)로 축약하거나 제외를 검토한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l85-i4> a dds:Component ;
+    dds:hasContent "**구조적 비해당(`N/A`) 혼입 점검:** 대치 파이프라인을 돌리기 전에 `N/A`가 `NaN`과 섞여 있지 않은지 스키마·도메인 규칙으로 먼저 분리한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l9-i1>,
+        <https://example.org/data/component/da-t06-07/l9-i2>,
+        <https://example.org/data/component/da-t06-07/l9-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l9-i1> a dds:Component ;
+    dds:hasContent "**데이터 정합성 (Data Integrity):** 값이 왜 존재하지 않는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l9-i2> a dds:Component ;
+    dds:hasContent "**통계적 타당성 (Statistical Validity):** 이 결측 때문에 추정치·분산·신뢰구간이 왜곡되는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l9-i3> a dds:Component ;
+    dds:hasContent "**의사결정 강건성 (Decision Robustness):** 결측 가정이나 보완 방법이 달라져도 최종 판단은 유지되는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l90-i1>,
+        <https://example.org/data/component/da-t06-07/l90-i10>,
+        <https://example.org/data/component/da-t06-07/l90-i11>,
+        <https://example.org/data/component/da-t06-07/l90-i12>,
+        <https://example.org/data/component/da-t06-07/l90-i13>,
+        <https://example.org/data/component/da-t06-07/l90-i14>,
+        <https://example.org/data/component/da-t06-07/l90-i15>,
+        <https://example.org/data/component/da-t06-07/l90-i2>,
+        <https://example.org/data/component/da-t06-07/l90-i3>,
+        <https://example.org/data/component/da-t06-07/l90-i4>,
+        <https://example.org/data/component/da-t06-07/l90-i5>,
+        <https://example.org/data/component/da-t06-07/l90-i6>,
+        <https://example.org/data/component/da-t06-07/l90-i7>,
+        <https://example.org/data/component/da-t06-07/l90-i8>,
+        <https://example.org/data/component/da-t06-07/l90-i9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-t06-07/l90-i1> a dds:Component ;
+    dds:hasContent "**결측 원인 · 패턴 분석 (Data Integrity):**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i10> a dds:Component ;
+    dds:hasContent "반면 직원 수·업종을 반영한 MICE 다중 대치에서는 결측 400개사 대부분이 소규모 기업임이 반영되어 결측 합계가 `2,400억 원`(총 시장 `1조 4,400억 원`, 95% 신뢰구간 `1조 3,500억 ~ 1조 5,300억 원`)으로 추정된다."@ko ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i11> a dds:Component ;
+    dds:hasContent "**주의:** 개별 기업 복원 오차(RMSE)가 작다고 해서 합계 추정의 편향까지 0이라고 단정할 수 없다."@ko ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i12> a dds:Component ;
+    dds:hasContent "**MNAR 민감도 분석 (Decision Robustness):**"@ko ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i13> a dds:Component ;
+    dds:hasContent "만약 같은 직원 수라도 **실적이 특히 부진해 비공개를 선택한 기업(MNAR, $\\delta < 0$)** 이 많다면? 반대로 **알짜 숨은 강소기업($\\delta > 0$)** 이 많다면?"@ko ;
+    dds:hasOrder 13 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i14> a dds:Component ;
+    dds:hasContent "결측 기업 추정 매출에 $\\delta = -30\\%, 0\\%, +30\\%$를 적용해 총 시장 규모 범위(`1조 3,680억 ~ 1조 5,120억 원`)를 산출한다."@ko ;
+    dds:hasOrder 14 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i15> a dds:Component ;
+    dds:hasContent "이 범위 전체에서 사업 진입 기준선(예: `1조 원 이상`)을 넘는지 확인함으로써, 불완전한 데이터 위에서도 **흔들리지 않는 의사결정 근거**를 만든다."@ko ;
+    dds:hasOrder 15 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i2> a dds:Component ;
+    dds:hasContent "업종·직원 수·업력·외부감사(공시 의무) 여부별로 매출 결측률을 쪼개 본다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i3> a dds:Component ;
+    dds:hasContent "확인 결과, 직원 수 50인 이상·외부감사 대상 기업의 결측률은 5% 미만인 반면, 직원 수 10인 미만 소규모 비상장기업의 결측률은 75%에 달한다. 또한 매출과 영업이익이 함께 비어 있는 블록 패턴이 뚜렷하다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i4> a dds:Component ;
+    dds:hasContent "신규 설립으로 아직 결산 실적이 없는 기업은 “미확인”이 아니라 **구조적 비해당(N/A 또는 0기)** 으로 별도 분리한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i5> a dds:Component ;
+    dds:hasContent "**대치 전략 비교 (MAR 가정하 모델링):**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i6> a dds:Component ;
+    dds:hasContent "후보 전략: ① 전체 중앙값 대치, ② 업종×직원 수 구간별 대치, ③ MICE(직원 수·업력·업종·투자유치 이력 기반), ④ 트리 기반 예측."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i7> a dds:Component ;
+    dds:hasContent "관측된 600개 기업 중 소규모 기업 분포를 반영한 마스킹 검증과 교차검증으로 각 모델의 조건부 적합도를 점검한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i8> a dds:Component ;
+    dds:hasContent "**시장 규모 합계 추정 (Statistical Validity):**"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l90-i9> a dds:Component ;
+    dds:hasContent "관측 평균(`20억 원`)을 그대로 쓰면 결측 400개사 합계가 `8,000억 원`(총 시장 `2조 원`)으로 과대추정된다."@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l93> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l93-i1>,
+        <https://example.org/data/component/da-t06-07/l93-i2>,
+        <https://example.org/data/component/da-t06-07/l93-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-t06-07/l93-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 결측치 처리는 빈 칸을 숫자로 채우는 작업이 아니라, **데이터 정합성**(0 · 미확인 · 구조적 비해당 구분), **통계적 타당성**(MCAR·MAR·MNAR 가정과 다중 대치·Rubin's Rules), **의사결정 강건성**(MNAR 민감도 분석)을 함께 관리하는 과정이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l93-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 먼저 결측 패턴과 수집 원인을 분석해 버그·구조적 비해당(`N/A`)을 걸러낸다. 예측(ML)은 GBDT Native 처리(라이브러리별 차이 확인) 또는 `Pipeline` 내 대치를, 통계 추론은 **MAR 가정하 다중 대치(MI) → MNAR Delta Adjustment 민감도 분석** 흐름으로 검증한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/l93-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 관측 데이터만으로는 MAR와 MNAR를 확정할 수 없으며, 무작위 인공 마스킹만으로는 MNAR 편향을 검증할 수 없다. 또한 분할 전 대치(`fit`), 시계열 양방향 보간, 구조적 비해당의 무분별한 대치는 분석 전체를 왜곡한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-t06-07/p1> a dds:Component ;
+    dds:hasContent """---
+title: 07. 결측치 메커니즘과 보완 기술 (Missing Data & Imputation)
+track: Track 6 (머신러닝 핵심)
+order: 7
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[06-모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md)"
+estimated_time: 35분
+status: active
+updated: 2026-12-21
+tags: [학습자료, 데이터분석, 머신러닝, 결측치, MCAR, MAR, MNAR, 구조적결측, Imputation, MICE, 다중대치, 민감도분석, 전처리]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p12> a dds:Component ;
+    dds:hasContent "통계학자 Donald Rubin(1976)은 관측 여부를 나타내는 이진 행렬 $M$ ($M_{ij}=1$이면 결측, $0$이면 관측)과 관측된 데이터 $X_{\\text{obs}}$, 결측된 진짜 값 $X_{\\text{mis}}$ 사이의 조건부 확률로 결측 메커니즘을 세 가지로 정의했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p15> a dds:Component ;
+    dds:hasContent "실무에서 가장 조심해야 할 오해는 **통계 검정으로 MAR와 MNAR를 확정할 수 있다**는 생각이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p20> a dds:Component ;
+    dds:hasContent "보완 기법은 **삭제 → 단순 대치 → 모델 기반 반복·단일 대치 → 다중 대치 → 시계열 특화 → 알고리즘 자체 처리**의 6개 층위로 정리할 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p25> a dds:Component ;
+    dds:hasContent "> **한계:** 단순 대치는 변수 간 상관관계를 약화시키고 분산을 인위적으로 줄인다. 예측 베이스라인으로는 빠르지만, 통계 추론의 표준오차는 과소추정된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p27> a dds:Component ;
+    dds:hasContent "실무와 학습 자료에서 `MICE`와 `IterativeImputer`, `다중 대치(Multiple Imputation)`가 자주 섞여 쓰인다. 엄밀하게 구분하면 아래와 같다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 6. 머신러닝 핵심 · **소요 시간:** 약 35분 · **이전:** [06-모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md) · **관련:** [05-피처 엔지니어링과 전처리](05-피처_엔지니어링과_전처리.md) · **비교표:** [10. 전처리 비교](../../../docs/03-알고리즘_특성별_비교표.md#10-시계열-비교-기준--전처리스케일링--인코딩-비교)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p31> a dds:Component ;
+    dds:hasContent "다른 관측 변수들이 결측 변수와 충분히 강한 관계를 갖고 있다면, 모델 기반 대치가 단순 대치보다 복원력을 높일 수 있다 *(단, 관계가 약하거나 노이즈가 크면 항상 개선된다고 보장할 수 없다)*."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p34> a dds:Component ;
+    dds:hasContent "단일 대치는 “추정해서 채운 값”을 **마치 원래 관측된 확실한 값인 것처럼** 취급해 불확실성을 지워 버린다. 다중 대치(MI)는 이를 보정하기 위해 다음 3단계를 밟는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p36> a dds:Component ;
+    dds:hasContent """$$
+\\bar{Q} = \\frac{1}{m} \\sum_{k=1}^{m} \\hat{Q}_k
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p37> a dds:Component ;
+    dds:hasContent """$$
+\\bar{U} = \\frac{1}{m} \\sum_{k=1}^{m} U_k, \\qquad B = \\frac{1}{m - 1} \\sum_{k=1}^{m} \\left(\\hat{Q}_k - \\bar{Q}\\right)^2
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p38> a dds:Component ;
+    dds:hasContent """$$
+T = \\bar{U} + \\left(1 + \\frac{1}{m}\\right) B
+$$"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p41> a dds:Component ;
+    dds:hasContent "시간 순서가 있는 데이터에서 전체 평균이나 무작위 KNN을 쓰면 **미래 정보가 과거로 새는 시간 누수**가 발생한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p44> a dds:Component ;
+    dds:hasContent "최신 그래디언트 부스팅 트리 라이브러리들은 `NaN`을 별도 대치 없이 입력받을 수 있지만, **구체적인 처리 메커니즘은 라이브러리마다 다르다.**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p46> a dds:Component ;
+    dds:hasContent "따라서 “부스팅 트리는 모두 같은 방식으로 결측을 처리한다”고 일반화하지 말고, 사용 라이브러리의 결측 처리 옵션과 동작을 확인한 뒤 베이스라인을 검증해야 한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p49> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p52> a dds:Component ;
+    dds:hasContent "실무에서 “비어 있는 값”은 모두 같은 결측이 아니다. 특히 **구조적 결측(Structural Missingness, N/A)** 을 일반 결측치와 섞어 대치하면 의미 자체가 망가진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p54> a dds:Component ;
+    dds:hasContent "정리하면 데이터 필드의 상태는 최소 4가지(**관측 실패 / 정보 미확인 / 구조적 비해당 / 실제 0**)로 구분해야 하며, 구조적 비해당(`N/A`)은 대치 대상에서 제외하고 스키마·피처 설계 단계에서 별도 상태나 조건부 모델로 분리한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p59> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p6> a dds:Component ;
+    dds:hasContent "현장 데이터에서 빈 칸(`NaN`, `NULL`)을 만났을 때 가장 흔한 실수는 **이유를 묻지 않고 평균이나 0으로 덮어쓰는 것**이다. 이 습관은 세 가지 조용한 사고를 만든다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p61> a dds:Component ;
+    dds:hasContent "개별 컬럼의 결측률(%)만 따로 보면 **여러 변수가 함께 비어 있는 구조적 원인**을 놓친다. 예를 들어 기업 재무데이터에서 아래 같은 공동 결측 패턴이 나타날 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p63> a dds:Component ;
+    dds:hasContent "매출과 영업이익이 동시에 비어 있다면 두 변수를 따로 대치하기 전에 **공시 의무·수집 경로라는 공통 원인**을 먼저 확인해야 한다. 이를 위해 세 가지 탐색 도구를 쓴다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p65> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p68> a dds:Component ;
+    dds:hasContent "관측된 값의 10~20%를 의도적으로 지운(`NaN`) 뒤 복원 오차(RMSE·MAE·Macro-F1)를 재는 **인공 마스킹**은 대치 알고리즘 비교에 유용하지만, 결정적 한계가 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p70> a dds:Component ;
+    dds:hasContent "따라서 대치 품질은 반드시 세 축을 구분해서 평가해야 한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p72> a dds:Component ;
+    dds:hasContent "> **핵심 원칙:** 값을 정확하게 복원하는 모델(높은 Reconstruction Accuracy)이 반드시 통계적으로 타당한 추정(Statistical Validity)을 보장하지는 않는다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p75> a dds:Component ;
+    dds:hasContent "> **주의:** 관측값의 주변 분포(marginal distribution)와 대치값의 분포가 반드시 같아야 하는 것은 아니다. **MAR 상황에서는 결측 집단과 관측 집단의 공변량 구성이 달라 실제 분포가 다를 수 있기 때문**이다. 따라서 단순 분포 일치보다 **대치 모델이 가정한 조건부 관계(예: 연령·업종별 조건부 분포)를 제대로 재현하는지** 확인해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p77> a dds:Component ;
+    dds:hasContent "MNAR는 데이터만으로 증명할 수 없으므로, **“결측 집단이 MAR 추정치보다 체계적으로 $\\delta$만큼 크거나 작다면 최종 결론이 어떻게 바뀌는가?”** 를 점검하는 **Delta Adjustment** 민감도 분석을 수행한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p78> a dds:Component ;
+    dds:hasContent """$$
+X_{\\text{MNAR}} = X_{\\text{MAR}} + \\delta
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p79> a dds:Component ;
+    dds:hasContent "예를 들어 MAR 가정으로 대치한 미응답자의 평균 소득이 `5,000만 원`일 때, 응답 회피자의 실제 소득 편차 $\\delta$를 여러 시나리오로 바꿔 본다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p8> a dds:Component ;
+    dds:hasContent "결측치 처리는 단순한 전처리 트릭이 아니라 아래 세 질문을 순서대로 다루는 의사결정 문제다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p81> a dds:Component ;
+    dds:hasContent "민감도 분석의 목적은 어느 $\\delta$가 정답인지 찍는 것이 아니라, **합리적인 $\\delta$ 범위 안에서 최종 회귀계수의 부호·유의성이나 사업 의사결정이 유지되는지(Decision Robustness)** 를 확인하는 것이다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p82> a dds:Component ;
+    dds:hasContent "> **꼬리 질문:** [Delta Adjustment는 해석학의 $\\varepsilon$-$\\delta$ 논법과 비슷한가?](../../04-questions/01-델타_조정_vs_엡실론_델타.md)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p83> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p86> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p88> a dds:Component ;
+    dds:hasContent "**상황:** 특정 산업의 1,000개 기업 전체 시장 규모(매출 합계)를 추정하려 한다. 이 중 **600개 기업은 매출이 관측**되었고(관측 합계 1조 2,000억 원, 평균 20억 원), **400개 기업은 매출이 결측**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p89> a dds:Component ;
+    dds:hasContent "단순히 관측 평균(`20억 원`)을 결측 400개 기업에 대입해 전체 시장 규모를 `2조 원`으로 보고하면 큰 왜곡이 생길 수 있다. 아래 4단계로 접근한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/p91> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-t06-07/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p12>,
+        <https://example.org/data/component/da-t06-07/s11-h>,
+        <https://example.org/data/component/da-t06-07/s14>,
+        <https://example.org/data/component/da-t06-07/t13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s11-h> a dds:Component ;
+    dds:hasContent "7.2 결측 메커니즘 3분류(MCAR · MAR · MNAR)와 진단의 한계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/code17>,
+        <https://example.org/data/component/da-t06-07/l16>,
+        <https://example.org/data/component/da-t06-07/p15>,
+        <https://example.org/data/component/da-t06-07/p18>,
+        <https://example.org/data/component/da-t06-07/s14-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s14-h> a dds:Component ;
+    dds:hasContent "관측 데이터만으로 메커니즘을 “확정”할 수 없다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p20>,
+        <https://example.org/data/component/da-t06-07/s19-h>,
+        <https://example.org/data/component/da-t06-07/s21>,
+        <https://example.org/data/component/da-t06-07/s23>,
+        <https://example.org/data/component/da-t06-07/s26>,
+        <https://example.org/data/component/da-t06-07/s30>,
+        <https://example.org/data/component/da-t06-07/s33>,
+        <https://example.org/data/component/da-t06-07/s40>,
+        <https://example.org/data/component/da-t06-07/s43>,
+        <https://example.org/data/component/da-t06-07/s47> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s19-h> a dds:Component ;
+    dds:hasContent "7.3 결측치 보완(Imputation) 기법 지도"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p3>,
+        <https://example.org/data/component/da-t06-07/p4>,
+        <https://example.org/data/component/da-t06-07/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s2-h> a dds:Component ;
+    dds:hasContent "07. 결측치 메커니즘과 보완 기술 (Missing Data & Imputation)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l22>,
+        <https://example.org/data/component/da-t06-07/s21-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s21-h> a dds:Component ;
+    dds:hasContent "① 삭제 (Deletion)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l24>,
+        <https://example.org/data/component/da-t06-07/p25>,
+        <https://example.org/data/component/da-t06-07/s23-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s23-h> a dds:Component ;
+    dds:hasContent "② 단순 대치 (Simple Imputation) + 결측 지시자 (Missingness Indicator)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l29>,
+        <https://example.org/data/component/da-t06-07/p27>,
+        <https://example.org/data/component/da-t06-07/s26-h>,
+        <https://example.org/data/component/da-t06-07/t28> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s26-h> a dds:Component ;
+    dds:hasContent "③ 개념 바로잡기: Iterative Imputation · MICE · Multiple Imputation · Rubin's Rules"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p31>,
+        <https://example.org/data/component/da-t06-07/s30-h>,
+        <https://example.org/data/component/da-t06-07/t32> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s30-h> a dds:Component ;
+    dds:hasContent "④ 모델 기반 대치 기법 비교 (KNN · MICE · MissForest · 행렬 분해)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l35>,
+        <https://example.org/data/component/da-t06-07/l39>,
+        <https://example.org/data/component/da-t06-07/p34>,
+        <https://example.org/data/component/da-t06-07/p36>,
+        <https://example.org/data/component/da-t06-07/p37>,
+        <https://example.org/data/component/da-t06-07/p38>,
+        <https://example.org/data/component/da-t06-07/s33-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s33-h> a dds:Component ;
+    dds:hasContent "⑤ 다중 대치 (Multiple Imputation)와 Rubin's Rules"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p41>,
+        <https://example.org/data/component/da-t06-07/s40-h>,
+        <https://example.org/data/component/da-t06-07/t42> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s40-h> a dds:Component ;
+    dds:hasContent "⑥ 시계열 · 패널 데이터 특화 보완"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l45>,
+        <https://example.org/data/component/da-t06-07/p44>,
+        <https://example.org/data/component/da-t06-07/p46>,
+        <https://example.org/data/component/da-t06-07/s43-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s43-h> a dds:Component ;
+    dds:hasContent "⑦ 알고리즘 자체 처리 (Native Missing Handling — 라이브러리별 차이)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s47> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l48>,
+        <https://example.org/data/component/da-t06-07/p49>,
+        <https://example.org/data/component/da-t06-07/s47-h> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s47-h> a dds:Component ;
+    dds:hasContent "⑧ 딥러닝 생성형 대치 (GAIN · MIWAE · CSDI — 참고)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l7>,
+        <https://example.org/data/component/da-t06-07/l9>,
+        <https://example.org/data/component/da-t06-07/p10>,
+        <https://example.org/data/component/da-t06-07/p6>,
+        <https://example.org/data/component/da-t06-07/p8>,
+        <https://example.org/data/component/da-t06-07/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s5-h> a dds:Component ;
+    dds:hasContent "7.1 문제에서 출발하기: “그냥 평균으로 채우면” 생기는 3가지 사고"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/s50-h>,
+        <https://example.org/data/component/da-t06-07/s51>,
+        <https://example.org/data/component/da-t06-07/s55>,
+        <https://example.org/data/component/da-t06-07/s57> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s50-h> a dds:Component ;
+    dds:hasContent "7.4 구조적 결측과 예측 · 추론 · 온톨로지(OWA)의 구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s51> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p52>,
+        <https://example.org/data/component/da-t06-07/p54>,
+        <https://example.org/data/component/da-t06-07/s51-h>,
+        <https://example.org/data/component/da-t06-07/t53> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s51-h> a dds:Component ;
+    dds:hasContent "① 0 · NULL · N/A(구조적 결측) 3단 구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s55> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l56>,
+        <https://example.org/data/component/da-t06-07/s55-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s55-h> a dds:Component ;
+    dds:hasContent "② 온톨로지(OWA)와의 유사성과 차이"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s57> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p59>,
+        <https://example.org/data/component/da-t06-07/s57-h>,
+        <https://example.org/data/component/da-t06-07/t58> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s57-h> a dds:Component ;
+    dds:hasContent "③ 분석 목적별 전략 요약"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s60> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l64>,
+        <https://example.org/data/component/da-t06-07/p61>,
+        <https://example.org/data/component/da-t06-07/p63>,
+        <https://example.org/data/component/da-t06-07/p65>,
+        <https://example.org/data/component/da-t06-07/s60-h>,
+        <https://example.org/data/component/da-t06-07/t62> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s60-h> a dds:Component ;
+    dds:hasContent "7.5 결측 패턴 및 데이터 수집 프로세스 분석"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s66> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/s66-h>,
+        <https://example.org/data/component/da-t06-07/s67>,
+        <https://example.org/data/component/da-t06-07/s73>,
+        <https://example.org/data/component/da-t06-07/s76> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s66-h> a dds:Component ;
+    dds:hasContent "7.6 대치 모델 검증과 MNAR 민감도 분석"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s67> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l69>,
+        <https://example.org/data/component/da-t06-07/p68>,
+        <https://example.org/data/component/da-t06-07/p70>,
+        <https://example.org/data/component/da-t06-07/p72>,
+        <https://example.org/data/component/da-t06-07/s67-h>,
+        <https://example.org/data/component/da-t06-07/t71> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s67-h> a dds:Component ;
+    dds:hasContent "① 인공 마스킹(Artificial Masking)의 한계와 3가지 평가 축"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s73> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p75>,
+        <https://example.org/data/component/da-t06-07/s73-h>,
+        <https://example.org/data/component/da-t06-07/t74> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s73-h> a dds:Component ;
+    dds:hasContent "② 대치 모델 진단 (Imputation Diagnostics) 5대 영역"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s76> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/p77>,
+        <https://example.org/data/component/da-t06-07/p78>,
+        <https://example.org/data/component/da-t06-07/p79>,
+        <https://example.org/data/component/da-t06-07/p81>,
+        <https://example.org/data/component/da-t06-07/p82>,
+        <https://example.org/data/component/da-t06-07/p83>,
+        <https://example.org/data/component/da-t06-07/s76-h>,
+        <https://example.org/data/component/da-t06-07/t80> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s76-h> a dds:Component ;
+    dds:hasContent "③ MNAR 민감도 분석: Delta Adjustment"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s84> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l85>,
+        <https://example.org/data/component/da-t06-07/p86>,
+        <https://example.org/data/component/da-t06-07/s84-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s84-h> a dds:Component ;
+    dds:hasContent "7.7 데이터 누수와 실무 체크리스트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s87> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l90>,
+        <https://example.org/data/component/da-t06-07/p88>,
+        <https://example.org/data/component/da-t06-07/p89>,
+        <https://example.org/data/component/da-t06-07/p91>,
+        <https://example.org/data/component/da-t06-07/s87-h> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s87-h> a dds:Component ;
+    dds:hasContent "7.8 실무 사례: 비상장기업 재무데이터로 시장 규모 추정하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/s92> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/l93>,
+        <https://example.org/data/component/da-t06-07/s92-h> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-t06-07/s92-h> a dds:Component ;
+    dds:hasContent "7.9 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-t06-07/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t13-r1>,
+        <https://example.org/data/component/da-t06-07/t13-r2>,
+        <https://example.org/data/component/da-t06-07/t13-r3>,
+        <https://example.org/data/component/da-t06-07/t13-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t13-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t13-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t13-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t13-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t13-r1-c1> a dds:Component ;
+    dds:hasContent "메커니즘"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r1-c2> a dds:Component ;
+    dds:hasContent "확률적 정의"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r1-c3> a dds:Component ;
+    dds:hasContent "직관적 의미"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r1-c4> a dds:Component ;
+    dds:hasContent "소득 결측 예시"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t13-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t13-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t13-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t13-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t13-r2-c1> a dds:Component ;
+    dds:hasContent "**MCAR** (완전 무작위 결측)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r2-c2> a dds:Component ;
+    dds:hasContent "$P(M \\mid X_{\\text{obs}}, X_{\\text{mis}}) = P(M)$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r2-c3> a dds:Component ;
+    dds:hasContent "결측 여부가 **어떤 변수와도 무관**한 순수 우연"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r2-c4> a dds:Component ;
+    dds:hasContent "데이터 전송 장애로 일부 고객의 소득이 무작위 누락됨"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t13-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t13-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t13-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t13-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t13-r3-c1> a dds:Component ;
+    dds:hasContent "**MAR** (무작위 결측)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r3-c2> a dds:Component ;
+    dds:hasContent "$P(M \\mid X_{\\text{obs}}, X_{\\text{mis}}) = P(M \\mid X_{\\text{obs}})$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r3-c3> a dds:Component ;
+    dds:hasContent "결측 여부가 **관측된 다른 변수**로 설명됨"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r3-c4> a dds:Component ;
+    dds:hasContent "연령에 따라 소득 응답률이 다르고, 연령을 관측하면 결측 확률을 설명할 수 있음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t13-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t13-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t13-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t13-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t13-r4-c1> a dds:Component ;
+    dds:hasContent "**MNAR** (비무작위 결측)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r4-c2> a dds:Component ;
+    dds:hasContent "$P(M \\mid X_{\\text{obs}}, X_{\\text{mis}})$ 가 $X_{\\text{mis}}$ 에 의존"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r4-c3> a dds:Component ;
+    dds:hasContent "관측 변수를 통제한 뒤에도 결측 여부가 **비어 있는 그 값 자체**에 의존"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t13-r4-c4> a dds:Component ;
+    dds:hasContent "연령 등을 고려한 이후에도 실제 소득이 매우 높거나 낮은 사람이 응답을 회피함"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r1>,
+        <https://example.org/data/component/da-t06-07/t28-r2>,
+        <https://example.org/data/component/da-t06-07/t28-r3>,
+        <https://example.org/data/component/da-t06-07/t28-r4>,
+        <https://example.org/data/component/da-t06-07/t28-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t28-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t28-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t28-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t28-r1-c1> a dds:Component ;
+    dds:hasContent "개념"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r1-c2> a dds:Component ;
+    dds:hasContent "정확한 정의"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r1-c3> a dds:Component ;
+    dds:hasContent "역할 구분"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t28-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t28-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t28-r2-c1> a dds:Component ;
+    dds:hasContent "**Iterative Imputation**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r2-c2> a dds:Component ;
+    dds:hasContent "여러 변수의 결측값을 다른 변수들로 반복 예측해 채우는 절차 전반"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r2-c3> a dds:Component ;
+    dds:hasContent "절차 (알고리즘 틀)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t28-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t28-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t28-r3-c1> a dds:Component ;
+    dds:hasContent "**MICE** (Multivariate Imputation by Chained Equations)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r3-c2> a dds:Component ;
+    dds:hasContent "변수별 조건부 모형(선형·로지스틱 등)을 순차적으로 적용하는 **연쇄방정식 기반 대치 방법**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r3-c3> a dds:Component ;
+    dds:hasContent "조건부 대치 방법"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t28-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t28-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t28-r4-c1> a dds:Component ;
+    dds:hasContent "**Multiple Imputation (MI)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r4-c2> a dds:Component ;
+    dds:hasContent "대치 불확실성을 반영해 서로 다른 **$m$개의 완전 데이터셋**을 생성하고, 각각 분석한 결과를 통합하는 **통계 추론 절차**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r4-c3> a dds:Component ;
+    dds:hasContent "추론 프레임워크"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t28-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t28-r5-c2>,
+        <https://example.org/data/component/da-t06-07/t28-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t28-r5-c1> a dds:Component ;
+    dds:hasContent "**Rubin's Rules**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r5-c2> a dds:Component ;
+    dds:hasContent "다중 대치로 얻은 $m$개의 추정치와 분산을 하나의 최종 추정치·총 분산으로 합치는 공식"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t28-r5-c3> a dds:Component ;
+    dds:hasContent "결과 통합 규칙"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r1>,
+        <https://example.org/data/component/da-t06-07/t32-r2>,
+        <https://example.org/data/component/da-t06-07/t32-r3>,
+        <https://example.org/data/component/da-t06-07/t32-r4>,
+        <https://example.org/data/component/da-t06-07/t32-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t32-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t32-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t32-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t32-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t32-r1-c1> a dds:Component ;
+    dds:hasContent "기법"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r1-c2> a dds:Component ;
+    dds:hasContent "핵심 원리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r1-c3> a dds:Component ;
+    dds:hasContent "강점"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r1-c4> a dds:Component ;
+    dds:hasContent "주의점 · 한계"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t32-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t32-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t32-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t32-r2-c1> a dds:Component ;
+    dds:hasContent "**KNN Imputer**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r2-c2> a dds:Component ;
+    dds:hasContent "관측 변수 기준 거리가 가까운 $K$개 이웃의 평균(또는 거리 가중 평균)으로 대치"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r2-c3> a dds:Component ;
+    dds:hasContent "구현이 간단하고 국소적 비선형 패턴 반영"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r2-c4> a dds:Component ;
+    dds:hasContent "거리 기반이므로 **변수 스케일을 고려**해야 함(표준화 또는 적절한 거리 척도·가중치 적용), 고차원·대용량에서 느림"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t32-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t32-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t32-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t32-r3-c1> a dds:Component ;
+    dds:hasContent "**MICE (연쇄방정식)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r3-c2> a dds:Component ;
+    dds:hasContent "결측 있는 각 변수를 나머지 변수로 조건부 모형 예측하며 여러 라운드 순환"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r3-c3> a dds:Component ;
+    dds:hasContent "변수 타입(연속·이진·다범주)별 모형 지정 가능, 다중 대치(MI)와 자연스럽게 결합"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r3-c4> a dds:Component ;
+    dds:hasContent "선형 조건부 모형 기본 설정은 복잡한 비선형 상호작용 포착이 약함"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t32-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t32-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t32-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t32-r4-c1> a dds:Component ;
+    dds:hasContent "**MissForest**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r4-c2> a dds:Component ;
+    dds:hasContent "반복 대치의 회귀기 자리에 **Random Forest**를 적용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r4-c3> a dds:Component ;
+    dds:hasContent "비선형·상호작용·수치+범주 혼합 데이터에 강함, 스케일링 불필요"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r4-c4> a dds:Component ;
+    dds:hasContent "연산 비용이 높고 기본 구현은 단일 대치이므로 추론 시 SE 과소추정 주의"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t32-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t32-r5-c2>,
+        <https://example.org/data/component/da-t06-07/t32-r5-c3>,
+        <https://example.org/data/component/da-t06-07/t32-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t32-r5-c1> a dds:Component ;
+    dds:hasContent "**행렬 분해 (SVD · SoftImpute · ALS)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r5-c2> a dds:Component ;
+    dds:hasContent "행렬이 저랭크(Low-rank) 잠재 요인으로 구성된다고 보고 복원"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r5-c3> a dds:Component ;
+    dds:hasContent "추천(유저×아이템 평점), 다문항 설문, 다중 센서 행렬에 적합"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t32-r5-c4> a dds:Component ;
+    dds:hasContent "희소 행렬 구조가 아닌 이질적 정형 테이블에서는 제한적"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r1>,
+        <https://example.org/data/component/da-t06-07/t42-r2>,
+        <https://example.org/data/component/da-t06-07/t42-r3>,
+        <https://example.org/data/component/da-t06-07/t42-r4>,
+        <https://example.org/data/component/da-t06-07/t42-r5>,
+        <https://example.org/data/component/da-t06-07/t42-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t42-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r1-c1> a dds:Component ;
+    dds:hasContent "기법"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r1-c2> a dds:Component ;
+    dds:hasContent "방식"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r1-c3> a dds:Component ;
+    dds:hasContent "온라인 예측 안전성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r1-c4> a dds:Component ;
+    dds:hasContent "적합한 상황"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r2-c1> a dds:Component ;
+    dds:hasContent "**LOCF (`ffill`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r2-c2> a dds:Component ;
+    dds:hasContent "직전 관측값을 앞으로 끌어와 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r2-c3> a dds:Component ;
+    dds:hasContent "✅ 안전 (과거만 사용)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r2-c4> a dds:Component ;
+    dds:hasContent "상태값(요금제·재고·센서 유지값)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r3-c1> a dds:Component ;
+    dds:hasContent "**NOCB (`bfill`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r3-c2> a dds:Component ;
+    dds:hasContent "다음 관측값을 뒤로 당겨 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r3-c3> a dds:Component ;
+    dds:hasContent "❌ **미래 누수**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r3-c4> a dds:Component ;
+    dds:hasContent "과거 이력 오프라인 복원 전용 (예측 피처 금지)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r4-c1> a dds:Component ;
+    dds:hasContent "**선형 / 스플라인 보간**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r4-c2> a dds:Component ;
+    dds:hasContent "양옆 관측점을 직선·곡선으로 연결"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r4-c3> a dds:Component ;
+    dds:hasContent "❌ **미래 누수**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r4-c4> a dds:Component ;
+    dds:hasContent "오프라인 시계열 분석·시각화, 센서 단기 유실"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r5-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r5-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r5-c1> a dds:Component ;
+    dds:hasContent "**계절성 분해 보간 (STL)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r5-c2> a dds:Component ;
+    dds:hasContent "추세·계절성 분리 후 잔차만 보간하고 재합성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r5-c3> a dds:Component ;
+    dds:hasContent "오프라인 전용"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r5-c4> a dds:Component ;
+    dds:hasContent "요일·연간 계절성이 뚜렷한 매출·트래픽"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t42-r6-c1>,
+        <https://example.org/data/component/da-t06-07/t42-r6-c2>,
+        <https://example.org/data/component/da-t06-07/t42-r6-c3>,
+        <https://example.org/data/component/da-t06-07/t42-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t42-r6-c1> a dds:Component ;
+    dds:hasContent "**칼만 필터 / 스무더**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r6-c2> a dds:Component ;
+    dds:hasContent "상태공간 모형으로 잠재 상태를 순차 추정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r6-c3> a dds:Component ;
+    dds:hasContent "필터 ✅ / 스무더 ❌"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t42-r6-c4> a dds:Component ;
+    dds:hasContent "노이즈가 섞인 연속 센서·IoT·금융 시계열"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t53-r1>,
+        <https://example.org/data/component/da-t06-07/t53-r2>,
+        <https://example.org/data/component/da-t06-07/t53-r3>,
+        <https://example.org/data/component/da-t06-07/t53-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t53-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t53-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t53-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t53-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t53-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t53-r1-c1> a dds:Component ;
+    dds:hasContent "표기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r1-c2> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r1-c3> a dds:Component ;
+    dds:hasContent "실무 예시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r1-c4> a dds:Component ;
+    dds:hasContent "처리 원칙"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t53-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t53-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t53-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t53-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t53-r2-c1> a dds:Component ;
+    dds:hasContent "**`0`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r2-c2> a dds:Component ;
+    dds:hasContent "실제 관측된 값이 0"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r2-c3> a dds:Component ;
+    dds:hasContent "구매 횟수 `0회`, 매출 `0원`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r2-c4> a dds:Component ;
+    dds:hasContent "정상 관측값 (대치 금지)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t53-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t53-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t53-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t53-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t53-r3-c1> a dds:Component ;
+    dds:hasContent "**`NULL` (미확인)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r3-c2> a dds:Component ;
+    dds:hasContent "값이 존재할 수 있으나 관측·수집되지 않음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r3-c3> a dds:Component ;
+    dds:hasContent "고객 연령 미수집, 비상장기업 매출 비공개"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r3-c4> a dds:Component ;
+    dds:hasContent "메커니즘 검토 후 대치·추론·민감도 분석 대상"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t53-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t53-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t53-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t53-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t53-r4-c1> a dds:Component ;
+    dds:hasContent "**`N/A` (구조적 비해당)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r4-c2> a dds:Component ;
+    dds:hasContent "해당 항목 자체가 정의·적용되지 않음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r4-c3> a dds:Component ;
+    dds:hasContent "**구매 이력이 없는 고객의 “마지막 구매 만족도”**, 무자녀 가구의 “자녀 수 대비 교육비”"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t53-r4-c4> a dds:Component ;
+    dds:hasContent "**일반 대치 금지** — 존재하지 않는 속성에 평균을 채우면 가짜 데이터 생성"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t58-r1>,
+        <https://example.org/data/component/da-t06-07/t58-r2>,
+        <https://example.org/data/component/da-t06-07/t58-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t58-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t58-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t58-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t58-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t58-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t58-r1-c1> a dds:Component ;
+    dds:hasContent "목적"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r1-c2> a dds:Component ;
+    dds:hasContent "최우선 목표"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r1-c3> a dds:Component ;
+    dds:hasContent "권장 접근"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r1-c4> a dds:Component ;
+    dds:hasContent "피해야 할 실수"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t58-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t58-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t58-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t58-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t58-r2-c1> a dds:Component ;
+    dds:hasContent "**예측 (ML)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r2-c2> a dds:Component ;
+    dds:hasContent "테스트셋 예측 성능 + 운영 재현성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r2-c3> a dds:Component ;
+    dds:hasContent "GBDT Native `NaN` 검증, 선형·NN은 `is_missing` + `Pipeline` 내 대치"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r2-c4> a dds:Component ;
+    dds:hasContent "분할 전 전체 데이터 `fit` (누수)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t58-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t58-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t58-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t58-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t58-r3-c1> a dds:Component ;
+    dds:hasContent "**통계 추론 (검정·회귀·인과)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r3-c2> a dds:Component ;
+    dds:hasContent "추정치 불편성 + 신뢰구간 커버리지"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r3-c3> a dds:Component ;
+    dds:hasContent "MAR 가정하에 **다중 대치(MI + Rubin's Rules)** 또는 FIML · IPW + MNAR 민감도 분석"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t58-r3-c4> a dds:Component ;
+    dds:hasContent "단일 대치 후 일반 표준오차·p-value 보고"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r1>,
+        <https://example.org/data/component/da-t06-07/t62-r2>,
+        <https://example.org/data/component/da-t06-07/t62-r3>,
+        <https://example.org/data/component/da-t06-07/t62-r4>,
+        <https://example.org/data/component/da-t06-07/t62-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t62-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t62-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t62-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t62-r1-c4>,
+        <https://example.org/data/component/da-t06-07/t62-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t62-r1-c1> a dds:Component ;
+    dds:hasContent "기업"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r1-c2> a dds:Component ;
+    dds:hasContent "매출"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r1-c3> a dds:Component ;
+    dds:hasContent "영업이익"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r1-c4> a dds:Component ;
+    dds:hasContent "직원 수"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r1-c5> a dds:Component ;
+    dds:hasContent "해석 단서"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t62-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t62-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t62-r2-c4>,
+        <https://example.org/data/component/da-t06-07/t62-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t62-r2-c1> a dds:Component ;
+    dds:hasContent "**A**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r2-c2> a dds:Component ;
+    dds:hasContent "100억"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r2-c3> a dds:Component ;
+    dds:hasContent "10억"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r2-c4> a dds:Component ;
+    dds:hasContent "120명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r2-c5> a dds:Component ;
+    dds:hasContent "외부감사·공시 완료"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t62-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t62-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t62-r3-c4>,
+        <https://example.org/data/component/da-t06-07/t62-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t62-r3-c1> a dds:Component ;
+    dds:hasContent "**B**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r3-c2> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r3-c3> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r3-c4> a dds:Component ;
+    dds:hasContent "30명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r3-c5> a dds:Component ;
+    dds:hasContent "소규모 비상장(재무제표 비공개, 고용보험 인원만 존재)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t62-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t62-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t62-r4-c4>,
+        <https://example.org/data/component/da-t06-07/t62-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t62-r4-c1> a dds:Component ;
+    dds:hasContent "**C**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r4-c2> a dds:Component ;
+    dds:hasContent "80억"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r4-c3> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r4-c4> a dds:Component ;
+    dds:hasContent "70명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r4-c5> a dds:Component ;
+    dds:hasContent "매출만 추정·보도, 손익 세부 미공개"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t62-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t62-r5-c2>,
+        <https://example.org/data/component/da-t06-07/t62-r5-c3>,
+        <https://example.org/data/component/da-t06-07/t62-r5-c4>,
+        <https://example.org/data/component/da-t06-07/t62-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t62-r5-c1> a dds:Component ;
+    dds:hasContent "**D**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r5-c2> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r5-c3> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r5-c4> a dds:Component ;
+    dds:hasContent "결측"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t62-r5-c5> a dds:Component ;
+    dds:hasContent "신규 설립 또는 원천 매핑 실패"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t71-r1>,
+        <https://example.org/data/component/da-t06-07/t71-r2>,
+        <https://example.org/data/component/da-t06-07/t71-r3>,
+        <https://example.org/data/component/da-t06-07/t71-r4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t71-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t71-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t71-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t71-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t71-r1-c1> a dds:Component ;
+    dds:hasContent "평가 축"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r1-c2> a dds:Component ;
+    dds:hasContent "측정 대상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r1-c3> a dds:Component ;
+    dds:hasContent "대표 지표 · 방법"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t71-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t71-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t71-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t71-r2-c1> a dds:Component ;
+    dds:hasContent "**Reconstruction Accuracy**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r2-c2> a dds:Component ;
+    dds:hasContent "인위적으로 가린 관측값을 얼마나 정확히 복원하는가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r2-c3> a dds:Component ;
+    dds:hasContent "수치형 RMSE/MAE, 범주형 Macro-F1 (가급적 실제 결측 패턴을 모사한 마스킹 병행)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t71-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t71-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t71-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t71-r3-c1> a dds:Component ;
+    dds:hasContent "**Downstream Performance**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r3-c2> a dds:Component ;
+    dds:hasContent "대치 후 최종 예측 모델 성능이 얼마나 나아지는가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r3-c3> a dds:Component ;
+    dds:hasContent "CV 폴드 내부 대치 기준 PR-AUC · RMSE · Log Loss"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t71-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t71-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t71-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t71-r4-c1> a dds:Component ;
+    dds:hasContent "**Statistical Validity**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r4-c2> a dds:Component ;
+    dds:hasContent "추정치의 편향·분산·신뢰구간이 통계적으로 타당한가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t71-r4-c3> a dds:Component ;
+    dds:hasContent "모수 편향, 신뢰구간 커버리지, 다중 대치 간 변동성(FMI)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r1>,
+        <https://example.org/data/component/da-t06-07/t74-r2>,
+        <https://example.org/data/component/da-t06-07/t74-r3>,
+        <https://example.org/data/component/da-t06-07/t74-r4>,
+        <https://example.org/data/component/da-t06-07/t74-r5>,
+        <https://example.org/data/component/da-t06-07/t74-r6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t74-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r1-c1> a dds:Component ;
+    dds:hasContent "검증 영역"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r1-c2> a dds:Component ;
+    dds:hasContent "무엇을 확인하나"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r2-c1> a dds:Component ;
+    dds:hasContent "**분포 보존**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r2-c2> a dds:Component ;
+    dds:hasContent "대치 전후 평균·분산·분위수 비교"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r3-c1> a dds:Component ;
+    dds:hasContent "**관계 보존**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r3-c2> a dds:Component ;
+    dds:hasContent "변수 간 상관계수 및 회귀계수 변화 여부"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r4-c1> a dds:Component ;
+    dds:hasContent "**불확실성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r4-c2> a dds:Component ;
+    dds:hasContent "다중 대치 간 변동성($B$)과 신뢰구간 폭의 적절성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r5-c1> a dds:Component ;
+    dds:hasContent "**예측 성능**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r5-c2> a dds:Component ;
+    dds:hasContent "다운스트림 모델의 교차검증 성능"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t74-r6-c1>,
+        <https://example.org/data/component/da-t06-07/t74-r6-c2> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t74-r6-c1> a dds:Component ;
+    dds:hasContent "**안정성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t74-r6-c2> a dds:Component ;
+    dds:hasContent "결측률·결측 패턴 변화에 따른 결과의 민감도"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r1>,
+        <https://example.org/data/component/da-t06-07/t80-r2>,
+        <https://example.org/data/component/da-t06-07/t80-r3>,
+        <https://example.org/data/component/da-t06-07/t80-r4>,
+        <https://example.org/data/component/da-t06-07/t80-r5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-t06-07/t80-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r1-c1>,
+        <https://example.org/data/component/da-t06-07/t80-r1-c2>,
+        <https://example.org/data/component/da-t06-07/t80-r1-c3>,
+        <https://example.org/data/component/da-t06-07/t80-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t80-r1-c1> a dds:Component ;
+    dds:hasContent "시나리오"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r1-c2> a dds:Component ;
+    dds:hasContent "가정 편차 $\\delta$"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r1-c3> a dds:Component ;
+    dds:hasContent "결측 집단 추정 소득"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r1-c4> a dds:Component ;
+    dds:hasContent "확인 대상"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r2-c1>,
+        <https://example.org/data/component/da-t06-07/t80-r2-c2>,
+        <https://example.org/data/component/da-t06-07/t80-r2-c3>,
+        <https://example.org/data/component/da-t06-07/t80-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t80-r2-c1> a dds:Component ;
+    dds:hasContent "**MAR 기준선**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r2-c2> a dds:Component ;
+    dds:hasContent "`0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r2-c3> a dds:Component ;
+    dds:hasContent "`5,000만 원`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r2-c4> a dds:Component ;
+    dds:hasContent "기준 회귀계수 · 사업 의사결정"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r3-c1>,
+        <https://example.org/data/component/da-t06-07/t80-r3-c2>,
+        <https://example.org/data/component/da-t06-07/t80-r3-c3>,
+        <https://example.org/data/component/da-t06-07/t80-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t80-r3-c1> a dds:Component ;
+    dds:hasContent "**MNAR 시나리오 A**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r3-c2> a dds:Component ;
+    dds:hasContent "`+500만 원`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r3-c3> a dds:Component ;
+    dds:hasContent "`5,500만 원`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r3-c4> a dds:Component ;
+    dds:hasContent "결론 방향·유의성 유지 여부"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r4-c1>,
+        <https://example.org/data/component/da-t06-07/t80-r4-c2>,
+        <https://example.org/data/component/da-t06-07/t80-r4-c3>,
+        <https://example.org/data/component/da-t06-07/t80-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t80-r4-c1> a dds:Component ;
+    dds:hasContent "**MNAR 시나리오 B**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r4-c2> a dds:Component ;
+    dds:hasContent "`+1,000만 원`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r4-c3> a dds:Component ;
+    dds:hasContent "`6,000만 원`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r4-c4> a dds:Component ;
+    dds:hasContent "결론이 뒤집히는 임계점(Tipping Point) 탐색"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-t06-07/t80-r5-c1>,
+        <https://example.org/data/component/da-t06-07/t80-r5-c2>,
+        <https://example.org/data/component/da-t06-07/t80-r5-c3>,
+        <https://example.org/data/component/da-t06-07/t80-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-t06-07/t80-r5-c1> a dds:Component ;
+    dds:hasContent "**MNAR 시나리오 C**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r5-c2> a dds:Component ;
+    dds:hasContent "`-500만 원`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r5-c3> a dds:Component ;
+    dds:hasContent "`4,500만 원`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-t06-07/t80-r5-c4> a dds:Component ;
+    dds:hasContent "반대 방향 편향 시 안정성 확인"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

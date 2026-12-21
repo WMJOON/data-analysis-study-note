@@ -1,0 +1,264 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:da-question-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/da-question-03/p1>,
+        <https://example.org/data/component/da-question-03/s16>,
+        <https://example.org/data/component/da-question-03/s2>,
+        <https://example.org/data/component/da-question-03/s5>,
+        <https://example.org/data/component/da-question-03/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/da-question-03/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l11-i1>,
+        <https://example.org/data/component/da-question-03/l11-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-question-03/l11-i1> a dds:Component ;
+    dds:hasContent "$y_i$: 실제값, $\\hat{y}_i$: 모델 예측값, $\\bar{y}$: 실제값의 전체 평균"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/l11-i2> a dds:Component ;
+    dds:hasContent "$\\text{SSE}$: 내 모델의 오차 제곱합, $\\text{SST}$: 그냥 평균 $\\bar{y}$ 하나만 찍었을 때의 오차 제곱합"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/l14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l14-i1>,
+        <https://example.org/data/component/da-question-03/l14-i2>,
+        <https://example.org/data/component/da-question-03/l14-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/da-question-03/l14-i1> a dds:Component ;
+    dds:hasContent "**테스트셋에서는 음수($R^2 < 0$)가 나올 수 있다:** 절편이 있는 선형회귀의 *학습셋*에서는 항상 $0 \\le R^2 \\le 1$이지만, 테스트셋에서 과적합 모델이 평균 예측보다 못하면 음수가 된다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/l14-i2> a dds:Component ;
+    dds:hasContent "**변수를 막 늘리면 학습셋 $R^2$는 무조건 올라간다:** 쓸모없는 변수를 추가해도 학습셋 $R^2$는 떨어지지 않는다. 다중회귀에서는 변수 수에 벌점을 주는 **수정된 $R^2$ (Adjusted $R^2$)** 나 **교차검증(CV) $R^2$** 로 판단해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/l14-i3> a dds:Component ;
+    dds:hasContent "**좋은 $R^2$의 절대 기준은 도메인마다 다르다:** 물리·제조 실험에서는 `0.95+`를 기대하지만, 사람 행동·마케팅·매출 데이터에서는 `0.2 ~ 0.4`만 나와도 실무적으로 유의미한 경우가 많다. 또한 $R^2$가 높다고 인과관계가 입증되는 것은 아니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l17-i1> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/da-question-03/l17-i1> a dds:Component ;
+    dds:hasContent "$R^2$는 **“평균으로 찍는 기준선 대비 제곱 오차 감소율”** 이며, 학습셋 $R^2$는 변수만 늘려도 올라가므로 반드시 **Adjusted $R^2$나 테스트/CV $R^2$** 로 평가해야 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/da-question-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. 결정계수(R²)는 정확히 무엇을 뜻하며, 언제 음수가 나오나?
+parent: "README.md"
+status: active
+updated: 2026-12-21
+tags: [학습의문, 개념점검, 결정계수, R2, 회귀분석, AdjustedR2]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p10> a dds:Component ;
+    dds:hasContent """$$
+R^2 = 1 - \\frac{\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}{\\sum_{i=1}^{n}(y_i - \\bar{y})^2} = 1 - \\frac{\\text{SSE}}{\\text{SST}}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p3> a dds:Component ;
+    dds:hasContent "> **상위 목차:** [꼬리 질문 목록](README.md) · **관련 본문:** [Track 2-05 상관·회귀 기초](../01-concepts/02-statistics/05-상관_회귀_기초와_다중비교.md) · [Track 5-03 다중회귀와 다중공선성·정규화](../01-concepts/05-multivariate/03-다중회귀와_다중공선성_정규화.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p6> a dds:Component ;
+    dds:hasContent "회귀분석에서 자주 나오는 **$R^2$(결정계수)** 는 정확히 무엇을 재는 숫자이며, “설명력 0~100%”라고만 알고 있으면 어떤 함정에 빠지나?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/p9> a dds:Component ;
+    dds:hasContent "**$R^2$ (결정계수, Coefficient of Determination)** 는 **“아무 모델도 안 쓰고 전부 평균($\\bar{y}$)으로 찍었을 때보다, 내 모델이 제곱 오차(변동성)를 몇 %나 줄였는가?”** 를 나타내는 비율이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/da-question-03/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l14>,
+        <https://example.org/data/component/da-question-03/p15>,
+        <https://example.org/data/component/da-question-03/s13-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-question-03/s13-h> a dds:Component ;
+    dds:hasContent "실무에서 자주 빠지는 3가지 함정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-question-03/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l17>,
+        <https://example.org/data/component/da-question-03/s16-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-question-03/s16-h> a dds:Component ;
+    dds:hasContent "3. 한 줄 정리 (Takeaway)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-question-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/p3>,
+        <https://example.org/data/component/da-question-03/p4>,
+        <https://example.org/data/component/da-question-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-question-03/s2-h> a dds:Component ;
+    dds:hasContent "03. 결정계수($R^2$)는 정확히 무엇을 뜻하며, 언제 음수가 나오나?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-question-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/p6>,
+        <https://example.org/data/component/da-question-03/p7>,
+        <https://example.org/data/component/da-question-03/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-question-03/s5-h> a dds:Component ;
+    dds:hasContent "1. 의문 (Question)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-question-03/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/l11>,
+        <https://example.org/data/component/da-question-03/p10>,
+        <https://example.org/data/component/da-question-03/p9>,
+        <https://example.org/data/component/da-question-03/s13>,
+        <https://example.org/data/component/da-question-03/s8-h>,
+        <https://example.org/data/component/da-question-03/t12> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/da-question-03/s8-h> a dds:Component ;
+    dds:hasContent "2. 핵심 비교 / 답 (Answer)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/da-question-03/t12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r1>,
+        <https://example.org/data/component/da-question-03/t12-r2>,
+        <https://example.org/data/component/da-question-03/t12-r3>,
+        <https://example.org/data/component/da-question-03/t12-r4>,
+        <https://example.org/data/component/da-question-03/t12-r5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/da-question-03/t12-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r1-c1>,
+        <https://example.org/data/component/da-question-03/t12-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-question-03/t12-r1-c1> a dds:Component ;
+    dds:hasContent "$R^2$ 값"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r1-c2> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r2-c1>,
+        <https://example.org/data/component/da-question-03/t12-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-question-03/t12-r2-c1> a dds:Component ;
+    dds:hasContent "**`1.0`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r2-c2> a dds:Component ;
+    dds:hasContent "오차가 0 (완벽 예측)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r3-c1>,
+        <https://example.org/data/component/da-question-03/t12-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-question-03/t12-r3-c1> a dds:Component ;
+    dds:hasContent "**`0.7`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r3-c2> a dds:Component ;
+    dds:hasContent "타깃 $y$의 전체 변동성 중 **70%를 모델이 설명**, 나머지 30%는 미설명 오차"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r4-c1>,
+        <https://example.org/data/component/da-question-03/t12-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-question-03/t12-r4-c1> a dds:Component ;
+    dds:hasContent "**`0.0`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r4-c2> a dds:Component ;
+    dds:hasContent "전부 평균 $\\bar{y}$로 찍는 깡통 모델과 동일한 수준"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-question-03/t12-r5-c1>,
+        <https://example.org/data/component/da-question-03/t12-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-question-03/t12-r5-c1> a dds:Component ;
+    dds:hasContent "**음수 (`< 0`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-question-03/t12-r5-c2> a dds:Component ;
+    dds:hasContent "**평균 $\\bar{y}$로 찍는 것보다도 더 크게 틀림** (주로 테스트셋이나 절편 없는 모델에서 발생)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+

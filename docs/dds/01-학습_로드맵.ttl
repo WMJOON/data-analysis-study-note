@@ -184,7 +184,7 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/da-doc-01/s19-h> a dds:Component ;
-    dds:hasContent "Track 6. 머신러닝 핵심 (`notes/01-concepts/06-machine_learning/`) — *완료 (6/6)*"@ko ;
+    dds:hasContent "Track 6. 머신러닝 핵심 (`notes/01-concepts/06-machine_learning/`) — *완료 (7/7)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -1182,7 +1182,8 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
         <https://example.org/data/component/da-doc-01/t20-r4>,
         <https://example.org/data/component/da-doc-01/t20-r5>,
         <https://example.org/data/component/da-doc-01/t20-r6>,
-        <https://example.org/data/component/da-doc-01/t20-r7> ;
+        <https://example.org/data/component/da-doc-01/t20-r7>,
+        <https://example.org/data/component/da-doc-01/t20-r8> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -1378,6 +1379,34 @@ tags: [학습자료, 데이터분석, 로드맵, 확률분포, 기초통계, 베
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/da-doc-01/t20-r7-c4> a dds:Component ;
+    dds:hasContent "완료"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t20-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/da-doc-01/t20-r8-c1>,
+        <https://example.org/data/component/da-doc-01/t20-r8-c2>,
+        <https://example.org/data/component/da-doc-01/t20-r8-c3>,
+        <https://example.org/data/component/da-doc-01/t20-r8-c4> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/da-doc-01/t20-r8-c1> a dds:Component ;
+    dds:hasContent "**07**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t20-r8-c2> a dds:Component ;
+    dds:hasContent "[결측치 메커니즘과 보완 기술 (MCAR · MAR · MNAR · MICE)](../notes/01-concepts/06-machine_learning/07-결측치_메커니즘과_보완_기술.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t20-r8-c3> a dds:Component ;
+    dds:hasContent "결측 메커니즘을 어떻게 진단하고 예측·추론 목적별 보완 기법을 어떻게 고르나?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/da-doc-01/t20-r8-c4> a dds:Component ;
     dds:hasContent "완료"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

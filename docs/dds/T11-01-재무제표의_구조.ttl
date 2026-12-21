@@ -141,7 +141,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/da-t11-01/p25> a dds:Component ;
-    dds:hasContent "> **잉여현금흐름(FCF)** $=$ 영업활동 현금흐름 $-$ 설비투자(CAPEX). 기업가치 평가([06-투자 타당성](06-투자_타당성.md))의 출발점이다."@ko ;
+    dds:hasContent "> **잉여현금흐름(FCF)** = 영업활동 현금흐름 − 설비투자(CAPEX). 기업가치 평가([06-투자 타당성](06-투자_타당성.md))의 출발점이다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

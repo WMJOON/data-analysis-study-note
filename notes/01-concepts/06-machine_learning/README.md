@@ -14,6 +14,7 @@
 | 4 | [04. 교차검증 · 하이퍼파라미터 · 데이터 누수](04-교차검증_하이퍼파라미터_데이터누수.md) | Stratified/Group/TimeSeries CV, 튜닝 전략, Pipeline 누수 차단 |
 | 5 | [05. 피처 엔지니어링과 전처리](05-피처_엔지니어링과_전처리.md) | 결측치·이상치, One-Hot/Target 인코딩, 로그·시간·상호작용 피처 |
 | 6 | [06. 모델 해석(SHAP)과 실전 ML 워크플로우](06-모델_해석_SHAP과_실전_ML_워크플로우.md) | Permutation Importance, SHAP 전역·국소 해석, 드리프트 모니터링 |
+| 7 | [07. 결측치 메커니즘과 보완 기술](07-결측치_메커니즘과_보완_기술.md) | MCAR·MAR·MNAR 진단, 단순/KNN/MICE/MissForest/다중 대치(Rubin's Rules), 시계열 보간, Native NaN |
 
 ## 연결 실습 · 사례 · 비교표
 

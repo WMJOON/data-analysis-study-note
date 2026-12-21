@@ -1,6 +1,6 @@
 # 데이터 분석 · 머신러닝 학습 노트 (`data-analysis-study-note`)
 
-> **버전:** `v0.8` · **구성:** 개념 노트 14트랙 48편 (통계·ML 10트랙 41편 + 비즈니스 모델링 4트랙 중 Track 12 7편) · 실습·지표 예제 17개 폴더(Python 18종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
+> **버전:** `v0.8` · **구성:** 개념 노트 14트랙 49편 (통계·ML 10트랙 42편 + 비즈니스 모델링 4트랙 중 Track 12 7편) · 실습·지표 예제 17개 폴더(Python 18종 + 지표·설계·리뷰 9편) · 통합 사례 4종 · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes)
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
 
@@ -45,7 +45,7 @@ data-analysis-study-note/
 │   ├── 04-알고리즘_파라미터_가이드.md
 │   └── dds/                  # DDS Turtle ABox + SHACL 검증 결과 (109/109 PASS)
 └── notes/
-    ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 14 사업 전략 · 48편)
+    ├── 01-concepts/          # 순수 원리·이론 개념 노트 (Track 1 확률분포 ~ Track 14 사업 전략 · 49편)
     │   ├── 01-distributions/ #   Track 1. 확률분포 (25종: 이산 · 연속/켤레 · 검정 · 생존/극단값 · 다변량/ML · 선택 지도)
     │   ├── 02-statistics/    #   Track 2. 빈도주의 기초통계 검정
     │   ├── 03-bayesian/      #   Track 3. 베이즈 통계
@@ -74,7 +74,7 @@ data-analysis-study-note/
 
 | 영역 | 바로가기 | 요약 |
 |---|---|---|
-| **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~14 전체 상세 목차 (확률분포 → 통계 → … → LLM Eval → 미시경제학 · 관리회계 · 경영과학 · 사업 전략) |
+| **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1~14 전체 49편 상세 목차 (확률분포 → 통계 → … → LLM Eval → 미시경제학 · 관리회계 · 경영과학 · 사업 전략) |
 | **실습·지표 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | Python 실행 실습 14개 폴더(18종) + 비즈니스 지표·설계·리뷰 실무 예제 3개 폴더(9편) |
 | **통합 사례** | [notes/03-cases/README.md](notes/03-cases/README.md) | A/B 의사결정 · 온톨로지 리스크 ML · RAG Eval · KGE/GNN 벤치마크 4개 사례 |
 | **레퍼런스** | [로드맵](docs/01-학습_로드맵.md) · [용어사전](docs/02-분석기법_용어사전.md) · [특성별 비교표](docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](docs/04-알고리즘_파라미터_가이드.md) | 전체 학습 순서, 기법 용어, 13영역 알고리즘 비교표, 핵심 파라미터 튜닝 기준 |

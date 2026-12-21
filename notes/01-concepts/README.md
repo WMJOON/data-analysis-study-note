@@ -2,7 +2,7 @@
 
 > **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습_로드맵.md) · [분석기법 용어 사전](../../docs/02-분석기법_용어사전.md) · [알고리즘 특성별 비교표](../../docs/03-알고리즘_특성별_비교표.md) · [파라미터 가이드](../../docs/04-알고리즘_파라미터_가이드.md)
 >
-> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **41편** + `Track 11 ~ Track 14` 비즈니스 모델링 이론 **7편 작성 / 28편 계획** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 쌓은 뒤, 미시경제학·관리회계·경영과학·사업 전략으로 **통계적 근거를 사업적 의사결정으로 전환**합니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
+> **구성:** `Track 1 ~ Track 10` 순수 원리·이론 **42편** + `Track 11 ~ Track 14` 비즈니스 모델링 이론 **7편 작성 / 28편 계획** — 확률분포에서 출발해 빈도주의 통계·베이즈·인과추론·다변량·머신러닝·그래프·심화 모델(생존분석·시계열·밴딧)·지식그래프 ML·LLM 평가 통계까지 쌓은 뒤, 미시경제학·관리회계·경영과학·사업 전략으로 **통계적 근거를 사업적 의사결정으로 전환**합니다. *(비즈니스 지표 읽기·설계·리뷰 실무 예제는 [notes/02-examples/](../02-examples/README.md)로 분리했습니다.)*
 
 ---
 
@@ -53,7 +53,7 @@
 | 3 | [03-다중회귀와 다중공선성·정규화](05-multivariate/03-다중회귀와_다중공선성_정규화.md) | 편회귀계수, VIF(분산팽창인자), Ridge(L2)·Lasso(L1)·ElasticNet |
 | 4 | [04-군집화와 비선형 시각화 (K-Means · t-SNE · UMAP)](05-multivariate/04-군집화와_비선형_시각화_tSNE_UMAP.md) | K-Means·엘보우·실루엣, t-SNE·UMAP 주의점 |
 
-## Track 6. 머신러닝 핵심 (`06-machine_learning/`, 6편)
+## Track 6. 머신러닝 핵심 (`06-machine_learning/`, 7편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
@@ -63,6 +63,7 @@
 | 4 | [04-교차검증·하이퍼파라미터·데이터 누수](06-machine_learning/04-교차검증_하이퍼파라미터_데이터누수.md) | Stratified/TimeSeries/Group K-Fold, 5대 데이터 누수 방지 |
 | 5 | [05-피처 엔지니어링과 전처리](06-machine_learning/05-피처_엔지니어링과_전처리.md) | 결측치·인코딩·타깃 인코딩·불균형 처리, sklearn `Pipeline` |
 | 6 | [06-모델 해석(SHAP)과 실전 ML 워크플로우](06-machine_learning/06-모델_해석_SHAP과_실전_ML_워크플로우.md) | Permutation Importance, SHAP(Shapley Value), 실전 ML 체크리스트 |
+| 7 | [07-결측치 메커니즘과 보완 기술](06-machine_learning/07-결측치_메커니즘과_보완_기술.md) | MCAR·MAR·MNAR, KNN·MICE·MissForest·다중 대치(Rubin's Rules), 시계열 보간, 트리 Native NaN |
 
 ## Track 7. 그래프(네트워크) 분석 (`07-graph_analysis/`, 2편)
 
